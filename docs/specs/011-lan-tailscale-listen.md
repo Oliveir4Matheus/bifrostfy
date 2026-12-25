@@ -1,6 +1,6 @@
 # 011 — Expose local Bifrostfy on LAN and Tailscale
 
-Status: In progress.
+Status: Done.
 
 ## Goal
 
@@ -29,4 +29,16 @@ interface without exposing it on unrelated Docker/libvirt bridges.
   `{"healthy":true}`.
 - Confirm anonymous publish remains HTTP 403 under the auth policy.
 - Check service status/logs for a clean restart.
-- Do not commit or push repository files (local runtime config only).
+
+## Result
+
+- Updated `listen-http` to `127.0.0.1:2586,192.168.15.8:2586,100.89.69.28:2586`
+  (backup at `~/.local/share/ntfy-bifrost/server.yml` remains mode `0600`).
+- Restarted `systemctl --user restart bifrostfy.service`; service active and PID `955911`.
+- Verified `ss -ltnp` listeners on all three addresses only.
+- Verified `/v1/health` returns `{"healthy":true,"role":"active"}` on localhost, LAN
+  (`http://192.168.15.8:2586`) and Tailscale (`http://100.89.69.28:2586`).
+- Verified `/docs/` returns HTTP 200 (26,072 bytes) through LAN and Tailscale.
+- Verified anonymous publish returns HTTP 403 on both LAN and Tailscale.
+- Local web config keeps `base_url` empty in `config.js`, so the browser uses the address
+  it was opened with; `base-url` in `server.yml` remains unchanged.

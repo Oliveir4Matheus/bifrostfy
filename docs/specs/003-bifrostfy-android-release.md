@@ -32,6 +32,6 @@ settings submenus and `bifrostfy://` deep links on branch `bifrostfy-android`.
 - Branch `bifrostfy-android` pushed to `Oliveir4Matheus/ntfy-android`; tag
   `v1.26.1-bifrostfy` pushed; GitHub release published:
   https://github.com/Oliveir4Matheus/ntfy-android/releases/tag/v1.26.1-bifrostfy
-  with `app-fdroid-release.apk` (sha256
+  with `bifrostfy-1.26.1-bifrostfy-fdroid.apk` (sha256
   `4929bdd7a23de0e1fab0a90ebad3068d5cb960c3499d6258b13d6833714cd1fe`).
 - Keystore and password remain local under ignored `.signing/`; never committed.

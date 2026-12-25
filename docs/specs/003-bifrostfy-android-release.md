@@ -1,6 +1,6 @@
 # 003 — Bifrostfy Android release preparation
 
-Status: In progress.
+Status: Done.
 
 ## Goal
 
@@ -23,7 +23,15 @@ settings submenus and `bifrostfy://` deep links on branch `bifrostfy-android`.
 
 ## Verification
 
-- Run Android unit tests and assemble the F-Droid release APK with the temporary SDK.
-- Verify APK badging (label `bifrostfy`, package `io.heckel.ntfy`, version) and signature.
-- Verify manifest deep-link scheme is `bifrostfy`.
-- Confirm branch, tag and GitHub release assets with `git ls-remote` and `gh release view`.
+- `./gradlew :app:testFdroidDebugUnitTest :app:assembleFdroidRelease --no-daemon`
+  passed with the temporary SDK in `/tmp/android-sdk`.
+- APK badging: package `io.heckel.ntfy`, versionCode `65`, versionName
+  `1.26.1-bifrostfy`, label `bifrostfy`; manifest scheme is `bifrostfy`.
+- APK signed with the local ignored `.signing/bifrostfy-release.jks` (V2 signature
+  verified); certificate SHA-256 `3c6c273b80394230bb1f8f1203f37bd87f4de24a2f442452f83c3ed173ad7e2d`.
+- Branch `bifrostfy-android` pushed to `Oliveir4Matheus/ntfy-android`; tag
+  `v1.26.1-bifrostfy` pushed; GitHub release published:
+  https://github.com/Oliveir4Matheus/ntfy-android/releases/tag/v1.26.1-bifrostfy
+  with `app-fdroid-release.apk` (sha256
+  `4929bdd7a23de0e1fab0a90ebad3068d5cb960c3499d6258b13d6833714cd1fe`).
+- Keystore and password remain local under ignored `.signing/`; never committed.

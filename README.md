@@ -1,8 +1,7 @@
-# ntfy Android App
-This is the Android app for [ntfy](https://github.com/binwiederhier/ntfy) ([ntfy.sh](https://ntfy.sh)). You can find the app in [F-Droid](https://f-droid.org/packages/io.heckel.ntfy/) or the [Play Store](https://play.google.com/store/apps/details?id=io.heckel.ntfy), 
-or as .apk files on the [GitHub releases page](https://github.com/binwiederhier/ntfy-android/releases).
+# Bifrostfy Android App
+This is the Bifrostfy fork of the [ntfy](https://github.com/binwiederhier/ntfy) Android app. APK files are published on the [Bifrostfy releases page](https://github.com/Oliveir4Matheus/ntfy-android/releases).
 
-If you're downloading the APKs from GitHub, they are signed with a certificate with the following SHA-256 fingerprint: `6e145d7ae685eff75468e5067e03a6c3645453343e4e181dac8b6b17ff67489d`. You can also query the DNS TXT records for `ntfy.sh` to find this fingerprint.
+If you're downloading the APKs from GitHub, they are signed with a certificate with the following SHA-256 fingerprint: `3c6c273b80394230bb1f8f1203f37bd87f4de24a2f442452f83c3ed173ad7e2d`.
 
 ## Build
 For up-to-date building instructions, please see the [official docs](https://docs.ntfy.sh/develop/#android-app).

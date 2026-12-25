@@ -10,7 +10,7 @@
     <string name="common_button_reset_to_default">Reset to default</string>
     <string name="common_copied_to_clipboard">Copied to clipboard</string>
     <string name="common_service_url">Service URL</string>
-    <string name="common_service_url_placeholder">e.g. https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">e.g. https://bifrostfy.example.com</string>
     <string name="common_priority_min_name">Min priority</string>
     <string name="common_priority_low_name">Low priority</string>
     <string name="common_priority_default_name">Default priority</string>
@@ -116,7 +116,7 @@
     <string name="main_banner_websocket_button_enable_now">Enable now</string>
 
     <!-- Main activity: WebSocket Reconnect banner -->
-    <string name="main_banner_websocket_reconnect_text">To ensure WebSockets reconnect in the background, grant the "Alarm &amp; Reminders" permission to ntfy</string>
+    <string name="main_banner_websocket_reconnect_text">To ensure WebSockets reconnect in the background, grant the "Alarm &amp; Reminders" permission to bifrostfy</string>
     <string name="main_banner_websocket_reconnect_button_remind_later">Ask later</string>
     <string name="main_banner_websocket_reconnect_button_dismiss">Dismiss</string>
     <string name="main_banner_websocket_reconnect_button_enable_now">Grant now</string>
@@ -168,7 +168,7 @@
     <string name="detail_delete_dialog_permanently_delete">Delete permanently</string>
     <string name="detail_delete_dialog_cancel">Cancel</string>
     <string name="detail_test_title">Test: You can set a title if you like.</string>
-    <string name="detail_test_message">This is a test notification from the ntfy Android app. It has a level %1$d priority.
+    <string name="detail_test_message">This is a test notification from the bifrostfy Android app. It has a level %1$d priority.
         If you send another, it may look different.
     </string>
     <string name="detail_test_message_error">Cannot send message: %1$s</string>
@@ -392,6 +392,9 @@
     <string name="settings_general_users_prefs_user_add">Add users</string>
     <string name="settings_general_users_prefs_user_add_title">Add new user</string>
     <string name="settings_general_users_prefs_user_add_summary">Create a new user for a new server</string>
+    <string name="settings_general_theme_title">Theme</string>
+    <string name="settings_general_theme_entry_system">System default (Meadow / Midnight)</string>
+    <string name="settings_general_theme_summary_system">Following system (Meadow in light, Midnight in dark)</string>
     <string name="settings_general_dark_mode_title">Dark mode</string>
     <string name="settings_general_dark_mode_summary_system">Using the system default</string>
     <string name="settings_general_dark_mode_summary_light">Light mode on</string>
@@ -404,7 +407,7 @@
     <string name="settings_general_language_system_default">System default</string>
     <string name="settings_general_dynamic_colors_title">Dynamic colors</string>
     <string name="settings_general_dynamic_colors_summary_enabled">Using the dynamic system colors</string>
-    <string name="settings_general_dynamic_colors_summary_disabled">Using the ntfy theme colors</string>
+    <string name="settings_general_dynamic_colors_summary_disabled">Using the bifrostfy theme colors</string>
     <string name="settings_general_message_bar_title">Show message bar</string>
     <string name="settings_general_message_bar_summary_enabled">Message bar shown at bottom of topic view</string>
     <string name="settings_general_message_bar_summary_disabled">Publish button shown at bottom of topic view</string>
@@ -422,12 +425,12 @@
     <string name="settings_backup_restore_restore_failed">Restore failed: %1$s</string>
     <string name="settings_advanced_header">Advanced</string>
     <string name="settings_advanced_connection_alert_title">Alert when disconnected</string>
-    <string name="settings_advanced_connection_alert_summary_never">Never notify when the ntfy server cannot be reached</string>
-    <string name="settings_advanced_connection_alert_summary_five_minutes">Notify if the ntfy server cannot be reached for more than 5 minutes</string>
-    <string name="settings_advanced_connection_alert_summary_fifteen_minutes">Notify if the ntfy server cannot be reached for more than 15 minutes</string>
-    <string name="settings_advanced_connection_alert_summary_one_hour">Notify if the ntfy server cannot be reached for more than 1 hour</string>
-    <string name="settings_advanced_connection_alert_summary_three_hours">Notify if the ntfy server cannot be reached for more than 3 hours</string>
-    <string name="settings_advanced_connection_alert_summary_twelve_hours">Notify if the ntfy server cannot be reached for more than 12 hours</string>
+    <string name="settings_advanced_connection_alert_summary_never">Never notify when the bifrostfy server cannot be reached</string>
+    <string name="settings_advanced_connection_alert_summary_five_minutes">Notify if the bifrostfy server cannot be reached for more than 5 minutes</string>
+    <string name="settings_advanced_connection_alert_summary_fifteen_minutes">Notify if the bifrostfy server cannot be reached for more than 15 minutes</string>
+    <string name="settings_advanced_connection_alert_summary_one_hour">Notify if the bifrostfy server cannot be reached for more than 1 hour</string>
+    <string name="settings_advanced_connection_alert_summary_three_hours">Notify if the bifrostfy server cannot be reached for more than 3 hours</string>
+    <string name="settings_advanced_connection_alert_summary_twelve_hours">Notify if the bifrostfy server cannot be reached for more than 12 hours</string>
     <string name="settings_advanced_connection_alert_never">Never</string>
     <string name="settings_advanced_connection_alert_five_minutes">After 5 minutes</string>
     <string name="settings_advanced_connection_alert_fifteen_minutes">After 15 minutes</string>
@@ -438,13 +441,13 @@
     <string name="settings_advanced_broadcast_summary_enabled">Apps can receive incoming notifications as broadcasts</string>
     <string name="settings_advanced_broadcast_summary_disabled">Apps cannot receive notifications as broadcasts</string>
     <string name="settings_advanced_unifiedpush_title">Enable UnifiedPush</string>
-    <string name="settings_advanced_unifiedpush_summary_enabled">ntfy will act as a UnifiedPush distributor</string>
-    <string name="settings_advanced_unifiedpush_summary_disabled">ntfy will not act as a UnifiedPush distributor</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled">bifrostfy will act as a UnifiedPush distributor</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled">bifrostfy will not act as a UnifiedPush distributor</string>
     <string name="settings_advanced_custom_headers_title">Custom headers</string>
-    <string name="settings_advanced_custom_headers_summary">Define custom HTTP headers that will be sent along with every request, e.g. if your ntfy server is behind an authenticated proxy or tunnel.</string>
+    <string name="settings_advanced_custom_headers_summary">Define custom HTTP headers that will be sent along with every request, e.g. if your bifrostfy server is behind an authenticated proxy or tunnel.</string>
     <string name="settings_advanced_custom_headers_prefs_header_add">Add header</string>
     <string name="settings_advanced_custom_headers_prefs_header_add_title">Add a header for a server</string>
-    <string name="settings_advanced_custom_headers_prefs_header_add_summary">Headers are included with every HTTP request. Each ntfy server can have its own set of custom headers.</string>
+    <string name="settings_advanced_custom_headers_prefs_header_add_summary">Headers are included with every HTTP request. Each bifrostfy server can have its own set of custom headers.</string>
     <string name="settings_advanced_record_logs_title">Record logs</string>
     <string name="settings_advanced_record_logs_summary_enabled">Logging (up to 1,000 entries) to device …</string>
     <string name="settings_advanced_record_logs_summary_disabled">Turn on logging, so you can share logs later to diagnose issues.</string>
@@ -470,15 +473,15 @@
     <string name="settings_advanced_connection_protocol_entry_jsonhttp">JSON stream over HTTP</string>
     <string name="settings_advanced_connection_protocol_entry_ws">WebSockets</string>
     <string name="settings_advanced_exact_alarms_title">Exact alarms</string>
-    <string name="settings_advanced_exact_alarms_true">ntfy can schedule exact alarms. Exact alarms are required to reconnect WebSockets in the background. Click to revoke the permission.</string>
-    <string name="settings_advanced_exact_alarms_false">ntfy cannot schedule exact alarms. Exact alarms are required to reconnect WebSockets in the background. Click to grant the permission.</string>
+    <string name="settings_advanced_exact_alarms_true">bifrostfy can schedule exact alarms. Exact alarms are required to reconnect WebSockets in the background. Click to revoke the permission.</string>
+    <string name="settings_advanced_exact_alarms_false">bifrostfy cannot schedule exact alarms. Exact alarms are required to reconnect WebSockets in the background. Click to grant the permission.</string>
     <string name="settings_advanced_certificates_title">Manage certificates</string>
     <string name="settings_advanced_certificates_summary">Add certificates to the trust store and manage client certificates for mTLS</string>
     <string name="settings_advanced_certificates_trusted_header">Trusted certificates</string>
     <string name="settings_advanced_certificates_trusted_item_summary">Pinned certificate, issued by %1$s, expires %2$s, used for connections to %3$s</string>
     <string name="settings_advanced_certificates_trusted_item_summary_expired">Pinned certificate, issued by %1$s, expired, used for connections to %2$s</string>
     <string name="settings_advanced_certificates_trusted_add_title">Add a trusted certificate</string>
-    <string name="settings_advanced_certificates_trusted_add_summary">Import a certificate into the trust store (PEM). When connecting to the ntfy server, this certificate will be trusted.</string>
+    <string name="settings_advanced_certificates_trusted_add_summary">Import a certificate into the trust store (PEM). When connecting to the bifrostfy server, this certificate will be trusted.</string>
     <string name="settings_advanced_certificates_client_header">Client certificates (mTLS)</string>
     <string name="settings_advanced_certificates_client_item_summary">Client certificate, issued by %1$s, expires %2$s, used for connections to %3$s</string>
     <string name="settings_advanced_certificates_client_item_summary_expired">Client certificate, issued by %1$s, expired, used for connections to %2$s</string>
@@ -488,7 +491,7 @@
     <string name="settings_advanced_certificates_error_invalid_p12">Invalid PKCS#12 file</string>
     <string name="settings_about_header">About</string>
     <string name="settings_about_version_title">Version</string>
-    <string name="settings_about_version_format">ntfy %1$s (%2$s)</string>
+    <string name="settings_about_version_format">bifrostfy %1$s (%2$s)</string>
 
     <!-- Subscription settings (most strings are re-used from above) -->
     <string name="detail_settings_notifications_instant_title">Instant delivery</string>
@@ -530,7 +533,7 @@
 
     <!-- Default server dialog (DefaultServerFragment) -->
     <string name="default_server_dialog_description">Enter your server\'s root URL to use your own server as a default when subscribing to new topics and/or sharing to topics.</string>
-    <string name="default_server_dialog_url_error_invalid">Enter a valid service URL, e.g. https://ntfy.example.com</string>
+    <string name="default_server_dialog_url_error_invalid">Enter a valid service URL, e.g. https://bifrostfy.example.com</string>
 
     <!-- Custom headers dialog (CustomHeaderFragment) -->
     <string name="custom_headers_dialog_title_add">Add custom header</string>
@@ -540,7 +543,7 @@
     <string name="custom_headers_dialog_description_add">Add a custom HTTP header that will be sent with every request to the specified server.</string>
     <string name="custom_headers_dialog_description_edit">You may edit the header name/value for the selected header, or delete it.</string>
     <string name="custom_headers_dialog_error_invalid_name">Header name contains invalid characters</string>
-    <string name="custom_headers_dialog_error_reserved_name">This header is reserved and set by ntfy</string>
+    <string name="custom_headers_dialog_error_reserved_name">This header is reserved and set by bifrostfy</string>
     <string name="custom_headers_dialog_error_user_exists">Cannot add Authorization header if a user is configured for this server</string>
     <string name="custom_headers_dialog_error_duplicate">A header with this name already exists for this server</string>
 

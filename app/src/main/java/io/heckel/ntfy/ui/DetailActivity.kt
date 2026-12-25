@@ -64,7 +64,6 @@ import androidx.core.net.toUri
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.textfield.TextInputEditText
 import android.widget.ImageButton
-import com.google.android.material.color.MaterialColors
 
 class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSettingsListener, PublishFragment.PublishListener {
     private val viewModel by viewModels<DetailViewModel> {
@@ -135,6 +134,7 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        BifrostTheme.applyTheme(this)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detail)
@@ -167,21 +167,9 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
         WindowInsetsControllerCompat(window, window.decorView).isAppearanceLightStatusBars =
             Colors.shouldUseLightStatusBar(dynamicColors, darkMode)
 
-        // Set detail activity background: use theme background for dynamic colors, static gray for non-dynamic
+        // Detail background follows the selected skin.
         val detailContentLayout = findViewById<View>(R.id.detail_content_layout)
-        if (repository.getDynamicColorsEnabled()) {
-            detailContentLayout.setBackgroundColor(
-                MaterialColors.getColor(
-                    this,
-                    android.R.attr.colorBackground,
-                    ContextCompat.getColor(this, R.color.detail_activity_background)
-                )
-            )
-        } else {
-            detailContentLayout.setBackgroundColor(
-                ContextCompat.getColor(this, R.color.detail_activity_background)
-            )
-        }
+        detailContentLayout.setBackgroundColor(Colors.detailActivityBackground(this))
 
         // Show 'Back' button
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -190,7 +178,7 @@ class DetailActivity : AppCompatActivity(), NotificationFragment.NotificationSet
         val howToLink = findViewById<TextView>(R.id.detail_how_to_link)
         howToLink.isVisible = BuildConfig.PAYMENT_LINKS_AVAILABLE
 
-        // Handle direct deep links to topic "ntfy://..."
+        // Handle direct deep links to topic "bifrostfy://..."
         val url = intent?.data
         if (intent?.action == ACTION_VIEW && url != null) {
             maybeSubscribeAndLoadView(url)

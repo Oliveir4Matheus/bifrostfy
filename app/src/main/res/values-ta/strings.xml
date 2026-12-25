@@ -45,14 +45,14 @@
     <string name="main_item_status_text_one">%1$d அறிவிப்பு</string>
     <string name="main_item_date_yesterday">நேற்று</string>
     <string name="main_add_button_description">சந்தா சேர்க்கவும்</string>
-    <string name="main_how_to_link">Ntfy.sh, மற்றும் டாக்சில் விரிவான வழிமுறைகள் கிடைக்கின்றன.</string>
+    <string name="main_how_to_link">bifrostfy.sh, மற்றும் டாக்சில் விரிவான வழிமுறைகள் கிடைக்கின்றன.</string>
     <string name="main_banner_battery_text">மின்கலம் உகப்பாக்கம் should be அணை க்கு the பயன்பாடு பெறுநர் avoid notification வழங்கு issues.</string>
     <string name="main_banner_battery_button_remind_later">பின்னர் கேளுங்கள்</string>
     <string name="main_banner_battery_button_dismiss">தள்ளுபடி</string>
     <string name="main_banner_battery_button_fix_now">இப்போது சரிசெய்யவும்</string>
     <string name="add_dialog_base_urls_dropdown_clear">தெளிவான பணி முகவரி</string>
     <string name="detail_how_to_example"><![CDATA[எடுத்துக்காட்டு (சுருட்டைப் பயன்படுத்துதல்): <br/> <tt> $ சுருட்டை -d \"hi\" %1$s </tt>]]></string>
-    <string name="detail_how_to_link">Ntfy.sh, மற்றும் டாக்சில் விரிவான வழிமுறைகள் கிடைக்கின்றன.</string>
+    <string name="detail_how_to_link">bifrostfy.sh, மற்றும் டாக்சில் விரிவான வழிமுறைகள் கிடைக்கின்றன.</string>
     <string name="detail_instant_delivery_disabled">உடனடி வழங்கல்</string>
     <string name="detail_deep_link_subscribed_toast_message">தலைப்பு %1$s க்கு குழுசேர்ந்தது</string>
     <string name="detail_item_snack_deleted">அறிவிப்பு நீக்கப்பட்டது</string>
@@ -133,7 +133,7 @@
     <string name="settings_advanced_export_logs_scrub_dialog_button_ok">சரி</string>
     <string name="settings_advanced_clear_logs_title">பதிவுகளை அழிக்கவும்</string>
     <string name="settings_advanced_connection_protocol_title">இணைப்பு நெறிமுறை</string>
-    <string name="settings_about_version_format">ntfy %1$s ( %2$s)</string>
+    <string name="settings_about_version_format">bifrostfy %1$s ( %2$s)</string>
     <string name="user_dialog_title_add">பயனரைச் சேர்க்கவும்</string>
     <string name="user_dialog_title_edit">பயனரைத் திருத்து</string>
     <string name="user_dialog_button_cancel">ரத்துசெய்</string>
@@ -182,7 +182,7 @@
     <string name="detail_delete_dialog_permanently_delete">நிரந்தரமாக நீக்கு</string>
     <string name="detail_delete_dialog_cancel">ரத்துசெய்</string>
     <string name="detail_test_title">சோதனை: நீங்கள் விரும்பினால் ஒரு தலைப்பை அமைக்கலாம்.</string>
-    <string name="detail_test_message">இது NTFY ஆண்ட்ராய்டு பயன்பாட்டின் சோதனை அறிவிப்பாகும். இது ஒரு நிலை %1$d முன்னுரிமையைக் கொண்டுள்ளது. நீங்கள் இன்னொன்றை அனுப்பினால், அது வித்தியாசமாகத் தோன்றலாம்.</string>
+    <string name="detail_test_message">இது bifrostfy ஆண்ட்ராய்டு பயன்பாட்டின் சோதனை அறிவிப்பாகும். இது ஒரு நிலை %1$d முன்னுரிமையைக் கொண்டுள்ளது. நீங்கள் இன்னொன்றை அனுப்பினால், அது வித்தியாசமாகத் தோன்றலாம்.</string>
     <string name="detail_test_message_error_unauthorized_anon">செய்தியை அனுப்ப முடியாது: அநாமதேய வெளியீடு அனுமதிக்கப்படவில்லை.</string>
     <string name="detail_test_message_error_unauthorized_user">செய்தியை அனுப்ப முடியாது: பயனர் \"%1$s\" அங்கீகரிக்கப்படவில்லை.</string>
     <string name="detail_test_message_error_too_large">செய்தியை அனுப்ப முடியாது: இணைப்பு மிகப் பெரியது.</string>
@@ -294,8 +294,8 @@
     <string name="settings_backup_restore_restore_successful">வெற்றிகரமாக மீட்டெடுங்கள்</string>
     <string name="settings_backup_restore_restore_failed">மீட்டமை தோல்வியுற்றது: %1$s</string>
     <string name="settings_advanced_unifiedpush_title">ஒருங்கிணைந்த புசை இயக்கவும்</string>
-    <string name="settings_advanced_unifiedpush_summary_enabled">NTFY ஒரு ஒருங்கிணைந்த புச் விநியோகச்தராக செயல்படும்</string>
-    <string name="settings_advanced_unifiedpush_summary_disabled">NTFY ஒரு ஒருங்கிணைந்த புச் விநியோகச்தராக செயல்படாது</string>
+    <string name="settings_advanced_unifiedpush_summary_enabled">bifrostfy ஒரு ஒருங்கிணைந்த புச் விநியோகச்தராக செயல்படும்</string>
+    <string name="settings_advanced_unifiedpush_summary_disabled">bifrostfy ஒரு ஒருங்கிணைந்த புச் விநியோகச்தராக செயல்படாது</string>
     <string name="settings_advanced_record_logs_title">பதிவு பதிவுகள்</string>
     <string name="settings_advanced_record_logs_summary_disabled">உள்நுழைவை இயக்கவும், எனவே சிக்கல்களைக் கண்டறிய பதிவுகளை பின்னர் பகிரலாம்.</string>
     <string name="settings_advanced_export_logs_title">பதிவுகளை நகலெடுக்கவும்/பதிவேற்றவும்</string>
@@ -331,5 +331,5 @@
     <string name="common_button_next">அடுத்து</string>
     <string name="common_button_add">சேர்க்க</string>
     <string name="common_button_reset_to_default">இயல்புநிலைக்கு மீட்டமை</string>
-    <string name="common_service_url_placeholder">https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">https://bifrostfy.example.com</string>
 </resources>

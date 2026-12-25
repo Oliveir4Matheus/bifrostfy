@@ -1,1 +1,1 @@
-ntfy: PUT/POST uz savu tālruni
+bifrostfy: PUT/POST uz savu tālruni

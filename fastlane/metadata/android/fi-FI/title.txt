@@ -1,1 +1,1 @@
-ntfy - PUT/POST puhelimeesi
+bifrostfy - PUT/POST puhelimeesi

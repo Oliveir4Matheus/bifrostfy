@@ -1,0 +1,6 @@
+Bifrostfy fork release:
+* Rebrand the app as bifrostfy with the Bifrost mark and app icon
+* Add all 11 MobiusBot themes and the Appearance settings submenu
+* Split Settings into Notifications, General, Appearance, Backup & restore, Advanced, and About
+* Use the bifrostfy:// topic deep-link scheme
+* Remove automatic connections to the official ntfy.sh service

@@ -8,7 +8,7 @@
     <string name="common_button_reset_to_default">Uf d Standardiistellige zrüggsetze</string>
     <string name="common_copied_to_clipboard">I d Zwüscheablag kopiert</string>
     <string name="common_service_url">Service-URL</string>
-    <string name="common_service_url_placeholder">z.B. https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">z.B. https://bifrostfy.example.com</string>
     <string name="common_priority_min_name">Töifschti Priorität</string>
     <string name="common_priority_low_name">Töifi Priorität</string>
     <string name="common_priority_default_name">Standard-Priorität</string>
@@ -84,7 +84,7 @@
     <string name="main_banner_websocket_button_remind_later">Später frage</string>
     <string name="main_banner_websocket_button_dismiss">Verwärfe</string>
     <string name="main_banner_websocket_button_enable_now">Itz aktiviere</string>
-    <string name="main_banner_websocket_reconnect_text">Das sech WebSockets im Hingergrund wider verbinde chöi, gib ntfy d Berächtigung Alarm &amp; Reminders</string>
+    <string name="main_banner_websocket_reconnect_text">Das sech WebSockets im Hingergrund wider verbinde chöi, gib bifrostfy d Berächtigung Alarm &amp; Reminders</string>
     <string name="main_banner_websocket_reconnect_button_remind_later">Später frage</string>
     <string name="main_banner_websocket_reconnect_button_dismiss">Verwärfe</string>
     <string name="main_banner_websocket_reconnect_button_enable_now">Itz erteile</string>

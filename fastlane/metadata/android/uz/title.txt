@@ -1,1 +1,1 @@
-ntfy - telefoningizga PUT/POST
+bifrostfy - telefoningizga PUT/POST

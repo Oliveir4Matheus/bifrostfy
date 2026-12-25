@@ -10,7 +10,7 @@
     <string name="common_service_url">سروس جو URL</string>
     <string name="common_priority_min_name">گهٽ ۾ گهٽ ترجيح</string>
     <string name="common_priority_low_name">گهٽ ترجيح</string>
-    <string name="common_service_url_placeholder">مثال: https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">مثال: https://bifrostfy.example.com</string>
     <string name="common_priority_default_name">ڊيفالٽ ترجيح</string>
     <string name="common_priority_high_name">وڌيڪ ترجيح</string>
     <string name="common_priority_max_name">وڌ ۾ وڌ ترجيح</string>
@@ -84,7 +84,7 @@
     <string name="main_banner_websocket_button_remind_later">پوءِ ياد ڏياريو</string>
     <string name="main_banner_websocket_button_dismiss">هٽايو</string>
     <string name="main_banner_websocket_button_enable_now">هاڻي فعال ڪريو</string>
-    <string name="main_banner_websocket_reconnect_text">پس منظر ۾ WebSockets کي ٻيهر ڪنيڪٽ ڪرڻ لاءِ ntfy کي Alarm &amp; Reminders جي اجازت ڏيو</string>
+    <string name="main_banner_websocket_reconnect_text">پس منظر ۾ WebSockets کي ٻيهر ڪنيڪٽ ڪرڻ لاءِ bifrostfy کي Alarm &amp; Reminders جي اجازت ڏيو</string>
     <string name="main_banner_websocket_reconnect_button_remind_later">پوءِ ياد ڏياريو</string>
     <string name="main_banner_websocket_reconnect_button_dismiss">هٽايو</string>
     <string name="main_banner_websocket_reconnect_button_enable_now">هاڻي اجازت ڏيو</string>

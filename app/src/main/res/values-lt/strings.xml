@@ -8,7 +8,7 @@
     <string name="common_button_reset_to_default">Atstatyti į numatytus</string>
     <string name="common_copied_to_clipboard">Nukopijuota į iškarpinę</string>
     <string name="common_service_url">Serviso URL</string>
-    <string name="common_service_url_placeholder">pvz.: https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">pvz.: https://bifrostfy.example.com</string>
     <string name="common_priority_min_name">Min prioritetas</string>
     <string name="common_priority_low_name">Žemas prioritetas</string>
     <string name="common_priority_default_name">Numatytas prioritetas</string>

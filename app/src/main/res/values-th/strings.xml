@@ -61,7 +61,7 @@
     <string name="common_button_reset_to_default">คืนค่าเริ่มต้น</string>
     <string name="common_copied_to_clipboard">บันทึกไปยังคลิปบอร์ดเรียบร้อย</string>
     <string name="common_service_url">URL ผู้ให้บริการ</string>
-    <string name="common_service_url_placeholder">ตัวอย่างเช่น https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">ตัวอย่างเช่น https://bifrostfy.example.com</string>
     <string name="common_certificate_subject">หัวข้อ</string>
     <string name="common_certificate_issuer">ผู้ประกาศ</string>
     <string name="common_certificate_fingerprint">ลายเซ็นดิจิทัล SHA-256</string>

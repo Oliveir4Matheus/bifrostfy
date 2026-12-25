@@ -1,6 +1,6 @@
 <PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
                   app:title="@string/settings_title">
-    <PreferenceCategory app:title="@string/settings_notifications_header">
+    <PreferenceScreen app:key="settings_section_notifications" app:title="@string/settings_notifications_header">
         <ListPreference
                 app:key="@string/settings_notifications_muted_until_key"
                 app:title="@string/settings_notifications_muted_until_title"
@@ -33,8 +33,8 @@
                 app:key="@string/settings_notifications_channel_prefs_key"
                 app:title="@string/settings_notifications_channel_prefs_title"
                 app:summary="@string/settings_notifications_channel_prefs_summary"/>
-    </PreferenceCategory>
-    <PreferenceCategory app:title="@string/settings_general_header">
+    </PreferenceScreen>
+    <PreferenceScreen app:key="settings_section_general" app:title="@string/settings_general_header">
         <Preference
                 app:key="@string/settings_general_default_base_url_key"
                 app:title="@string/settings_general_default_base_url_title" />
@@ -46,14 +46,14 @@
         <ListPreference
                 app:key="@string/settings_general_language_key"
                 app:title="@string/settings_general_language_title"/>
-    </PreferenceCategory>
-    <PreferenceCategory app:title="@string/settings_appearance_header">
+    </PreferenceScreen>
+    <PreferenceScreen app:key="settings_section_appearance" app:title="@string/settings_appearance_header">
         <ListPreference
-                app:key="@string/settings_general_dark_mode_key"
-                app:title="@string/settings_general_dark_mode_title"
-                app:entries="@array/settings_general_dark_mode_entries"
-                app:entryValues="@array/settings_general_dark_mode_values"
-                app:defaultValue="-1"/>
+                app:key="@string/settings_general_theme_key"
+                app:title="@string/settings_general_theme_title"
+                app:entries="@array/settings_general_theme_entries"
+                app:entryValues="@array/settings_general_theme_values"
+                app:defaultValue="system"/>
         <SwitchPreferenceCompat
                 app:key="@string/settings_general_dynamic_colors_key"
                 app:title="@string/settings_general_dynamic_colors_title"
@@ -62,8 +62,8 @@
                 app:key="@string/settings_general_message_bar_key"
                 app:title="@string/settings_general_message_bar_title"
                 app:defaultValue="true"/>
-    </PreferenceCategory>
-    <PreferenceCategory app:title="@string/settings_backup_restore_header">
+    </PreferenceScreen>
+    <PreferenceScreen app:key="settings_section_backup" app:title="@string/settings_backup_restore_header">
         <ListPreference
                 app:key="@string/settings_backup_restore_backup_key"
                 app:title="@string/settings_backup_restore_backup_title"
@@ -75,8 +75,8 @@
                 app:key="@string/settings_backup_restore_restore_key"
                 app:title="@string/settings_backup_restore_restore_title"
                 app:summary="@string/settings_backup_restore_restore_summary"/>
-    </PreferenceCategory>
-    <PreferenceCategory app:title="@string/settings_advanced_header">
+    </PreferenceScreen>
+    <PreferenceScreen app:key="settings_section_advanced" app:title="@string/settings_advanced_header">
         <ListPreference
                 app:key="@string/settings_advanced_connection_alert_key"
                 app:title="@string/settings_advanced_connection_alert_title"
@@ -125,10 +125,10 @@
                 app:key="@string/settings_advanced_clear_logs_key"
                 app:title="@string/settings_advanced_clear_logs_title"
                 app:summary="@string/settings_advanced_clear_logs_summary"/>
-    </PreferenceCategory>
-    <PreferenceCategory app:title="@string/settings_about_header">
+    </PreferenceScreen>
+    <PreferenceScreen app:key="settings_section_about" app:title="@string/settings_about_header">
         <Preference
                 app:key="@string/settings_about_version_key"
                 app:title="@string/settings_about_version_title"/>
-    </PreferenceCategory>
+    </PreferenceScreen>
 </PreferenceScreen>

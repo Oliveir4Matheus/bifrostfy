@@ -1,1 +1,1 @@
-ntfy - スマホにPUT/POST通知しよう
+bifrostfy - スマホにPUT/POST通知しよう

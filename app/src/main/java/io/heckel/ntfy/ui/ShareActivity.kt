@@ -53,6 +53,7 @@ class ShareActivity : AppCompatActivity() {
     private lateinit var errorImage: ImageView
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        BifrostTheme.applyTheme(this)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_share)

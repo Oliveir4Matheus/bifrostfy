@@ -95,7 +95,7 @@
     <string name="common_button_add">أضف</string>
     <string name="common_button_delete">احذف</string>
     <string name="common_service_url">خدمة URL</string>
-    <string name="common_service_url_placeholder">مثال https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">مثال https://bifrostfy.example.com</string>
     <string name="detail_item_menu_delete">احذف الملف</string>
     <string name="publish_dialog_upload_cancelled">أُلغيَ الرفع</string>
     <string name="user_dialog_button_cancel">ألغِ</string>
@@ -127,7 +127,7 @@
     <string name="main_banner_websocket_text">يُعد التبديل إلى WebSockets الطريقة الموصى بها للاتصال بالخادم، وقد يساعد في تحسين عمر البطارية، لكنه قد يتطلب <a href="https://ntfy.sh/docs/config/#nginxapache2caddy">إعدادات إضافية في الخادم الوكيل الخاص بك</a>. يمكن تفعيل هذا الخيار أو تعطيله من الإعدادات.</string>
     <string name="main_banner_websocket_button_remind_later">اسأل لاحقًا</string>
     <string name="main_banner_websocket_button_enable_now">تفعيل الآن</string>
-    <string name="main_banner_websocket_reconnect_text">لضمان إعادة اتصال WebSockets في الخلفية، امنح تطبيق ntfy إذن التنبيهات والتذكيرات</string>
+    <string name="main_banner_websocket_reconnect_text">لضمان إعادة اتصال WebSockets في الخلفية، امنح تطبيق bifrostfy إذن التنبيهات والتذكيرات</string>
     <string name="main_banner_websocket_reconnect_button_remind_later">اسأل لاحقًا</string>
     <string name="main_banner_websocket_reconnect_button_dismiss">تجاهل</string>
     <string name="main_banner_websocket_reconnect_button_enable_now">منح الآن</string>
@@ -148,7 +148,7 @@
     <string name="detail_clear_dialog_message">هل تريد حذف جميع الإشعارات في هذا الموضوع؟</string>
     <string name="detail_delete_dialog_message">هل تريد إلغاء الاشتراك من هذا الموضوع وحذف جميع الإشعارات المستلمة؟</string>
     <string name="detail_test_title">اختبار: يمكنك تعيين عنوان إذا أردت.</string>
-    <string name="detail_test_message">هذا إشعار اختباري من تطبيق ntfy على نظام Android. له مستوى أولوية %1$d. إذا أرسلت إشعارًا آخر، فقد يبدو مختلفًا.</string>
+    <string name="detail_test_message">هذا إشعار اختباري من تطبيق bifrostfy على نظام Android. له مستوى أولوية %1$d. إذا أرسلت إشعارًا آخر، فقد يبدو مختلفًا.</string>
     <string name="detail_test_message_error_unauthorized_anon">لا يمكن إرسال الرسالة: النشر المجهول غير مسموح به.</string>
     <string name="detail_test_message_error_unauthorized_user">لا يمكن إرسال الرسالة: المستخدم \"%1$s\" غير مصرح له.</string>
     <string name="detail_test_message_error_too_large">لا يمكن إرسال الرسالة: المرفق كبير جدًا.</string>

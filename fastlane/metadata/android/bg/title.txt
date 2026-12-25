@@ -1,1 +1,1 @@
-ntfy - PUT/POST към телефон
+bifrostfy - PUT/POST към телефон

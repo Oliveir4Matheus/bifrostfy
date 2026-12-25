@@ -2,10 +2,8 @@ package io.heckel.ntfy.ui
 
 import android.content.Context
 import android.graphics.Color
-import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
 import io.heckel.ntfy.R
-import io.heckel.ntfy.util.isDarkThemeOn
 
 class Colors {
     companion object {
@@ -26,52 +24,44 @@ class Colors {
         }
 
         fun itemSelectedBackground(context: Context): Int {
-            return ContextCompat.getColor(context, R.color.md_theme_surfaceContainerHigh)
+            return MaterialColors.getColor(context, R.attr.colorSecondaryContainer, Color.GRAY)
         }
 
         fun cardBackgroundColor(context: Context): Int {
-            return if (isDarkThemeOn(context)) {
-                MaterialColors.getColor(context, R.attr.colorSurfaceContainer, Color.GRAY)
-            } else {
-                MaterialColors.getColor(context, R.attr.colorSurface, Color.WHITE)
-            }
+            return MaterialColors.getColor(context, R.attr.colorSurfaceContainer, Color.GRAY)
         }
 
         fun cardSelectedBackgroundColor(context: Context): Int {
-            return if (isDarkThemeOn(context)) {
-                MaterialColors.getColor(context, R.attr.colorSurfaceContainerHigh, Color.GRAY)
-            } else {
-                MaterialColors.getColor(context, R.attr.colorSurfaceContainerHighest, Color.GRAY)
-            }
+            return MaterialColors.getColor(context, R.attr.colorSurfaceContainerHighest, Color.GRAY)
+        }
+
+        fun detailActivityBackground(context: Context): Int {
+            return MaterialColors.getColor(context, R.attr.detailActivityBackground, Color.BLACK)
         }
 
         fun statusBarNormal(context: Context, dynamicColors: Boolean, darkMode: Boolean): Int {
-            val default = context.resources.getColor(R.color.action_bar, null)
+            val panel = MaterialColors.getColor(context, R.attr.actionBarBackground, Color.BLACK)
             return if (dynamicColors) {
-                // Use colorSurface for both light and dark mode when dynamic colors are enabled
-                MaterialColors.getColor(context, R.attr.colorSurface, default)
+                MaterialColors.getColor(context, R.attr.colorSurface, panel)
             } else {
-                default
+                panel
             }
         }
 
         fun shouldUseLightStatusBar(dynamicColors: Boolean, darkMode: Boolean): Boolean {
-            // Use light status bar (dark icons) when dynamic colors are enabled in light mode
-            return dynamicColors && !darkMode
+            return !darkMode
         }
 
         fun toolbarTextColor(context: Context, dynamicColors: Boolean, darkMode: Boolean): Int {
+            val fallback = MaterialColors.getColor(
+                context,
+                R.attr.actionBarForeground,
+                if (darkMode) Color.WHITE else Color.BLACK,
+            )
             return if (dynamicColors) {
-                // Use colorOnSurface (dark on light, light on dark) when dynamic colors are enabled
-                MaterialColors.getColor(context, R.attr.colorOnSurface, Color.BLACK)
+                MaterialColors.getColor(context, R.attr.colorOnSurface, fallback)
             } else {
-                if (darkMode) {
-                    // In dark mode, toolbar is gray (surfaceContainer), so use light text
-                    MaterialColors.getColor(context, R.attr.colorOnSurface, Color.WHITE)
-                } else {
-                    // In light mode, toolbar is teal (primary), so use white text
-                    MaterialColors.getColor(context, R.attr.colorOnPrimary, Color.WHITE)
-                }
+                fallback
             }
         }
 

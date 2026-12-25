@@ -129,7 +129,7 @@
     <string name="publish_dialog_email_placeholder">dsb. phil@example.com</string>
     <string name="common_button_reset_to_default">Tetapkan ke asal</string>
     <string name="common_service_url">URL Servis</string>
-    <string name="common_service_url_placeholder">dsb. https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">dsb. https://bifrostfy.example.com</string>
     <string name="common_certificate_subject">Subjek</string>
     <string name="add_dialog_button_login">Log masuk</string>
     <string name="detail_item_menu_copy_url">Salin URL</string>

@@ -49,6 +49,7 @@ import java.util.*
  * https://github.com/googlearchive/android-preferences/blob/master/app/src/main/java/com/example/androidx/preference/sample/MainActivity.kt
  */
 class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
+    PreferenceFragmentCompat.OnPreferenceStartScreenCallback,
     UserFragment.UserDialogListener, CustomHeaderFragment.CustomHeaderDialogListener,
     DefaultServerFragment.DefaultServerDialogListener {
     private lateinit var settingsFragment: SettingsFragment
@@ -59,6 +60,7 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
     private lateinit var serviceManager: SubscriberServiceManager
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        BifrostTheme.applyTheme(this)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)
@@ -122,6 +124,24 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         return super.onSupportNavigateUp()
     }
 
+    override fun onPreferenceStartScreen(
+        caller: PreferenceFragmentCompat,
+        pref: PreferenceScreen
+    ): Boolean {
+        val fragment = SettingsFragment().apply {
+            arguments = Bundle().apply {
+                putString(PreferenceFragmentCompat.ARG_PREFERENCE_ROOT, pref.key)
+            }
+        }
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.settings_layout, fragment)
+            .addToBackStack(null)
+            .commit()
+        settingsFragment = fragment
+        title = pref.title
+        return true
+    }
+
     override fun onPreferenceStartFragment(
         caller: PreferenceFragmentCompat,
         pref: Preference
@@ -161,6 +181,11 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         private lateinit var serviceManager: SubscriberServiceManager
         private var autoDownloadSelection = AUTO_DOWNLOAD_SELECTION_NOT_SET
 
+        override fun onResume() {
+            super.onResume()
+            activity?.title = preferenceScreen?.title ?: getString(R.string.settings_title)
+        }
+
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             setPreferencesFromResource(R.xml.main_preferences, rootKey)
 
@@ -174,8 +199,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             // everybody has access to the repository.
 
             // Notifications muted until (global)
-            val mutedUntilPrefId = context?.getString(R.string.settings_notifications_muted_until_key) ?: return
-            val mutedUntil: ListPreference? = findPreference(mutedUntilPrefId)
+            val mutedUntilPrefId = context?.getString(R.string.settings_notifications_muted_until_key)
+            val mutedUntil: ListPreference? = mutedUntilPrefId?.let { findPreference(it) }
             mutedUntil?.value = repository.getGlobalMutedUntil().toString()
             mutedUntil?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
@@ -214,8 +239,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Minimum priority
-            val minPriorityPrefId = context?.getString(R.string.settings_notifications_min_priority_key) ?: return
-            val minPriority: ListPreference? = findPreference(minPriorityPrefId)
+            val minPriorityPrefId = context?.getString(R.string.settings_notifications_min_priority_key)
+            val minPriority: ListPreference? = minPriorityPrefId?.let { findPreference(it) }
             minPriority?.value = repository.getMinPriority().toString()
             minPriority?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
@@ -238,8 +263,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Keep alerting for max priority
-            val insistentMaxPriorityPrefId = context?.getString(R.string.settings_notifications_insistent_max_priority_key) ?: return
-            val insistentMaxPriority: SwitchPreferenceCompat? = findPreference(insistentMaxPriorityPrefId)
+            val insistentMaxPriorityPrefId = context?.getString(R.string.settings_notifications_insistent_max_priority_key)
+            val insistentMaxPriority: SwitchPreferenceCompat? = insistentMaxPriorityPrefId?.let { findPreference(it) }
             insistentMaxPriority?.isChecked = repository.getInsistentMaxPriorityEnabled()
             insistentMaxPriority?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putBoolean(key: String?, value: Boolean) {
@@ -258,8 +283,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Channel settings
-            val channelPrefsPrefId = context?.getString(R.string.settings_notifications_channel_prefs_key) ?: return
-            val channelPrefs: Preference? = findPreference(channelPrefsPrefId)
+            val channelPrefsPrefId = context?.getString(R.string.settings_notifications_channel_prefs_key)
+            val channelPrefs: Preference? = channelPrefsPrefId?.let { findPreference(it) }
             channelPrefs?.preferenceDataStore = object : PreferenceDataStore() { } // Dummy store to protect from accidentally overwriting
             channelPrefs?.onPreferenceClickListener = OnPreferenceClickListener {
                 startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
@@ -269,8 +294,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Auto download
-            val autoDownloadPrefId = context?.getString(R.string.settings_notifications_auto_download_key) ?: return
-            val autoDownload: ListPreference? = findPreference(autoDownloadPrefId)
+            val autoDownloadPrefId = context?.getString(R.string.settings_notifications_auto_download_key)
+            val autoDownload: ListPreference? = autoDownloadPrefId?.let { findPreference(it) }
             autoDownload?.value = repository.getAutoDownloadMaxSize().toString()
             autoDownload?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
@@ -301,8 +326,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Auto delete
-            val autoDeletePrefId = context?.getString(R.string.settings_notifications_auto_delete_key) ?: return
-            val autoDelete: ListPreference? = findPreference(autoDeletePrefId)
+            val autoDeletePrefId = context?.getString(R.string.settings_notifications_auto_delete_key)
+            val autoDelete: ListPreference? = autoDeletePrefId?.let { findPreference(it) }
             autoDelete?.value = repository.getAutoDeleteSeconds().toString()
             autoDelete?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
@@ -326,8 +351,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Connection alert
-            val connectionAlertPrefId = context?.getString(R.string.settings_advanced_connection_alert_key) ?: return
-            val connectionAlert: ListPreference? = findPreference(connectionAlertPrefId)
+            val connectionAlertPrefId = context?.getString(R.string.settings_advanced_connection_alert_key)
+            val connectionAlert: ListPreference? = connectionAlertPrefId?.let { findPreference(it) }
             connectionAlert?.value = repository.getConnectionAlertSeconds().toString()
             connectionAlert?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
@@ -350,33 +375,32 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                 }
             }
 
-            // Dark mode
-            val darkModePrefId = context?.getString(R.string.settings_general_dark_mode_key) ?: return
-            val darkMode: ListPreference? = findPreference(darkModePrefId)
-            darkMode?.value = repository.getDarkMode().toString()
-            darkMode?.preferenceDataStore = object : PreferenceDataStore() {
+            // Theme / MobiusBot skin
+            val themePrefId = context?.getString(R.string.settings_general_theme_key)
+            val themePref: ListPreference? = themePrefId?.let { findPreference(it) }
+            themePref?.value = BifrostTheme.effectivePreference(requireContext())
+            themePref?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
-                    val darkModeValue = value?.toIntOrNull() ?: return
-                    repository.setDarkMode(darkModeValue)
-                    AppCompatDelegate.setDefaultNightMode(darkModeValue)
-
+                    val skin = value ?: return
+                    repository.setThemeSkin(skin)
+                    BifrostTheme.restartApp(requireActivity())
                 }
                 override fun getString(key: String?, defValue: String?): String {
-                    return repository.getDarkMode().toString()
+                    return BifrostTheme.effectivePreference(requireContext())
                 }
             }
-            darkMode?.summaryProvider = Preference.SummaryProvider<ListPreference> { pref ->
-                val darkModeValue = pref.value.toIntOrNull() ?: repository.getDarkMode()
-                when (darkModeValue) {
-                    AppCompatDelegate.MODE_NIGHT_NO -> getString(R.string.settings_general_dark_mode_summary_light)
-                    AppCompatDelegate.MODE_NIGHT_YES -> getString(R.string.settings_general_dark_mode_summary_dark)
-                    else -> getString(R.string.settings_general_dark_mode_summary_system)
+            themePref?.summaryProvider = Preference.SummaryProvider<ListPreference> { pref ->
+                val selected = pref.value ?: BifrostTheme.effectivePreference(requireContext())
+                if (selected == BifrostTheme.SYSTEM) {
+                    getString(R.string.settings_general_theme_summary_system)
+                } else {
+                    pref.entry?.toString() ?: selected
                 }
             }
 
             // Language
-            val languagePrefId = context?.getString(R.string.settings_general_language_key) ?: return
-            val language: ListPreference? = findPreference(languagePrefId)
+            val languagePrefId = context?.getString(R.string.settings_general_language_key)
+            val language: ListPreference? = languagePrefId?.let { findPreference(it) }
             if (language != null) {
                 // We only list languages that have > 80% of strings translated.
                 //
@@ -454,8 +478,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
 
             // Dynamic colors
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val dynamicColorsEnabledPrefId = context?.getString(R.string.settings_general_dynamic_colors_key) ?: return
-                val dynamicColorsEnabled: SwitchPreferenceCompat? = findPreference(dynamicColorsEnabledPrefId)
+                val dynamicColorsEnabledPrefId = context?.getString(R.string.settings_general_dynamic_colors_key)
+                val dynamicColorsEnabled: SwitchPreferenceCompat? = dynamicColorsEnabledPrefId?.let { findPreference(it) }
                 dynamicColorsEnabled?.isChecked = repository.getDynamicColorsEnabled()
                 dynamicColorsEnabled?.preferenceDataStore = object : PreferenceDataStore() {
                     override fun putBoolean(key: String?, value: Boolean) {
@@ -485,8 +509,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Message bar enabled
-            val messageBarEnabledPrefId = context?.getString(R.string.settings_general_message_bar_key) ?: return
-            val messageBarEnabled: SwitchPreferenceCompat? = findPreference(messageBarEnabledPrefId)
+            val messageBarEnabledPrefId = context?.getString(R.string.settings_general_message_bar_key)
+            val messageBarEnabled: SwitchPreferenceCompat? = messageBarEnabledPrefId?.let { findPreference(it) }
             messageBarEnabled?.isChecked = repository.getMessageBarEnabled()
             messageBarEnabled?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putBoolean(key: String?, value: Boolean) {
@@ -506,8 +530,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
 
             // Default Base URL
             val appBaseUrl = getString(R.string.app_base_url)
-            val defaultBaseUrlPrefId = context?.getString(R.string.settings_general_default_base_url_key) ?: return
-            val defaultBaseUrl: Preference? = findPreference(defaultBaseUrlPrefId)
+            val defaultBaseUrlPrefId = context?.getString(R.string.settings_general_default_base_url_key)
+            val defaultBaseUrl: Preference? = defaultBaseUrlPrefId?.let { findPreference(it) }
             defaultBaseUrl?.preferenceDataStore = object : PreferenceDataStore() { } // Dummy store to protect from accidentally overwriting
             defaultBaseUrl?.onPreferenceClickListener = OnPreferenceClickListener {
                 activity?.let { activity ->
@@ -527,8 +551,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Broadcast enabled
-            val broadcastEnabledPrefId = context?.getString(R.string.settings_advanced_broadcast_key) ?: return
-            val broadcastEnabled: SwitchPreferenceCompat? = findPreference(broadcastEnabledPrefId)
+            val broadcastEnabledPrefId = context?.getString(R.string.settings_advanced_broadcast_key)
+            val broadcastEnabled: SwitchPreferenceCompat? = broadcastEnabledPrefId?.let { findPreference(it) }
             broadcastEnabled?.isChecked = repository.getBroadcastEnabled()
             broadcastEnabled?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putBoolean(key: String?, value: Boolean) {
@@ -547,8 +571,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Enable UnifiedPush
-            val unifiedPushEnabledPrefId = context?.getString(R.string.settings_advanced_unifiedpush_key) ?: return
-            val unifiedPushEnabled: SwitchPreferenceCompat? = findPreference(unifiedPushEnabledPrefId)
+            val unifiedPushEnabledPrefId = context?.getString(R.string.settings_advanced_unifiedpush_key)
+            val unifiedPushEnabled: SwitchPreferenceCompat? = unifiedPushEnabledPrefId?.let { findPreference(it) }
             unifiedPushEnabled?.isChecked = repository.getUnifiedPushEnabled()
             unifiedPushEnabled?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putBoolean(key: String?, value: Boolean) {
@@ -574,8 +598,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Export logs
-            val exportLogsPrefId = context?.getString(R.string.settings_advanced_export_logs_key) ?: return
-            val exportLogs: ListPreference? = findPreference(exportLogsPrefId)
+            val exportLogsPrefId = context?.getString(R.string.settings_advanced_export_logs_key)
+            val exportLogs: ListPreference? = exportLogsPrefId?.let { findPreference(it) }
             exportLogs?.isVisible = Log.getRecord()
             exportLogs?.preferenceDataStore = object : PreferenceDataStore() { } // Dummy store to protect from accidentally overwriting
             exportLogs?.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, v ->
@@ -589,8 +613,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Clear logs
-            val clearLogsPrefId = context?.getString(R.string.settings_advanced_clear_logs_key) ?: return
-            val clearLogs: Preference? = findPreference(clearLogsPrefId)
+            val clearLogsPrefId = context?.getString(R.string.settings_advanced_clear_logs_key)
+            val clearLogs: Preference? = clearLogsPrefId?.let { findPreference(it) }
             clearLogs?.isVisible = Log.getRecord()
             clearLogs?.preferenceDataStore = object : PreferenceDataStore() { } // Dummy store to protect from accidentally overwriting
             clearLogs?.onPreferenceClickListener = OnPreferenceClickListener {
@@ -599,8 +623,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Record logs
-            val recordLogsPrefId = context?.getString(R.string.settings_advanced_record_logs_key) ?: return
-            val recordLogsEnabled: SwitchPreferenceCompat? = findPreference(recordLogsPrefId)
+            val recordLogsPrefId = context?.getString(R.string.settings_advanced_record_logs_key)
+            val recordLogsEnabled: SwitchPreferenceCompat? = recordLogsPrefId?.let { findPreference(it) }
             recordLogsEnabled?.isChecked = Log.getRecord()
             recordLogsEnabled?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putBoolean(key: String?, value: Boolean) {
@@ -637,8 +661,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
 
             // Backup
             val backuper = Backuper(requireContext())
-            val backupPrefId = context?.getString(R.string.settings_backup_restore_backup_key) ?: return
-            val backup: ListPreference? = findPreference(backupPrefId)
+            val backupPrefId = context?.getString(R.string.settings_backup_restore_backup_key)
+            val backup: ListPreference? = backupPrefId?.let { findPreference(it) }
             var backupSelection = BACKUP_EVERYTHING
             val backupResultLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument()) { uri ->
                 if (uri == null) {
@@ -683,24 +707,19 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Restore
-            val restorePrefId = context?.getString(R.string.settings_backup_restore_restore_key) ?: return
-            val restore: Preference? = findPreference(restorePrefId)
+            val restorePrefId = context?.getString(R.string.settings_backup_restore_restore_key)
+            val restore: Preference? = restorePrefId?.let { findPreference(it) }
             val restoreResultLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
                 if (uri == null) {
                     return@registerForActivityResult
                 }
                 lifecycleScope.launch(Dispatchers.IO) {
                     try {
-                        val currentDarkMode = repository.getDarkMode()
                         backuper.restore(uri)
                         activity?.let { act ->
                             act.runOnUiThread {
                                 Toast.makeText(act, getString(R.string.settings_backup_restore_restore_successful), Toast.LENGTH_LONG).show()
                                 act.recreate()
-                                val newDarkMode = repository.getDarkMode()
-                                if (newDarkMode != currentDarkMode) {
-                                    AppCompatDelegate.setDefaultNightMode(newDarkMode)
-                                }
                             }
                         }
                     } catch (e: Exception) {
@@ -722,8 +741,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             }
 
             // Connection protocol
-            val connectionProtocolPrefId = context?.getString(R.string.settings_advanced_connection_protocol_key) ?: return
-            val connectionProtocol: ListPreference? = findPreference(connectionProtocolPrefId)
+            val connectionProtocolPrefId = context?.getString(R.string.settings_advanced_connection_protocol_key)
+            val connectionProtocol: ListPreference? = connectionProtocolPrefId?.let { findPreference(it) }
             connectionProtocol?.value = repository.getConnectionProtocol()
             connectionProtocol?.preferenceDataStore = object : PreferenceDataStore() {
                 override fun putString(key: String?, value: String?) {
@@ -746,8 +765,8 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
             updateExactAlarmsPref()
 
             // Version
-            val versionPrefId = context?.getString(R.string.settings_about_version_key) ?: return
-            val versionPref: Preference? = findPreference(versionPrefId)
+            val versionPrefId = context?.getString(R.string.settings_about_version_key)
+            val versionPref: Preference? = versionPrefId?.let { findPreference(it) }
             val version = getString(R.string.settings_about_version_format, BuildConfig.VERSION_NAME, BuildConfig.FLAVOR)
             versionPref?.summary = version
             versionPref?.onPreferenceClickListener = OnPreferenceClickListener {
@@ -760,16 +779,16 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         fun setAutoDownload() {
             val autoDownloadSelectionCopy = autoDownloadSelection
             if (autoDownloadSelectionCopy == AUTO_DOWNLOAD_SELECTION_NOT_SET) return
-            val autoDownloadPrefId = context?.getString(R.string.settings_notifications_auto_download_key) ?: return
-            val autoDownload: ListPreference? = findPreference(autoDownloadPrefId)
+            val autoDownloadPrefId = context?.getString(R.string.settings_notifications_auto_download_key)
+            val autoDownload: ListPreference? = autoDownloadPrefId?.let { findPreference(it) }
             autoDownload?.value = autoDownloadSelectionCopy.toString()
             repository.setAutoDownloadMaxSize(autoDownloadSelectionCopy)
         }
 
         fun refreshDefaultServerSummary() {
             val appBaseUrl = getString(R.string.app_base_url)
-            val defaultBaseUrlPrefId = context?.getString(R.string.settings_general_default_base_url_key) ?: return
-            val defaultBaseUrl: Preference? = findPreference(defaultBaseUrlPrefId)
+            val defaultBaseUrlPrefId = context?.getString(R.string.settings_general_default_base_url_key)
+            val defaultBaseUrl: Preference? = defaultBaseUrlPrefId?.let { findPreference(it) }
             // Re-set the summary provider to trigger a refresh
             defaultBaseUrl?.summaryProvider = Preference.SummaryProvider<Preference> { _ ->
                 val currentUrl = repository.getDefaultBaseUrl()

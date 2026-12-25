@@ -15,7 +15,7 @@
             app:layout_constraintBottom_toBottomOf="@+id/share_item_text"
             app:layout_constraintTop_toTopOf="@+id/share_item_text" android:layout_marginStart="2dp"/>
     <TextView
-            android:text="ntfy.sh/example"
+            android:text="bifrostfy.example.com/example"
             android:layout_width="0dp"
             android:layout_height="wrap_content" android:id="@+id/share_item_text"
             app:layout_constraintTop_toTopOf="parent"

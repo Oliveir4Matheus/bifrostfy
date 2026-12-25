@@ -1,1 +1,1 @@
-ntfy - PUT/POST ao dispositivo
+bifrostfy - PUT/POST ao dispositivo

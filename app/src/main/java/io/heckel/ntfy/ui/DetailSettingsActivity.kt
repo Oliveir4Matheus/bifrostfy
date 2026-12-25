@@ -43,6 +43,7 @@ class DetailSettingsActivity : AppCompatActivity() {
     private var subscriptionId: Long = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        BifrostTheme.applyTheme(this)
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings)

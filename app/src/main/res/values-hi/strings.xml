@@ -101,7 +101,7 @@
     <string name="common_button_reset_to_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="common_copied_to_clipboard">क्लिपबोर्ड पर कॉपी किया गया</string>
     <string name="common_service_url">सेवा यूआरएल</string>
-    <string name="common_service_url_placeholder">e.g. https://ntfy.example.com</string>
+    <string name="common_service_url_placeholder">e.g. https://bifrostfy.example.com</string>
     <string name="common_certificate_subject">विषय</string>
     <string name="common_certificate_issuer">जारीकर्ता</string>
     <string name="common_certificate_fingerprint">SHA-256 फिंगरप्रिंट</string>
@@ -122,14 +122,14 @@
     <string name="custom_headers_dialog_description_edit">आप चयनित हेडर के लिए हेडर का नाम/मान (वैल्यू) संपादित कर सकते हैं, या उसे हटा सकते हैं।</string>
     <string name="custom_headers_dialog_error_duplicate">इस सर्वर के लिए इस नाम का एक हेडर पहले से मौजूद है</string>
     <string name="custom_headers_dialog_error_invalid_name">हेडर के नाम में अमान्य अक्षर हैं</string>
-    <string name="custom_headers_dialog_error_reserved_name">यह हेडर सुरक्षित (रिज़र्व्ड) है और ntfy द्वारा सेट किया गया है</string>
+    <string name="custom_headers_dialog_error_reserved_name">यह हेडर सुरक्षित (रिज़र्व्ड) है और bifrostfy द्वारा सेट किया गया है</string>
     <string name="custom_headers_dialog_error_user_exists">यदि इस सर्वर के लिए कोई उपयोगकर्ता कॉन्फ़िगर किया गया है, तो ऑथराइज़ेशन (Authorization) हेडर नहीं जोड़ा जा सकता</string>
     <string name="custom_headers_dialog_name_hint">हेडर का नाम (जैसे CF-Access-Client-Id)</string>
     <string name="custom_headers_dialog_title_add">कस्टम हेडर जोड़ें</string>
     <string name="custom_headers_dialog_title_edit">कस्टम हेडर संपादित करें</string>
     <string name="custom_headers_dialog_value_hint">हेडर का मान (जैसे 9f3c2e4a1b2d4e)</string>
     <string name="default_server_dialog_description">नए विषयों (टॉपिक्स) की सदस्यता लेते समय और/या विषयों को साझा करते समय अपने स्वयं के सर्वर को डिफ़ॉल्ट के रूप में उपयोग करने के लिए अपने सर्वर का रूट URL दर्ज करें।</string>
-    <string name="default_server_dialog_url_error_invalid">एक मान्य सेवा (सर्विस) URL दर्ज करें, जैसे https://ntfy.example.com</string>
+    <string name="default_server_dialog_url_error_invalid">एक मान्य सेवा (सर्विस) URL दर्ज करें, जैसे https://bifrostfy.example.com</string>
     <string name="detail_action_mode_delete_dialog_cancel">रद्द करें</string>
     <string name="main_banner_websocket_reconnect_button_dismiss">खारिज करें</string>
     <string name="main_banner_websocket_reconnect_button_enable_now">अभी अनुमति दें</string>

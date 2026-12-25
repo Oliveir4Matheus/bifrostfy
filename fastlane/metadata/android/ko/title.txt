@@ -1,1 +1,1 @@
-ntfy - 당신의 핸드폰에 PUT/POST 하세요
+bifrostfy - 당신의 핸드폰에 PUT/POST 하세요

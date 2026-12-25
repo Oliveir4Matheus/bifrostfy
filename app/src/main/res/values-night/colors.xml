@@ -142,10 +142,10 @@
     <color name="md_theme_surfaceContainerHigh_highContrast">#363D3A</color>
     <color name="md_theme_surfaceContainerHighest_highContrast">#424846</color>
 
-    <color name="action_bar">#1B2023</color> <!-- md_theme_surfaceContainer (dark) - matches card color -->
-    <color name="detail_activity_background">#121212</color> <!-- Black for detail activity in dark mode -->
+    <color name="action_bar">#111111</color> <!-- Midnight panel -->
+    <color name="detail_activity_background">#070707</color> <!-- Midnight app background -->
 
     <!-- Chip colors -->
-    <color name="chip_background_color">#2C2C2C</color> <!-- Dark gray background -->
-    <color name="chip_background_checked">#4A4A4A</color> <!-- Lighter when selected in dark mode -->
+    <color name="chip_background_color">#2F2F2F</color> <!-- Midnight control -->
+    <color name="chip_background_checked">#3D3D3D</color> <!-- Midnight raised-hover -->
 </resources>

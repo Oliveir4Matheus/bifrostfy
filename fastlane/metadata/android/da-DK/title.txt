@@ -1,1 +1,1 @@
-ntfy - PUT/POST på din telefon
+bifrostfy - PUT/POST på din telefon

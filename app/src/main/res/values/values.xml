@@ -4,8 +4,8 @@
          The translatable="false" attribute is just an additional safety. -->
 
     <!-- Main app constants -->
-    <string name="app_name" translatable="false">ntfy</string>
-    <string name="app_base_url" translatable="false">https://ntfy.sh</string> <!-- If changed, you must also change google-services.json! -->
+    <string name="app_name" translatable="false">bifrostfy</string>
+    <string name="app_base_url" translatable="false">https://bifrostfy.example.com</string> <!-- If changed, you must also change google-services.json! -->
 
     <!-- Main activity -->
     <string name="main_menu_report_bug_url" translatable="false">https://github.com/binwiederhier/ntfy/issues</string>
@@ -21,6 +21,7 @@
     <string name="settings_notifications_insistent_max_priority_key" translatable="false">InsistentMaxPriority</string>
     <string name="settings_general_default_base_url_key" translatable="false">DefaultBaseURL</string>
     <string name="settings_general_users_key" translatable="false">ManageUsers</string>
+    <string name="settings_general_theme_key" translatable="false">ThemeSkin</string>
     <string name="settings_general_dark_mode_key" translatable="false">DarkMode</string>
     <string name="settings_general_language_key" translatable="false">Language</string>
     <string name="settings_general_dynamic_colors_key" translatable="false">DynamicColors</string>
@@ -224,5 +225,33 @@
         <item>-1</item>
         <item>1</item>
         <item>2</item>
+    </string-array>
+    <string-array name="settings_general_theme_entries">
+        <item>@string/settings_general_theme_entry_system</item>
+        <item>Midnight</item>
+        <item>Atelier</item>
+        <item>Foundry</item>
+        <item>Lagoon</item>
+        <item>Graphite</item>
+        <item>Linen</item>
+        <item>Dusk</item>
+        <item>Daylight</item>
+        <item>Meadow</item>
+        <item>Pop</item>
+        <item>Halloween</item>
+    </string-array>
+    <string-array name="settings_general_theme_values">
+        <item>system</item>
+        <item>midnight</item>
+        <item>atelier</item>
+        <item>foundry</item>
+        <item>lagoon</item>
+        <item>graphite</item>
+        <item>linen</item>
+        <item>dusk</item>
+        <item>daylight</item>
+        <item>meadow</item>
+        <item>pop</item>
+        <item>halloween</item>
     </string-array>
 </resources>

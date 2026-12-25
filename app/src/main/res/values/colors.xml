@@ -142,12 +142,12 @@
     <color name="md_theme_surfaceContainerHigh_highContrast">#CFD6D2</color>
     <color name="md_theme_surfaceContainerHighest_highContrast">#C1C8C5</color>
 
-    <color name="action_bar">#338574</color> <!-- md_theme_primary (light) -->
-    <color name="detail_activity_background">#EEEEEE</color> <!-- Light gray for detail activity in light mode -->
+    <color name="action_bar">#F5F7FB</color> <!-- Meadow panel -->
+    <color name="detail_activity_background">#FFFFFF</color> <!-- Meadow app background -->
 
     <!-- Chip colors -->
-    <color name="chip_background_color">#E8E8E8</color> <!-- Light gray background -->
-    <color name="chip_background_checked">#BDBDBD</color> <!-- Darker when selected -->
+    <color name="chip_background_color">#D3DBE8</color> <!-- Meadow control -->
+    <color name="chip_background_checked">#D6E6FB</color> <!-- Meadow raised-hover -->
 
     <!-- Remove black status bar in Action mode: https://stackoverflow.com/a/79456725 -->
     <color name="abc_decor_view_status_guard" tools:override="true">@android:color/transparent</color>

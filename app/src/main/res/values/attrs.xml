@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="actionBarBackground" format="color"/>
+    <attr name="actionBarForeground" format="color"/>
+    <attr name="detailActivityBackground" format="color"/>
+    <attr name="chipBackgroundColor" format="color"/>
+    <attr name="chipBackgroundChecked" format="color"/>
+</resources>

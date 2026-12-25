@@ -1,1 +1,1 @@
-ntfy - PUT/POST a telefonodra
+bifrostfy - PUT/POST a telefonodra

@@ -1,1 +1,1 @@
-ntfy - PUT/POST vers téléphone
+bifrostfy - PUT/POST vers téléphone

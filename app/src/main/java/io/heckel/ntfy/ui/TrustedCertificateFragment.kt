@@ -125,7 +125,7 @@ class TrustedCertificateFragment : DialogFragment() {
         setupView(view)
 
         // Build dialog
-        val dialog = Dialog(requireContext(), R.style.Theme_App_FullScreenDialog)
+        val dialog = BifrostTheme.fullScreenDialog(requireContext())
         dialog.setContentView(view)
         dialog.setCanceledOnTouchOutside(false)
 

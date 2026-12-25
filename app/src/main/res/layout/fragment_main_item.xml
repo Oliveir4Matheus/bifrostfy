@@ -14,7 +14,7 @@
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginTop="17dp" android:scaleType="fitStart"/>
     <TextView
-            android:text="ntfy.sh/example"
+            android:text="bifrostfy.example.com/example"
             android:layout_width="0dp"
             android:layout_height="wrap_content" android:id="@+id/main_item_text"
             app:layout_constraintTop_toTopOf="parent"

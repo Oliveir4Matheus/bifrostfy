@@ -23,9 +23,9 @@ import android.util.Base64
 import android.view.View
 import android.widget.Button
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import io.heckel.ntfy.R
+import io.heckel.ntfy.ui.BifrostTheme
 import io.heckel.ntfy.db.ACTION_PROGRESS_FAILED
 import io.heckel.ntfy.db.ACTION_PROGRESS_ONGOING
 import io.heckel.ntfy.db.ACTION_PROGRESS_SUCCESS
@@ -401,14 +401,9 @@ fun Context.systemDarkThemeOn(): Boolean {
 }
 
 fun isDarkThemeOn(context: Context): Boolean {
-    val darkMode = Repository.getInstance(context).getDarkMode()
-    if (darkMode == AppCompatDelegate.MODE_NIGHT_YES) {
-        return true
-    }
-    if (darkMode == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM && context.systemDarkThemeOn()) {
-        return true
-    }
-    return false
+    val repository = Repository.getInstance(context)
+    val preference = BifrostTheme.resolvePreference(repository.getThemeSkin(), repository.getDarkMode())
+    return BifrostTheme.resolveSkin(preference, context.systemDarkThemeOn()).dark
 }
 
 // https://cketti.de/2020/05/23/content-uris-and-okhttp/

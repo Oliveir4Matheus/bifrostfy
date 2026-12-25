@@ -1,0 +1,2 @@
+Bug fix:
+* Fix the launcher icon not updating after installing the Bifrostfy release by using dedicated fork launcher resources and the round adaptive icon.

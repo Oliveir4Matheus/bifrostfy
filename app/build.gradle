@@ -25,8 +25,8 @@ android {
         minSdkVersion 26
         targetSdkVersion 37
 
-        versionCode 65
-        versionName "1.26.1-bifrostfy"
+        versionCode 66
+        versionName "1.26.2-bifrostfy"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 

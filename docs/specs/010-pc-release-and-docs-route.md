@@ -1,6 +1,6 @@
 # 010 — PC release packaging and `/docs` route diagnosis
 
-Status: In progress.
+Status: Done.
 
 ## Goal
 
@@ -30,8 +30,17 @@ build includes documentation, and publish the Bifrostfy PC branch release artifa
 
 ## Verification
 
-- `/docs/` returns HTTP 200 with MkDocs HTML and a non-zero content length.
-- Web tests, lint and formatting checks pass.
-- Server build compiles with embedded docs/web assets; release archive contains the
-  `bifrostfy` binary and checksums.
-- GitHub branch, tag and release are verified with `git ls-remote` and `gh release view`.
+- Built MkDocs site with `mkdocs build` into `server/docs` (26,072-byte index.html).
+- Rebuilt local preview binary and restarted `127.0.0.1:2586`: `/docs/` returns HTTP 200
+  with MkDocs HTML (title `ntfy`) and non-zero length.
+- Web tests: 146 passed; ESLint 0 errors (8 pre-existing warnings); Prettier check passed;
+  production/PWA build passed.
+- Built release binary with `GOTOOLCHAIN=go1.27.5` (version `2.39.0-bifrostfy.1`); smoke
+  test on port `12587` returned `/docs/` HTTP 200 (26,072 bytes) and `/` HTTP 200 (5,581
+  bytes).
+- Branch `bifrost` pushed to `Oliveir4Matheus/bifrostfy`; tag
+  `v2.39.0-bifrostfy.1` pushed; GitHub release published:
+  https://github.com/Oliveir4Matheus/bifrostfy/releases/tag/v2.39.0-bifrostfy.1
+  with `bifrostfy_2.39.0-bifrostfy.1_linux_amd64.tar.gz` (sha256
+  `8111ceb684dfda9e8e1d429c1c89c6779aff06ae5a8c865aa8108a5e58870ef3`) and
+  `checksums.txt`.

@@ -29,9 +29,10 @@ settings submenus and `bifrostfy://` deep links on branch `bifrostfy-android`.
   `1.26.1-bifrostfy`, label `bifrostfy`; manifest scheme is `bifrostfy`.
 - APK signed with the local ignored `.signing/bifrostfy-release.jks` (V2 signature
   verified); certificate SHA-256 `3c6c273b80394230bb1f8f1203f37bd87f4de24a2f442452f83c3ed173ad7e2d`.
-- Branch `bifrostfy-android` pushed to `Oliveir4Matheus/ntfy-android`; tag
-  `v1.26.1-bifrostfy` pushed; GitHub release published:
-  https://github.com/Oliveir4Matheus/ntfy-android/releases/tag/v1.26.1-bifrostfy
+- Android source lives as the separate branch `bifrostfy-android` inside the
+  `Oliveir4Matheus/bifrostfy` repository (pushed alongside the PC branch `bifrost`);
+  tag `v1.26.1-bifrostfy` and the GitHub release live in that same repository:
+  https://github.com/Oliveir4Matheus/bifrostfy/releases/tag/v1.26.1-bifrostfy
   with `bifrostfy-1.26.1-bifrostfy-fdroid.apk` (sha256
   `4929bdd7a23de0e1fab0a90ebad3068d5cb960c3499d6258b13d6833714cd1fe`).
 - Keystore and password remain local under ignored `.signing/`; never committed.

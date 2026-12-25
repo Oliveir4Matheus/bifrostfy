@@ -1,5 +1,5 @@
 # Bifrostfy Android App
-This is the Bifrostfy fork of the [ntfy](https://github.com/binwiederhier/ntfy) Android app. APK files are published on the [Bifrostfy releases page](https://github.com/Oliveir4Matheus/ntfy-android/releases).
+This is the Bifrostfy fork of the [ntfy](https://github.com/binwiederhier/ntfy) Android app. APK files are published on the [Bifrostfy releases page](https://github.com/Oliveir4Matheus/bifrostfy/releases).
 
 If you're downloading the APKs from GitHub, they are signed with a certificate with the following SHA-256 fingerprint: `3c6c273b80394230bb1f8f1203f37bd87f4de24a2f442452f83c3ed173ad7e2d`.
 

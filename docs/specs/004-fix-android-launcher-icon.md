@@ -1,6 +1,6 @@
 # 004 — Fix Android launcher icon not updating
 
-Status: In progress.
+Status: Done.
 
 ## Problem
 
@@ -26,9 +26,21 @@ launcher/icon-cache reuse and stale round-icon behavior (`roundIcon` still point
 
 ## Verification
 
-- Verify resource names in built APK via `aapt dump badging/resources` and confirm manifest
-  icon/roundIcon point to the new resources.
-- Verify adaptive XML references the new color/foreground/monochrome resources and that the
-  legacy PNGs are the Bifrost mark.
-- Run unit tests, assemble signed F-Droid release, verify signature and badging, publish
-  release, and confirm asset URL/hash.
+- Built signed F-Droid release v1.26.2-bifrostfy (versionCode 66, versionName
+  `1.26.2-bifrostfy`) with `Android_SDK=/tmp/android-sdk` and ignored `.signing/` keystore.
+- `aapt dump badging`: package `io.heckel.ntfy`, label `bifrostfy`, versionCode `66`,
+  versionName `1.26.2-bifrostfy`.
+- APK resource table contains only new launcher resources
+  (`mipmap/bifrostfy_launcher`, `mipmap/bifrostfy_launcher_round`,
+  `drawable/bifrostfy_launcher_foreground`, `drawable/bifrostfy_launcher_monochrome`,
+  `color/bifrostfy_launcher_background`); manifest `icon` resolves to the new launcher and
+  `roundIcon` to the new round launcher.
+- APK signature verified with the existing ignored key (SHA-256
+  `3c6c273b80394230bb1f8f1203f37bd87f4de24a2f442452f83c3ed173ad7e2d`).
+- Unit tests and `assembleFdroidRelease` passed.
+- Published new release and binary to `Oliveir4Matheus/bifrostfy` on branch
+  `bifrostfy-android`; asset `bifrostfy-1.26.2-bifrostfy-fdroid.apk` (SHA-256
+  `eeaef24b2356c86ed27c1a92e245caa8ecd9e9c7643413316869b65a30a8495c`).
+- To guarantee launcher refresh on an existing phone, update to v1.26.2; if the old icon
+  remains cached by the launcher, uninstall the previous Bifrostfy/ntfy app first and
+  reinstall.

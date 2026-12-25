@@ -427,6 +427,16 @@
     <string name="settings_general_dynamic_colors_summary_enabled">A usar as cores dinâmicas do sistema</string>
     <string name="settings_general_dynamic_colors_summary_disabled">A usar as cores do tema bifrostfy</string>
     <string name="settings_general_message_bar_title">Mostrar barra de mensagem</string>
+    <string name="settings_general_overlay_badge_title">Sobrepor outros apps</string>
+    <string name="settings_general_overlay_badge_summary_enabled">Ícone flutuante pequeno do bifrostfy com contagem de notificações não lidas</string>
+    <string name="settings_general_overlay_badge_summary_disabled">Ícone flutuante desativado</string>
+    <string name="settings_general_overlay_badge_summary_permission_needed">Permita “Exibir sobre outros apps” para mostrar o ícone flutuante</string>
+    <string name="overlay_badge_content_description">Ícone flutuante do bifrostfy</string>
+    <string name="overlay_badge_content_description_count">Ícone flutuante do bifrostfy, %1$d notificações não lidas</string>
+    <string name="overlay_permission_dialog_title">Mostrar ícone flutuante</string>
+    <string name="overlay_permission_dialog_message">Permita que o bifrostfy seja exibido sobre outros apps para mostrar o pequeno ícone flutuante com a contagem de notificações não lidas. Toque em Abrir configurações e ative “Exibir sobre outros apps”.</string>
+    <string name="overlay_permission_dialog_open_settings">Abrir configurações</string>
+    <string name="overlay_permission_dialog_later">Depois</string>
     <string name="settings_general_message_bar_summary_enabled">Barra de mensagem mostrada abaixo da visão de tópico</string>
     <string name="settings_general_message_bar_summary_disabled">Botão de publicação mostrado abaixo da visão de tópico</string>
     <string name="settings_advanced_connection_alert_title">Alertar quando desconectada</string>

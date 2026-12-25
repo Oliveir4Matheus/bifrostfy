@@ -8,6 +8,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -28,6 +29,7 @@ class RepositoryTest {
             .allowMainThreadQueries()
             .build()
         val sharedPrefs = context.getSharedPreferences("RepositoryTest", Context.MODE_PRIVATE)
+        sharedPrefs.edit().clear().commit()
         repository = Repository(sharedPrefs, database)
     }
 
@@ -60,6 +62,28 @@ class RepositoryTest {
         assertEquals("c", repository.getSubscription(1)?.lastNotificationId)
     }
 
+    @Test
+    fun unreadCountAndLatestNotificationTrackActiveNotifications() = runBlocking {
+        repository.addSubscription(newSubscription(id = 1, lastNotificationId = null))
+        assertTrue(repository.addNotification(newNotification(id = "read", subscriptionId = 1, timestamp = 1001, notificationId = 0)))
+        assertTrue(repository.addNotification(newNotification(id = "unread-a", subscriptionId = 1, timestamp = 1002, notificationId = 11)))
+        assertTrue(repository.addNotification(newNotification(id = "unread-b", subscriptionId = 1, timestamp = 1003, notificationId = 12)))
+        assertEquals(2, repository.getUnreadNotificationCount())
+        assertEquals("unread-b", repository.getLatestUnreadNotification()?.id)
+        repository.markAllAsRead(1)
+        assertEquals(0, repository.getUnreadNotificationCount())
+        assertNull(repository.getLatestUnreadNotification())
+    }
+
+    @Test
+    fun overlayBadgePreferenceDefaultsOnAndPersists() {
+        assertTrue(repository.getOverlayBadgeEnabled())
+        repository.setOverlayBadgeEnabled(false)
+        assertFalse(repository.getOverlayBadgeEnabled())
+        repository.setOverlayBadgeEnabled(true)
+        assertTrue(repository.getOverlayBadgeEnabled())
+    }
+
     companion object {
         fun newSubscription(id: Long, lastNotificationId: String?, baseUrl: String = "https://ntfy.sh", topic: String = "topic$id"): Subscription {
             return Subscription(
@@ -80,7 +104,7 @@ class RepositoryTest {
             )
         }
 
-        fun newNotification(id: String, subscriptionId: Long, timestamp: Long = 1000, event: String = ApiService.EVENT_MESSAGE): Notification {
+        fun newNotification(id: String, subscriptionId: Long, timestamp: Long = 1000, notificationId: Int = 0, event: String = ApiService.EVENT_MESSAGE): Notification {
             return Notification(
                 id = id,
                 subscriptionId = subscriptionId,
@@ -90,7 +114,7 @@ class RepositoryTest {
                 message = "message $id",
                 contentType = "",
                 encoding = "",
-                notificationId = 0,
+                notificationId = notificationId,
                 priority = 3,
                 tags = "",
                 click = "",

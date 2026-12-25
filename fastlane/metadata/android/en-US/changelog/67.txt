@@ -1,0 +1,5 @@
+Bifrostfy feature update:
+* Add a small floating Bifrostfy icon over other apps, draggable and clickable to open the latest unread notification.
+* Show the unread notification count next to the floating icon when notifications arrive.
+* Add a Settings -> General toggle and overlay permission prompt for "Display over other apps".
+* Fix launcher icon handling with dedicated Bifrostfy launcher resources.

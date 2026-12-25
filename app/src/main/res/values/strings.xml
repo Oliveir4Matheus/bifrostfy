@@ -409,6 +409,16 @@
     <string name="settings_general_dynamic_colors_summary_enabled">Using the dynamic system colors</string>
     <string name="settings_general_dynamic_colors_summary_disabled">Using the bifrostfy theme colors</string>
     <string name="settings_general_message_bar_title">Show message bar</string>
+    <string name="settings_general_overlay_badge_title">Display over other apps</string>
+    <string name="settings_general_overlay_badge_summary_enabled">Small floating Bifrostfy icon with unread notification count</string>
+    <string name="settings_general_overlay_badge_summary_disabled">Floating icon disabled</string>
+    <string name="settings_general_overlay_badge_summary_permission_needed">Allow "Display over other apps" to show the floating icon</string>
+    <string name="overlay_badge_content_description">Bifrostfy floating badge</string>
+    <string name="overlay_badge_content_description_count">Bifrostfy floating badge, %1$d unread notifications</string>
+    <string name="overlay_permission_dialog_title">Show floating badge</string>
+    <string name="overlay_permission_dialog_message">Allow bifrostfy to display over other apps to show the small floating icon with the unread notification count. Tap Open settings and enable "Display over other apps".</string>
+    <string name="overlay_permission_dialog_open_settings">Open settings</string>
+    <string name="overlay_permission_dialog_later">Later</string>
     <string name="settings_general_message_bar_summary_enabled">Message bar shown at bottom of topic view</string>
     <string name="settings_general_message_bar_summary_disabled">Publish button shown at bottom of topic view</string>
     <string name="settings_backup_restore_header">Backup &amp; Restore</string>

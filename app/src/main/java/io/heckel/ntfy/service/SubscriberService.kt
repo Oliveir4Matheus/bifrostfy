@@ -17,6 +17,8 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.widget.Toast
 import androidx.core.app.NotificationCompat
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.Observer
 import io.heckel.ntfy.BuildConfig
 import io.heckel.ntfy.R
 import io.heckel.ntfy.app.Application
@@ -27,6 +29,7 @@ import io.heckel.ntfy.msg.ApiService
 import io.heckel.ntfy.msg.NotificationDispatcher
 import io.heckel.ntfy.ui.Colors
 import io.heckel.ntfy.ui.MainActivity
+import io.heckel.ntfy.ui.OverlayBadgeController
 import io.heckel.ntfy.util.HttpUtil
 import io.heckel.ntfy.util.Log
 import io.heckel.ntfy.util.isNetworkAvailable
@@ -75,6 +78,8 @@ class SubscriberService : Service() {
     private var notificationManager: NotificationManager? = null
     private var serviceNotification: Notification? = null
     private val refreshMutex = Mutex() // Ensure refreshConnections() is only run one at a time
+    private var overlaySubscriptions: LiveData<List<Subscription>>? = null
+    private val overlayObserver = Observer<List<Subscription>> { OverlayBadgeController.refresh(applicationContext) }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         Log.d(TAG, "onStartCommand executed with startId: $startId")
@@ -104,6 +109,9 @@ class SubscriberService : Service() {
 
         Log.init(this) // Init logs in all entry points
         Log.d(TAG, "Subscriber service has been created")
+
+        overlaySubscriptions = repository.getSubscriptionsLiveData().also { it.observeForever(overlayObserver) }
+        OverlayBadgeController.refresh(applicationContext)
 
         initializeForegroundState()
     }
@@ -148,6 +156,9 @@ class SubscriberService : Service() {
 
     override fun onDestroy() {
         Log.d(TAG, "Subscriber service has been destroyed")
+        overlaySubscriptions?.removeObserver(overlayObserver)
+        overlaySubscriptions = null
+        OverlayBadgeController.hide(applicationContext)
         stopService()
         sendBroadcast(Intent(this, AutoRestartReceiver::class.java)) // Restart it if necessary!
         super.onDestroy()

@@ -4,6 +4,7 @@ import android.content.Context
 import io.heckel.ntfy.db.Notification
 import io.heckel.ntfy.db.Repository
 import io.heckel.ntfy.db.Subscription
+import io.heckel.ntfy.ui.OverlayBadgeController
 import io.heckel.ntfy.up.Distributor
 import io.heckel.ntfy.util.Log
 import io.heckel.ntfy.util.decodeBytesMessage
@@ -52,6 +53,7 @@ class NotificationDispatcher(val context: Context, val repository: Repository) {
         } else if (downloadIcon) {
             DownloadManager.enqueue(context, notification.id, userAction = false, type = DownloadType.ICON)
         }
+        OverlayBadgeController.refresh(context)
     }
 
     private fun shouldDownloadAttachment(notification: Notification): Boolean {

@@ -186,6 +186,14 @@ class Repository(private val sharedPrefs: SharedPreferences, database: Database)
         notificationDao.markAllAsRead(subscriptionId)
     }
 
+    fun getUnreadNotificationCount(): Int {
+        return notificationDao.unreadCount()
+    }
+
+    fun getLatestUnreadNotification(): Notification? {
+        return notificationDao.latestUnread()
+    }
+
     fun markAsReadBySequenceId(subscriptionId: Long, sequenceId: String) {
         notificationDao.markAsReadBySequenceId(subscriptionId, sequenceId)
     }
@@ -422,6 +430,16 @@ class Repository(private val sharedPrefs: SharedPreferences, database: Database)
     fun setMessageBarEnabled(enabled: Boolean) {
         sharedPrefs.edit {
             putBoolean(SHARED_PREFS_MESSAGE_BAR_ENABLED, enabled)
+        }
+    }
+
+    fun getOverlayBadgeEnabled(): Boolean {
+        return sharedPrefs.getBoolean(SHARED_PREFS_OVERLAY_BADGE_ENABLED, true)
+    }
+
+    fun setOverlayBadgeEnabled(enabled: Boolean) {
+        sharedPrefs.edit {
+            putBoolean(SHARED_PREFS_OVERLAY_BADGE_ENABLED, enabled)
         }
     }
 
@@ -670,6 +688,7 @@ class Repository(private val sharedPrefs: SharedPreferences, database: Database)
         const val SHARED_PREFS_INSISTENT_MAX_PRIORITY_ENABLED = "InsistentMaxPriority"
         const val SHARED_PREFS_RECORD_LOGS_ENABLED = "RecordLogs"
         const val SHARED_PREFS_MESSAGE_BAR_ENABLED = "MessageBarEnabled"
+        const val SHARED_PREFS_OVERLAY_BADGE_ENABLED = "OverlayBadgeEnabled"
         const val SHARED_PREFS_BATTERY_OPTIMIZATIONS_REMIND_TIME = "BatteryOptimizationsRemindTime" // Timestamp as millis
         const val SHARED_PREFS_WEBSOCKET_REMIND_TIME = "JsonStreamRemindTime" // "Use WebSocket" banner (used to be JSON stream deprecation banner), timestamp as millis
         const val SHARED_PREFS_WEBSOCKET_RECONNECT_REMIND_TIME = "WebSocketReconnectRemindTime" // Timestamp as millis

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlay_badge_root"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="2dp">
+
+    <ImageView
+        android:id="@+id/overlay_badge_icon"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:background="@drawable/bg_overlay_badge_icon"
+        android:contentDescription="@null"
+        android:padding="5dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/bifrostfy_launcher_monochrome" />
+
+    <TextView
+        android:id="@+id/overlay_badge_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="3dp"
+        android:background="@drawable/bg_overlay_badge_count"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:minWidth="18dp"
+        android:minHeight="18dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:textColor="#FFFFFF"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</LinearLayout>

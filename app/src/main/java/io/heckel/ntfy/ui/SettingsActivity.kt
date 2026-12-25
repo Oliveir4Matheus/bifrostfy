@@ -174,6 +174,11 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
         if (this::settingsFragment.isInitialized) {
             settingsFragment.updateExactAlarmsPref()
         }
+        OverlayBadgeController.refresh(applicationContext)
+        if (this::repository.isInitialized && this::serviceManager.isInitialized &&
+            repository.getOverlayBadgeEnabled() && Settings.canDrawOverlays(this)) {
+            serviceManager.refresh()
+        }
     }
 
     class SettingsFragment : BasePreferenceFragment() {
@@ -525,6 +530,31 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                     getString(R.string.settings_general_message_bar_summary_enabled)
                 } else {
                     getString(R.string.settings_general_message_bar_summary_disabled)
+                }
+            }
+
+            // Floating overlay badge over other apps
+            val overlayBadgePrefId = context?.getString(R.string.settings_general_overlay_badge_key)
+            val overlayBadge: SwitchPreferenceCompat? = overlayBadgePrefId?.let { findPreference(it) }
+            overlayBadge?.isChecked = repository.getOverlayBadgeEnabled()
+            overlayBadge?.preferenceDataStore = object : PreferenceDataStore() {
+                override fun putBoolean(key: String?, value: Boolean) {
+                    repository.setOverlayBadgeEnabled(value)
+                    if (value && !Settings.canDrawOverlays(requireContext())) {
+                        openOverlayPermissionSettings(requireContext())
+                    }
+                    OverlayBadgeController.refresh(requireContext())
+                    serviceManager.refresh()
+                }
+                override fun getBoolean(key: String?, defValue: Boolean): Boolean {
+                    return repository.getOverlayBadgeEnabled()
+                }
+            }
+            overlayBadge?.summaryProvider = Preference.SummaryProvider<SwitchPreferenceCompat> { pref ->
+                when {
+                    !pref.isChecked -> getString(R.string.settings_general_overlay_badge_summary_disabled)
+                    !Settings.canDrawOverlays(requireContext()) -> getString(R.string.settings_general_overlay_badge_summary_permission_needed)
+                    else -> getString(R.string.settings_general_overlay_badge_summary_enabled)
                 }
             }
 

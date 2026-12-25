@@ -382,6 +382,7 @@ class MainActivity : AppCompatActivity(), AddFragment.SubscribeListener, Notific
 
         // Permissions
         maybeRequestPermissions()
+        maybeRequestOverlayPermission()
 
         // FIXME 2026-05-04: Remove this migration after 1 month
         migrateSubscriptionIconsFromCache()
@@ -412,12 +413,29 @@ class MainActivity : AppCompatActivity(), AddFragment.SubscribeListener, Notific
         }
     }
 
+    private fun maybeRequestOverlayPermission() {
+        if (!repository.getOverlayBadgeEnabled() || Settings.canDrawOverlays(this) || overlayPermissionPromptShown) {
+            return
+        }
+        overlayPermissionPromptShown = true
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.overlay_permission_dialog_title)
+            .setMessage(R.string.overlay_permission_dialog_message)
+            .setPositiveButton(R.string.overlay_permission_dialog_open_settings) { _, _ ->
+                openOverlayPermissionSettings(this)
+            }
+            .setNegativeButton(R.string.overlay_permission_dialog_later, null)
+            .show()
+    }
+
     override fun onResume() {
         super.onResume()
         showHideNotificationMenuItems()
         showHideConnectionErrorMenuItem(repository.getConnectionDetails())
         showHideNoNetworkBanner()
         redrawList()
+        OverlayBadgeController.refresh(applicationContext)
+        SubscriberServiceManager.refresh(this)
     }
 
     private fun showHideBatteryBanner(subscriptions: List<Subscription>) {
@@ -949,6 +967,7 @@ class MainActivity : AppCompatActivity(), AddFragment.SubscribeListener, Notific
 
     companion object {
         const val TAG = "NtfyMainActivity"
+        private var overlayPermissionPromptShown = false
         const val EXTRA_SUBSCRIPTION_ID = "subscriptionId"
         const val EXTRA_SUBSCRIPTION_BASE_URL = "subscriptionBaseUrl"
         const val EXTRA_SUBSCRIPTION_TOPIC = "subscriptionTopic"

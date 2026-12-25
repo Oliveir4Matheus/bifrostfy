@@ -38,6 +38,11 @@
         <Preference
                 app:key="@string/settings_general_default_base_url_key"
                 app:title="@string/settings_general_default_base_url_title" />
+        <SwitchPreferenceCompat
+                app:key="@string/settings_general_overlay_badge_key"
+                app:title="@string/settings_general_overlay_badge_title"
+                app:summary="@string/settings_general_overlay_badge_summary_enabled"
+                app:defaultValue="true"/>
         <Preference
                 app:key="@string/settings_general_users_key"
                 app:title="@string/settings_general_users_title"

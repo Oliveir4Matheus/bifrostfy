@@ -2,6 +2,7 @@ package io.heckel.ntfy.service
 
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 import androidx.core.content.ContextCompat
 import androidx.work.*
 import io.heckel.ntfy.app.Application
@@ -41,8 +42,9 @@ class SubscriberServiceManager(private val context: Context) {
                 val app = context.applicationContext as Application
                 val subscriptionIdsWithInstantStatus = app.repository.getSubscriptionIdsWithInstantStatus()
                 val instantSubscriptions = subscriptionIdsWithInstantStatus.toList().filter { (_, instant) -> instant }.size
-                if (instantSubscriptions > 0) {
-                    // We have instant subscriptions, start the service
+                val overlayBadgeActive = app.repository.getOverlayBadgeEnabled() && Settings.canDrawOverlays(context)
+                if (instantSubscriptions > 0 || overlayBadgeActive) {
+                    // We have instant subscriptions or the floating badge enabled, start the service
                     Log.d(TAG, "ServiceStartWorker: Starting foreground service (work ID: ${id})")
                     Intent(context, SubscriberService::class.java).also {
                         it.action = SubscriberService.Action.START.name

@@ -954,14 +954,14 @@ const DropBox = () => {
         right: 0,
         bottom: 0,
         zIndex: 10000,
-        backgroundColor: "#ffffffbb",
+        backgroundColor: (theme) => (theme.palette.mode === "light" ? "rgba(255, 255, 255, 0.88)" : "rgba(7, 7, 7, 0.88)"),
       }}
     >
       <Box
         sx={{
           position: "absolute",
-          border: "3px dashed #ccc",
-          borderRadius: "5px",
+          border: (theme) => `3px dashed ${theme.palette.divider}`,
+          borderRadius: "12px",
           left: "40px",
           top: "40px",
           right: "40px",

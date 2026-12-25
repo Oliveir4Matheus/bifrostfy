@@ -1,7 +1,7 @@
 # CLI internals
 
 How the `ntfy` binary's commands are built, how the publish/subscribe client works, where config files are read
-from, and how `ntfy serve` turns flags into a running server. Code is in `main.go`, `cmd/` and `client/` in this
+from, and how `bifrostfy serve` turns flags into a running server. Code is in `main.go`, `cmd/` and `client/` in this
 repo. See [web-app.md](web-app.md#cross-client-feature-matrix) for how the CLI compares to the other clients.
 
 ## Command framework
@@ -78,7 +78,7 @@ directly (Postgres if `database-url`, else SQLite `auth-file`), with provisionin
 | Windows (`client/config_windows.go`) | | `%AppData%\ntfy\client.yml` |
 
 `loadConfig` (`cmd/subscribe.go`, also used by `publish`): `--config`, else the default file if it exists, else
-`client.NewConfig()` (host `https://ntfy.sh`). Plain YAML unmarshal into `client.Config`, no `altsrc`; flags are
+`client.NewConfig()` (no default host; short topic names require `default-host`). Plain YAML unmarshal into `client.Config`, no `altsrc`; flags are
 applied in code on top.
 
 | Key | Meaning |
@@ -110,7 +110,7 @@ sequenceDiagram
     participant P as execPublish
     participant C as client.Client
     participant S as ntfy server
-    U->>P: ntfy publish [flags] topic [message]
+    U->>P: bifrostfy publish [flags] topic [message]
     P->>P: loadConfig client.yml
     P->>P: parseTopicMessageCommand: --message, args, or stdin up to 1 MB
     opt --wait-pid or --wait-cmd
@@ -140,7 +140,7 @@ sequenceDiagram
     participant C as client.Client
     participant S as ntfy server
     participant Sh as sh -c script
-    U->>X: ntfy sub --from-config, or ntfy sub topic [command]
+    U->>X: bifrostfy sub --from-config, or bifrostfy sub topic [command]
     X->>X: loadConfig, without --from-config wipe conf.Subscribe
     alt --poll
         X->>C: doPoll -> Poll per topic
@@ -188,7 +188,7 @@ sequenceDiagram
 ## How `serve` starts up
 
 ```
-ntfy serve
+bifrostfy serve
 +- initConfigFileInputSourceFunc         server.yml -> flags (altsrc)
 +- initLogFunc
 +- execServe                              cmd/serve.go

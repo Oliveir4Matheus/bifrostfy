@@ -30,20 +30,20 @@ to `NTFY_CLUSTER_LISTEN`. This applies to `cluster-node-id`, `cluster-listen`, `
 
 ## Previous deprecations
 
-### ntfy CLI: `ntfy publish --env-topic` will be removed
+### ntfy CLI: `bifrostfy publish --env-topic` will be removed
 > Active since 2022-06-20, behavior changed with v1.30.1
 
-The `ntfy publish --env-topic` option will be removed. It'll still be possible to specify a topic via the
+The `bifrostfy publish --env-topic` option will be removed. It'll still be possible to specify a topic via the
 `NTFY_TOPIC` environment variable, but it won't be necessary anymore to specify the `--env-topic` flag.
 
 === "Before"
     ```
-    $ NTFY_TOPIC=mytopic ntfy publish --env-topic "this is the message"
+    $ NTFY_TOPIC=mytopic bifrostfy publish --env-topic "this is the message"
     ```
 
 === "After"
     ```
-    $ NTFY_TOPIC=mytopic ntfy publish "this is the message"
+    $ NTFY_TOPIC=mytopic bifrostfy publish "this is the message"
     ```
 
 ### <del>Android app: WebSockets will become the default connection protocol</del>
@@ -61,11 +61,11 @@ it will not work with servers older than v1.16.0 anymore. This is to simplify ha
 
 The `since=<timestamp>` endpoint will continue to work. This is merely a notice that the Android app behavior will change.
 
-### Running server via `ntfy` (instead of `ntfy serve`)
+### Running server via `ntfy` (instead of `bifrostfy serve`)
 > Deprecated 2021-12-17, behavior changed with v1.10.0
 
 As more commands are added to the `ntfy` CLI tool, using just `ntfy` to run the server is not practical
-anymore. Please use `ntfy serve` instead. This also applies to Docker images, as they can also execute more than
+anymore. Please use `bifrostfy serve` instead. This also applies to Docker images, as they can also execute more than
 just the server.
 
 === "Before"
@@ -76,7 +76,7 @@ just the server.
 
 === "After"
     ```
-    $ ntfy serve
+    $ bifrostfy serve
     2021/12/17 08:16:01 Listening on :80/http
     ```
 

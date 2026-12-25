@@ -30,6 +30,7 @@ test("add, edit and delete a reservation in settings", async ({ page, request, u
   const topic = unique("reserved");
   await login(page, username);
   await page.goto("/settings");
+  await page.getByRole("tab", { name: "Reserved topics", exact: true }).click();
 
   // Add as "everyone can subscribe"
   await page.getByRole("button", { name: "Add reserved topic" }).click();
@@ -49,6 +50,7 @@ test("add, edit and delete a reservation in settings", async ({ page, request, u
 
   // Edit to "everyone can publish and subscribe"
   await page.goto("/settings");
+  await page.getByRole("tab", { name: "Reserved topics", exact: true }).click();
   await row.getByRole("button", { name: "Edit topic access" }).click();
   dialog = page.getByRole("dialog", { name: "Edit reserved topic" });
   await dialog.getByRole("combobox").click();
@@ -95,6 +97,7 @@ test("an already reserved topic cannot be taken", async ({ page, request, users 
 
   await login(page, await users.create({ paid: true }));
   await page.goto("/settings");
+  await page.getByRole("tab", { name: "Reserved topics", exact: true }).click();
   await page.getByRole("button", { name: "Add reserved topic" }).click();
   const dialog = page.getByRole("dialog", { name: "Reserve topic" });
   await dialog.getByRole("textbox", { name: "Topic", exact: true }).fill(topic);

@@ -356,7 +356,7 @@ compiles it out (`server/server_webpush_dummy.go`).
 
 | Key | Meaning |
 |---|---|
-| `web-push-public-key` / `web-push-private-key` | VAPID keys (`ntfy webpush keys`); public key non-empty enables |
+| `web-push-public-key` / `web-push-private-key` | VAPID keys (`bifrostfy webpush keys`); public key non-empty enables |
 | `web-push-file` | SQLite store; must be empty with `database-url` (Postgres is used) |
 | `web-push-email-address` | VAPID `Subscriber` contact |
 | `web-push-startup-queries` | SQLite statements run at startup |
@@ -759,7 +759,7 @@ erDiagram
 | `u_Q9w8E7r6T5y4` | none | `cus_K3lMnO...` | | | | 0 | 0 |
 
 The second row is a cancelled user: the deleted webhook reset the tier but kept the customer ID for a later checkout.
-Tiers map to Stripe by price ID (`TierByStripePrice`), set with `ntfy tier add|change --stripe-monthly-price-id
+Tiers map to Stripe by price ID (`TierByStripePrice`), set with `bifrostfy tier add|change --stripe-monthly-price-id
 --stripe-yearly-price-id` (both or neither). `GET /v1/account/billing/tiers` lists a synthetic Free tier plus every tier
 whose monthly and yearly prices are both active in Stripe; a tier missing either is silently hidden.
 
@@ -785,7 +785,7 @@ sequenceDiagram
     S-->>W: 303 to /account
 ```
 
-The success redirect is the only place the ntfy user is linked to the Stripe customer.
+The success redirect is the only place the bifrostfy user is linked to the Stripe customer.
 
 | Flow | Method and path | Notes |
 |---|---|---|

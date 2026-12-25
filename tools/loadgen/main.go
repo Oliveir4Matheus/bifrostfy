@@ -10,10 +10,11 @@ import (
 )
 
 func main() {
-	baseURL := "https://staging.ntfy.sh"
-	if len(os.Args) > 1 {
-		baseURL = os.Args[1]
+	if len(os.Args) < 2 {
+		fmt.Fprintln(os.Stderr, "usage: loadgen BASE_URL")
+		os.Exit(1)
 	}
+	baseURL := os.Args[1]
 	for i := 0; i < 2000; i++ {
 		go subscribe(i, baseURL)
 	}
@@ -54,7 +55,7 @@ func poll(worker int, baseURL string) {
 	ctx, cancel := context.WithTimeout(context.Background(), time.Second*2)
 	defer cancel()
 
-	//req, _ := http.NewRequestWithContext(ctx, "GET", fmt.Sprintf("https://staging.ntfy.sh/%s/json?poll=1&since=all", topic), nil)
+	// req, _ := http.NewRequestWithContext(ctx, "GET", fmt.Sprintf("%s/%s/json?poll=1&since=all", baseURL, topic), nil)
 	req, _ := http.NewRequestWithContext(ctx, "GET", fmt.Sprintf("%s/%s/json?poll=1&since=all", baseURL, topic), nil)
 	req.Header.Set("X-Forwarded-For", ip)
 

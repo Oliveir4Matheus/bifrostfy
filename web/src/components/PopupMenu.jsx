@@ -1,7 +1,8 @@
-import { Fade, Menu } from "@mui/material";
+import { Fade, Menu, useTheme } from "@mui/material";
 import * as React from "react";
 
 const PopupMenu = (props) => {
+  const theme = useTheme();
   const horizontal = props.horizontal ?? "left";
   const arrow = horizontal === "right" ? { right: 19 } : { left: 19 };
   return (
@@ -16,7 +17,10 @@ const PopupMenu = (props) => {
           elevation: 0,
           sx: {
             overflow: "visible",
-            filter: "drop-shadow(0px 2px 8px rgba(0,0,0,0.32))",
+            filter:
+              theme.palette.mode === "light"
+                ? "drop-shadow(0px 4px 14px rgba(13, 21, 34, 0.14))"
+                : "drop-shadow(0px 4px 14px rgba(0, 0, 0, 0.45))",
             mt: 1.5,
             "& .MuiAvatar-root": {
               width: 32,

@@ -33,7 +33,7 @@ simple message using a POST request:
 
 === "ntfy CLI"
     ```
-    ntfy publish mytopic "Backup successful 😀"
+    bifrostfy publish mytopic "Backup successful 😀"
     ```
 
 === "HTTP"

@@ -46,10 +46,10 @@ export default defineConfig(({ mode }) => ({
       },
       // The actual prod manifest is served from the go server, see server.go handleWebManifest.
       manifest: mode === "development" && {
-        theme_color: "#317f6f",
+        theme_color: "#0071e3",
         icons: [
           {
-            src: "/static/images/pwa-192x192.png",
+            src: "/static/images/bifrost-192x192.png",
             sizes: "192x192",
             type: "image/png",
           },

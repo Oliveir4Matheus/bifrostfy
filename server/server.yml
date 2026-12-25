@@ -395,17 +395,17 @@
 # privacy-url:
 # legal-notice-url:
 
-# Server URL of a Firebase/APNS-connected ntfy server (likely "https://ntfy.sh").
+# Server URL of an upstream ntfy server connected to Firebase/APNS (for example a self-hosted server).
 #
 # iOS users:
-#   If you use the iOS ntfy app, you MUST configure this to receive timely notifications. You'll like want this:
-#   upstream-base-url: "https://ntfy.sh"
+#   If you use the iOS ntfy app, you may configure an upstream server to receive timely notifications.
+#   upstream-base-url: "https://ntfy.example.com"
 #
 # If set, all incoming messages will publish a "poll_request" message to the configured upstream server, containing
 # the message ID of the original message, instructing the iOS app to poll this server for the actual message contents.
 # This is to prevent the upstream server and Firebase/APNS from being able to read the message.
 #
-# - upstream-base-url is the base URL of the upstream server. Should be "https://ntfy.sh".
+# - upstream-base-url is the base URL of the upstream server. It must be a server you configure.
 # - upstream-access-token is the token used to authenticate with the upstream server. This is only required
 #   if you exceed the upstream rate limits, or the upstream server requires authentication.
 #

@@ -21,7 +21,7 @@ var flagsToken = append([]cli.Flag{}, flagsUser...)
 var cmdToken = &cli.Command{
 	Name:      "token",
 	Usage:     "Create, list or delete user tokens",
-	UsageText: "ntfy token [list|add|remove] ...",
+	UsageText: "bifrostfy token [list|add|remove] ...",
 	Flags:     flagsToken,
 	Before:    initConfigFileInputSourceFunc("config", flagsToken, initLogFunc),
 	Category:  categoryServer,
@@ -30,7 +30,7 @@ var cmdToken = &cli.Command{
 			Name:      "add",
 			Aliases:   []string{"a"},
 			Usage:     "Create a new token",
-			UsageText: "ntfy token add [--expires=<duration>] [--label=..] USERNAME",
+			UsageText: "bifrostfy token add [--expires=<duration>] [--label=..] USERNAME",
 			Action:    execTokenAdd,
 			Flags: []cli.Flag{
 				&cli.StringFlag{Name: "expires", Aliases: []string{"e"}, Value: "", Usage: "token expires after"},
@@ -46,21 +46,21 @@ This is a server-only command. It directly reads from user.db as defined in the 
 file server.yml. The command only works if 'auth-file' is properly defined.
 
 Examples:
-  ntfy token add phil                   # Create token for user phil which never expires
-  ntfy token add --expires=2d phil      # Create token for user phil which expires in 2 days
-  ntfy token add -e "tuesday, 8pm" phil # Create token for user phil which expires next Tuesday
-  ntfy token add -l backups phil        # Create token for user phil with label "backups"`,
+  bifrostfy token add phil                   # Create token for user phil which never expires
+  bifrostfy token add --expires=2d phil      # Create token for user phil which expires in 2 days
+  bifrostfy token add -e "tuesday, 8pm" phil # Create token for user phil which expires next Tuesday
+  bifrostfy token add -l backups phil        # Create token for user phil with label "backups"`,
 		},
 		{
 			Name:      "remove",
 			Aliases:   []string{"del", "rm"},
 			Usage:     "Removes a token",
-			UsageText: "ntfy token remove USERNAME TOKEN",
+			UsageText: "bifrostfy token remove USERNAME TOKEN",
 			Action:    execTokenDel,
-			Description: `Remove a token from the ntfy user database.
+			Description: `Remove a token from the bifrostfy user database.
 
 Example:
-  ntfy token del phil tk_th2srHVlxrANQHAso5t0HuQ1J1TjN`,
+  bifrostfy token del phil tk_th2srHVlxrANQHAso5t0HuQ1J1TjN`,
 		},
 		{
 			Name:    "list",
@@ -92,11 +92,11 @@ This is a server-only command. It directly manages the user.db as defined in the
 file server.yml. The command only works if 'auth-file' is properly defined.
 
 Examples:
-  ntfy token list                               # Shows list of tokens for all users
-  ntfy token list phil                          # Shows list of tokens for user phil
-  ntfy token add phil                           # Create token for user phil which never expires
-  ntfy token add --expires=2d phil              # Create token for user phil which expires in 2 days
-  ntfy token remove phil tk_th2srHVlxr...       # Delete token`,
+  bifrostfy token list                               # Shows list of tokens for all users
+  bifrostfy token list phil                          # Shows list of tokens for user phil
+  bifrostfy token add phil                           # Create token for user phil which never expires
+  bifrostfy token add --expires=2d phil              # Create token for user phil which expires in 2 days
+  bifrostfy token remove phil tk_th2srHVlxr...       # Delete token`,
 }
 
 func execTokenAdd(c *cli.Context) error {
@@ -104,7 +104,7 @@ func execTokenAdd(c *cli.Context) error {
 	expiresStr := c.String("expires")
 	label := c.String("label")
 	if username == "" {
-		return errors.New("username expected, type 'ntfy token add --help' for help")
+		return errors.New("username expected, type 'bifrostfy token add --help' for help")
 	} else if username == userEveryone || username == user.Everyone {
 		return errors.New("username not allowed")
 	}
@@ -141,7 +141,7 @@ func execTokenAdd(c *cli.Context) error {
 func execTokenDel(c *cli.Context) error {
 	username, token := c.Args().Get(0), c.Args().Get(1)
 	if username == "" || token == "" {
-		return errors.New("username and token expected, type 'ntfy token remove --help' for help")
+		return errors.New("username and token expected, type 'bifrostfy token remove --help' for help")
 	} else if username == userEveryone || username == user.Everyone {
 		return errors.New("username not allowed")
 	}

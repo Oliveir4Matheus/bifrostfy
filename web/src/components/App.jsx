@@ -2,16 +2,16 @@ import * as React from "react";
 import { Suspense, useContext, useEffect, useState, useMemo } from "react";
 import { Box, Toolbar, CssBaseline, Backdrop, CircularProgress, useMediaQuery, ThemeProvider, createTheme } from "@mui/material";
 import { useLiveQuery } from "dexie-react-hooks";
-import { BrowserRouter, Outlet, Route, Routes, useParams } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AllSubscriptions, SingleSubscription } from "./Notifications";
-import { darkTheme, lightTheme } from "./theme";
+import { THEMES, getSkinCssVariables, resolveThemeId, skinMode } from "./theme";
 import Navigation from "./Navigation";
 import ActionBar from "./ActionBar";
 import Preferences from "./Preferences";
 import subscriptionManager from "../app/SubscriptionManager";
 import userManager from "../app/UserManager";
-import { findSubscriptionForRoute, getKebabCaseLangStr, darkModeEnabled, updateFavicon } from "../app/utils";
+import { findSubscriptionForRoute, getKebabCaseLangStr, updateFavicon } from "../app/utils";
 import ErrorBoundary from "./ErrorBoundary";
 import routes from "./routes";
 import { useAccountListener, useBackgroundProcesses, useConnectionListeners, useWebPushTopics } from "./hooks";
@@ -19,7 +19,6 @@ import PublishDialog from "./PublishDialog";
 import Messaging from "./Messaging";
 import Login from "./Login";
 import Signup from "./Signup";
-import Account from "./Account";
 import EmailVerify from "./EmailVerify";
 import PasswordReset from "./PasswordReset";
 import PasswordResetRequest from "./PasswordResetRequest";
@@ -40,22 +39,30 @@ const App = () => {
   const accountMemo = useMemo(() => ({ account, setAccount }), [account, setAccount]);
   const prefersDarkMode = useMediaQuery("(prefers-color-scheme: dark)");
   const themePreference = useLiveQuery(() => prefs.theme());
-  const isDark = darkModeEnabled(prefersDarkMode, themePreference);
-  const theme = React.useMemo(() => createTheme({ ...(isDark ? darkTheme : lightTheme), direction: languageDir }), [isDark, languageDir]);
+  const skinId = resolveThemeId(themePreference, prefersDarkMode);
+  const isDark = skinMode(skinId) === "dark";
+  const theme = React.useMemo(() => createTheme({ ...THEMES[skinId], direction: languageDir }), [skinId, languageDir]);
 
   useEffect(() => {
     document.documentElement.setAttribute("lang", getKebabCaseLangStr(i18n.language));
     document.dir = languageDir;
   }, [i18n.language, languageDir]);
 
-  // Keep the <html> background in sync with the theme once loaded. The splash script sets the
-  // initial class; don't override it while the preference is still loading.
+  // Keep <html>, CSS variables and the browser chrome in sync with the selected skin once
+  // loaded. The splash script sets the initial class; don't override it while loading.
   useEffect(() => {
     if (themePreference === undefined) {
       return;
     }
-    document.documentElement.classList.toggle("dark", isDark);
-  }, [isDark, themePreference]);
+    const root = document.documentElement;
+    root.classList.toggle("dark", isDark);
+    root.dataset.skin = skinId;
+    const cssVariables = getSkinCssVariables(skinId);
+    Object.entries(cssVariables).forEach(([name, value]) => root.style.setProperty(name, value));
+    document
+      .querySelectorAll('meta[name="theme-color"], meta[name="msapplication-navbutton-color"]')
+      .forEach((meta) => meta.setAttribute("content", cssVariables["--bf-panel"]));
+  }, [isDark, skinId, themePreference]);
 
   // Safety net: hide the splash even if no route does (e.g. an unmatched path).
   useEffect(() => {
@@ -87,7 +94,7 @@ const App = () => {
                   </Route>
                   <Route element={<Layout />}>
                     <Route path={routes.app} element={<AllSubscriptions />} />
-                    <Route path={routes.account} element={<Account />} />
+                    <Route path={routes.account} element={<Navigate to={`${routes.settings}?section=account`} replace />} />
                     <Route path={routes.settings} element={<Preferences />} />
                     <Route path={routes.subscription} element={<SingleSubscription />} />
                     <Route path={routes.subscriptionExternal} element={<SingleSubscription />} />
@@ -103,7 +110,7 @@ const App = () => {
 };
 
 const updateTitle = (newNotificationsCount) => {
-  document.title = newNotificationsCount > 0 ? `(${newNotificationsCount}) ntfy` : "ntfy";
+  document.title = newNotificationsCount > 0 ? `(${newNotificationsCount}) bifrostfy` : "bifrostfy";
   window.navigator.setAppBadge?.(newNotificationsCount);
   updateFavicon(newNotificationsCount);
 };
@@ -114,11 +121,30 @@ const AuthLayout = () => {
   return <Outlet />;
 };
 
+const SIDEBAR_COLLAPSED_KEY = "bifrostfy-sidebar-collapsed";
+const readSidebarCollapsed = () => {
+  try {
+    return localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+};
+
 const Layout = () => {
   const params = useParams();
   const { account, setAccount } = useContext(AccountContext);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(readSidebarCollapsed);
   const [sendDialogOpenMode, setSendDialogOpenMode] = useState("");
+  const sidebarWidth = sidebarCollapsed ? Navigation.collapsedWidth : Navigation.width;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SIDEBAR_COLLAPSED_KEY, sidebarCollapsed ? "1" : "0");
+    } catch (e) {
+      // localStorage may be unavailable in private mode; the sidebar still toggles in memory
+    }
+  }, [sidebarCollapsed]);
   const users = useLiveQuery(() => userManager.all());
   const subscriptions = useLiveQuery(() => subscriptionManager.all());
   // Preloaded here so the All view (and single topics, via filter) have data on mount -- no empty
@@ -150,9 +176,11 @@ const Layout = () => {
           selectedSubscription={selected}
           mobileDrawerOpen={mobileDrawerOpen}
           onMobileDrawerToggle={() => setMobileDrawerOpen(!mobileDrawerOpen)}
+          collapsed={sidebarCollapsed}
+          onToggleCollapsed={() => setSidebarCollapsed((value) => !value)}
           onPublishMessageClick={() => setSendDialogOpenMode(PublishDialog.OPEN_MODE_DEFAULT)}
         />
-        <Main>
+        <Main sidebarWidth={sidebarWidth}>
           <Toolbar />
           <Outlet
             context={{
@@ -162,7 +190,12 @@ const Layout = () => {
             }}
           />
         </Main>
-        <Messaging selected={selected} dialogOpenMode={sendDialogOpenMode} onDialogOpenModeChange={setSendDialogOpenMode} />
+        <Messaging
+          selected={selected}
+          sidebarWidth={sidebarWidth}
+          dialogOpenMode={sendDialogOpenMode}
+          onDialogOpenModeChange={setSendDialogOpenMode}
+        />
       </Box>
     </PrefCacheProvider>
   );
@@ -177,10 +210,11 @@ const Main = (props) => (
       flexGrow: 1,
       flexDirection: "column",
       padding: { xs: 0, md: 3 },
-      width: { sm: `calc(100% - ${Navigation.width}px)` },
+      width: { sm: `calc(100% - ${props.sidebarWidth}px)` },
+      transition: (theme) => theme.transitions.create("width", { duration: 220 }),
       height: "100dvh",
       overflow: "auto",
-      backgroundColor: ({ palette }) => (palette.mode === "light" ? palette.grey[100] : palette.grey[900]),
+      backgroundColor: (theme) => theme.palette.background.default,
     }}
   >
     {props.children}
@@ -192,10 +226,10 @@ const Loader = () => (
     open
     sx={{
       zIndex: 100000,
-      backgroundColor: ({ palette }) => (palette.mode === "light" ? palette.grey[100] : palette.grey[900]),
+      backgroundColor: (theme) => theme.palette.background.default,
     }}
   >
-    <CircularProgress color="success" disableShrink />
+    <CircularProgress disableShrink />
   </Backdrop>
 );
 

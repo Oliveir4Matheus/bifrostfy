@@ -30,7 +30,7 @@ built that way serves a placeholder web UI. Run `make web` first when you need t
 ## Local dev loop
 
 ```bash
-make web cli-linux-amd64 install-linux-amd64 && ntfy serve   # full server with the real web app
+make web cli-linux-amd64 install-linux-amd64 && bifrostfy serve   # full server with the real web app
 make cli-deps-static-sites && CGO_ENABLED=1 go run main.go serve   # Go only, placeholder UI
 cd web && npm start                                          # Vite dev server on :3000
 ```

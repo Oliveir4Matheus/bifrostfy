@@ -32,27 +32,27 @@ var flagsSubscribe = append(
 var cmdSubscribe = &cli.Command{
 	Name:      "subscribe",
 	Aliases:   []string{"sub"},
-	Usage:     "Subscribe to one or more topics on a ntfy server",
-	UsageText: "ntfy subscribe [OPTIONS..] [TOPIC]",
+	Usage:     "Subscribe to one or more topics on a bifrostfy server",
+	UsageText: "bifrostfy subscribe [OPTIONS..] [TOPIC]",
 	Action:    execSubscribe,
 	Category:  categoryClient,
 	Flags:     flagsSubscribe,
 	Before:    initLogFunc,
-	Description: `Subscribe to a topic from a ntfy server, and either print or execute a command for 
+	Description: `Subscribe to a topic from a bifrostfy server, and either print or execute a command for 
 every arriving message. There are 3 modes in which the command can be run:
 
-ntfy subscribe TOPIC
+bifrostfy subscribe TOPIC
   This prints the JSON representation of every incoming message. It is useful when you
   have a command that wants to stream-read incoming JSON messages. Unless --poll is passed,
   this command stays open forever. 
 
   Examples:
-    ntfy subscribe mytopic            # Prints JSON for incoming messages for ntfy.sh/mytopic
-    ntfy sub home.lan/backups         # Subscribe to topic on different server
-    ntfy sub --poll home.lan/backups  # Just query for latest messages and exit
-    ntfy sub -u phil:mypass secret    # Subscribe with username/password
+    bifrostfy subscribe mytopic            # Prints JSON for incoming messages for <default-host>/mytopic
+    bifrostfy sub home.lan/backups         # Subscribe to topic on different server
+    bifrostfy sub --poll home.lan/backups  # Just query for latest messages and exit
+    bifrostfy sub -u phil:mypass secret    # Subscribe with username/password
   
-ntfy subscribe TOPIC COMMAND
+bifrostfy subscribe TOPIC COMMAND
   This executes COMMAND for every incoming messages. The message fields are passed to the
   command as environment variables:
 
@@ -68,16 +68,16 @@ ntfy subscribe TOPIC COMMAND
     $NTFY_RAW       $raw                  Raw JSON message
 
   Examples:
-    ntfy sub mytopic 'notify-send "$m"'    # Execute command for incoming messages
-    ntfy sub topic1 myscript.sh            # Execute script for incoming messages
+    bifrostfy sub mytopic 'notify-send "$m"'    # Execute command for incoming messages
+    bifrostfy sub topic1 myscript.sh            # Execute script for incoming messages
 
-ntfy subscribe --from-config
+bifrostfy subscribe --from-config
   Service mode (used in ntfy-client.service). This reads the config file and sets up 
   subscriptions for every topic in the "subscribe:" block (see config file).
 
   Examples: 
-    ntfy sub --from-config                           # Read topics from config file
-    ntfy sub --config=myclient.yml --from-config     # Read topics from alternate config file
+    bifrostfy sub --from-config                           # Read topics from config file
+    bifrostfy sub --config=myclient.yml --from-config     # Read topics from alternate config file
 
 ` + clientCommandDescriptionSuffix,
 }
@@ -137,7 +137,7 @@ func execSubscribe(c *cli.Context) error {
 		options = append(options, client.WithScheduled())
 	}
 	if topic == "" && len(conf.Subscribe) == 0 {
-		return errors.New("must specify topic, type 'ntfy subscribe --help' for help")
+		return errors.New("must specify topic, type 'bifrostfy subscribe --help' for help")
 	}
 
 	// Execute poll or subscribe

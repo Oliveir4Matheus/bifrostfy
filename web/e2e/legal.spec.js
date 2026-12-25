@@ -48,7 +48,7 @@ test.describe("legal links with the upgrade banner", () => {
   test("are shown above the banner", async ({ page, serverConfig }) => {
     test.skip(legalLinks(serverConfig).length === 0, "server sets no legal URLs");
     await page.goto("/app");
-    const banner = page.getByRole("button", { name: /Upgrade to ntfy Pro/ });
+    const banner = page.getByRole("button", { name: /Upgrade to bifrostfy Pro/ });
     const nav = page.getByRole("navigation", { name: "Legal" });
     await expect(banner).toBeVisible();
     await expect(nav).toBeVisible();

@@ -39,15 +39,18 @@ const Feature = (props) => <FeatureItem feature>{props.children}</FeatureItem>;
 
 const NoFeature = (props) => <FeatureItem feature={false}>{props.children}</FeatureItem>;
 
-const FeatureItem = (props) => (
-  <ListItem disableGutters sx={{ m: 0, p: 0 }}>
-    <ListItemIcon sx={{ minWidth: "24px" }}>
-      {props.feature && <Check fontSize="small" sx={{ color: "#338574" }} />}
-      {!props.feature && <Close fontSize="small" sx={{ color: "gray" }} />}
-    </ListItemIcon>
-    <ListItemText sx={{ mt: "2px", mb: "2px" }} primary={<Typography variant="body1">{props.children}</Typography>} />
-  </ListItem>
-);
+const FeatureItem = (props) => {
+  const theme = useTheme();
+  return (
+    <ListItem disableGutters sx={{ m: 0, p: 0 }}>
+      <ListItemIcon sx={{ minWidth: "24px" }}>
+        {props.feature && <Check fontSize="small" sx={{ color: theme.palette.success.main }} />}
+        {!props.feature && <Close fontSize="small" sx={{ color: theme.palette.text.disabled }} />}
+      </ListItemIcon>
+      <ListItemText sx={{ mt: "2px", mb: "2px" }} primary={<Typography variant="body1">{props.children}</Typography>} />
+    </ListItem>
+  );
+};
 
 const Action = {
   REDIRECT_SIGNUP: 1,
@@ -310,6 +313,8 @@ const UpgradeDialog = (props) => {
 };
 
 const TierCard = (props) => {
+  const theme = useTheme();
+  const tokens = theme.palette.bifrost;
   const { t } = useTranslation();
   const { tier } = props;
 
@@ -317,15 +322,15 @@ const TierCard = (props) => {
   let labelStyle;
   let labelText;
   if (props.selected) {
-    cardStyle = { background: "#eee", border: "3px solid #338574" };
-    labelStyle = { background: "#338574", color: "white" };
+    cardStyle = { background: tokens.raisedHover, border: `2px solid ${theme.palette.primary.main}` };
+    labelStyle = { background: theme.palette.primary.main, color: theme.palette.primary.contrastText };
     labelText = t("account_upgrade_dialog_tier_selected_label");
   } else if (props.current) {
-    cardStyle = { border: "3px solid #eee" };
-    labelStyle = { background: "#eee", color: "black" };
+    cardStyle = { border: `2px solid ${theme.palette.divider}` };
+    labelStyle = { background: theme.palette.action.hover, color: theme.palette.text.primary };
     labelText = t("account_upgrade_dialog_tier_current_label");
   } else {
-    cardStyle = { border: "3px solid transparent" };
+    cardStyle = { border: "2px solid transparent" };
   }
 
   let monthlyPrice;
@@ -345,7 +350,7 @@ const TierCard = (props) => {
         flexGrow: 1,
         flexShrink: 1,
         flexBasis: 0,
-        borderRadius: "5px",
+        borderRadius: tokens.radiusXl,
         "&:first-of-type": { ml: 0 },
         "&:last-of-type": { mr: 0 },
         ...cardStyle,

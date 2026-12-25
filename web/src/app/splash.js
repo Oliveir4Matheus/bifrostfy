@@ -18,9 +18,8 @@ const fadeOutAndRemove = () => {
   }
 
   // Phase 1: freeze the pulse at its current opacity (else stopping the animation snaps to full),
-  // then fade the logo to 0.
-  const img = splash.querySelector("img");
-  if (img) {
+  // then fade the visible logo to 0. Keep both theme variants in sync.
+  for (const img of splash.querySelectorAll("img")) {
     const current = getComputedStyle(img).opacity;
     img.style.opacity = current;
     img.style.animation = "none";

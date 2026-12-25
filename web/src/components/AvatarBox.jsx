@@ -1,7 +1,8 @@
 import * as React from "react";
-import { Avatar, Box, styled } from "@mui/material";
+import { Avatar, Box, styled, useTheme } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import logo from "../img/ntfy-filled.svg";
+import logoBlack from "../img/bifrost-norse-black.svg";
+import logoWhite from "../img/bifrost-norse-white.svg";
 import routes from "./routes";
 import { fadeNavigate } from "../app/transition";
 
@@ -18,7 +19,9 @@ const AvatarBoxContainer = styled(Box)`
 `;
 const AvatarBox = (props) => {
   const navigate = useNavigate();
-  const avatar = <Avatar sx={{ m: 2, width: 64, height: 64, borderRadius: 3 }} src={logo} variant="rounded" />;
+  const theme = useTheme();
+  const logo = theme.palette.mode === "dark" ? logoWhite : logoBlack;
+  const avatar = <Avatar sx={{ m: 2, width: 64, height: 64, borderRadius: "16px", bgcolor: "transparent" }} src={logo} variant="rounded" />;
   // Fade back to the app instead of a hard cut. Let modifier-clicks (open in new tab, etc.) through.
   const handleLogoClick = (ev) => {
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) {

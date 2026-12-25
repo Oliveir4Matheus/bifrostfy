@@ -40,7 +40,7 @@ var flagsCluster = append(
 var cmdCluster = &cli.Command{
 	Name:      "cluster",
 	Usage:     "Show the state of a cluster node",
-	UsageText: "ntfy cluster status [--all] [--json]",
+	UsageText: "bifrostfy cluster status [--all] [--json]",
 	Flags:     flagsCluster,
 	Before:    initConfigFileInputSourceFunc("config", flagsCluster, initLogFunc),
 	Category:  categoryServer,
@@ -48,7 +48,7 @@ var cmdCluster = &cli.Command{
 		{
 			Name:      "status",
 			Usage:     "Shows this node's view of the cluster",
-			UsageText: "ntfy cluster status [--all] [--json]",
+			UsageText: "bifrostfy cluster status [--all] [--json]",
 			Action:    execClusterStatus,
 			Flags: []cli.Flag{
 				&cli.BoolFlag{Name: "json", Usage: "print the status as JSON"},
@@ -66,9 +66,9 @@ With --all, it also fetches every live peer's view (from its advertised cluster 
 each link between the nodes once, with what the sender sent and what the receiver received.
 
 Examples:
-  ntfy cluster status          # Show peers and link problems
-  ntfy cluster status --all    # Show all nodes and every link between them
-  ntfy cluster status --json   # Print the raw status, e.g. for scripts
+  bifrostfy cluster status          # Show peers and link problems
+  bifrostfy cluster status --all    # Show all nodes and every link between them
+  bifrostfy cluster status --json   # Print the raw status, e.g. for scripts
 `,
 		},
 	},

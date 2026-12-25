@@ -24,7 +24,7 @@ test.describe("upgrade banner", () => {
       await subscribe(page, unique("nav"));
     }
     await page.setViewportSize({ width: 1280, height: 600 });
-    const banner = page.getByRole("button", { name: /Upgrade to ntfy Pro/ });
+    const banner = page.getByRole("button", { name: /Upgrade to bifrostfy Pro/ });
     const subscribeButton = page.getByRole("button", { name: "Subscribe to topic" });
     await expect(banner).toBeVisible();
 
@@ -34,6 +34,28 @@ test.describe("upgrade banner", () => {
     expect(subscribeBox.y + subscribeBox.height).toBeLessThanOrEqual(bannerBox.y);
     await subscribeButton.click();
     await expect(page.getByRole("dialog")).toBeVisible();
+  });
+});
+
+test.describe("collapsible sidebar", () => {
+  test("collapses to an icon rail and remembers the choice", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/app");
+    await page.getByRole("button", { name: "Collapse sidebar", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Expand sidebar", exact: true })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Expand sidebar", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Expand sidebar", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Collapse sidebar", exact: true })).toBeVisible();
+  });
+
+  test("keeps the full mobile drawer on narrow screens", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("/app");
+    await expect(page.getByRole("button", { name: "Collapse sidebar", exact: true })).toBeHidden();
+    await page.getByRole("button", { name: "Show menu", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Settings", exact: true })).toBeVisible();
   });
 });
 

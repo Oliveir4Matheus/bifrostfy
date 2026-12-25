@@ -27,7 +27,7 @@ Here's one for the history books. I desperately want the `github.com/ntfy` organ
 GitHub have been hopeless. In case it ever becomes available, I want to know immediately.
 
 ```
-# Check github/ntfy user
+# Check github/bifrostfy user
 */6 * * * * if curl -s https://api.github.com/users/ntfy | grep "Not Found"; then curl -d "github.com/ntfy is available" -H "Tags: tada" -H "Prio: high" ntfy.sh/my-alerts; fi
 ```
 

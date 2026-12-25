@@ -4,7 +4,7 @@
     "common_add": "เพิ่ม",
     "common_back": "กลับ",
     "common_copy_to_clipboard": "คัดลอกไปยังคลิปบอร์ด",
-    "signup_title": "สร้างบัญชี ntfy",
+    "signup_title": "สร้างบัญชี bifrostfy",
     "signup_form_username": "ชื่อผู้ใช้",
     "signup_form_password": "รหัสผ่าน",
     "signup_form_confirm_password": "ยืนยันรหัสผ่าน",
@@ -14,12 +14,12 @@
     "signup_disabled": "การลงทะเบียนถูกปิดใช้งาน",
     "signup_error_username_taken": "ชื่อผู้ใช้ {{username}} ถูกใช้ไปแล้ว",
     "signup_error_creation_limit_reached": "ถึงขีดจำกัดการสร้างบัญชีแล้ว",
-    "login_title": "ลงชื่อเข้าใช้บัญชี ntfy ของคุณ",
+    "login_title": "ลงชื่อเข้าใช้บัญชี bifrostfy ของคุณ",
     "login_form_button_submit": "ลงชื่อเข้าใช้",
     "login_link_signup": "สมัครสมาชิก",
     "login_disabled": "การเข้าสู่ระบบถูกปิดใช้งาน",
     "action_bar_show_menu": "แสดงเมนู",
-    "action_bar_logo_alt": "โลโก้ ntfy",
+    "action_bar_logo_alt": "โลโก้ bifrostfy",
     "action_bar_settings": "การตั้งค่า",
     "action_bar_account": "บัญชี",
     "action_bar_change_display_name": "เปลี่ยนชื่อที่แสดง",
@@ -52,5 +52,5 @@
     "nav_button_subscribe": "สมัครรับหัวข้อ",
     "nav_button_muted": "ปิดการแจ้งเตือน",
     "nav_button_connecting": "การเชื่อมต่อ",
-    "nav_upgrade_banner_label": "อัพเกรดเป็น ntfy Pro"
+    "nav_upgrade_banner_label": "อัพเกรดเป็น bifrostfy Pro"
 }

@@ -1,14 +1,14 @@
 #!/sbin/openrc-run
 
-# OpenRC service configuration for ntfy Server. 
+# OpenRC service configuration for bifrostfy Server. 
 # Should be placed in /etc/init.d/ as "ntfy" or "ntfy-server" (no extension), owned by root:root and with permissions 755.
 # Assumes an ntfy system user and group have been created, for example using this command:
 # useradd --system --home-dir /var/lib/ntfy --shell /bin/false --comment "User for the simple HTTP-based pub-sub notification service" ntfy
 
 name=$RC_SVCNAME
-description="ntfy server"
+description="bifrostfy server"
 
-command="/usr/local/bin/ntfy"
+command="/usr/local/bin/bifrostfy"
 command_background=true
 command_args="serve"
 command_user="ntfy:ntfy"

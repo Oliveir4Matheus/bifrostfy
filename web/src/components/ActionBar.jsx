@@ -13,7 +13,8 @@ import Logout from "@mui/icons-material/Logout";
 import Person from "@mui/icons-material/Person";
 import Settings from "@mui/icons-material/Settings";
 import session from "../app/Session";
-import logo from "../img/ntfy.svg";
+import logoBlack from "../img/bifrost-norse-black.svg";
+import logoWhite from "../img/bifrost-norse-white.svg";
 import subscriptionManager from "../app/SubscriptionManager";
 import routes from "./routes";
 import db from "../app/db";
@@ -30,8 +31,9 @@ const ActionBar = (props) => {
   const { t } = useTranslation();
   const location = useLocation();
   const isLaunchedPWA = useIsLaunchedPWA();
+  const logo = theme.palette.mode === "dark" ? logoWhite : logoBlack;
 
-  let title = "ntfy";
+  let title = "bifrostfy";
   if (props.selected) {
     title = topicDisplayName(props.selected);
   } else if (location.pathname === routes.settings) {
@@ -39,21 +41,6 @@ const ActionBar = (props) => {
   } else if (location.pathname === routes.account) {
     title = t("action_bar_account");
   }
-
-  const getActionBarBackground = () => {
-    if (isLaunchedPWA) {
-      return "#317f6f";
-    }
-
-    switch (theme.palette.mode) {
-      case "dark":
-        return "linear-gradient(150deg, #203631 0%, #2a6e60 100%)";
-
-      case "light":
-      default:
-        return "linear-gradient(150deg, #338574 0%, #56bda8 100%)";
-    }
-  };
 
   return (
     <AppBar
@@ -64,12 +51,7 @@ const ActionBar = (props) => {
         ml: { sm: `${Navigation.width}px` },
       }}
     >
-      <Toolbar
-        sx={{
-          pr: "24px",
-          background: getActionBarBackground(),
-        }}
-      >
+      <Toolbar sx={{ pr: "24px" }}>
         <IconButton
           color="inherit"
           edge="start"
@@ -87,6 +69,8 @@ const ActionBar = (props) => {
             display: { xs: "none", sm: "block" },
             marginRight: "10px",
             height: "28px",
+            width: "28px",
+            objectFit: "contain",
           }}
         />
         <Typography variant="h6" noWrap component="div" sx={{ flexGrow: 1 }}>
@@ -206,7 +190,7 @@ const ProfileIcon = () => {
         </Button>
       )}
       <PopupMenu horizontal="right" anchorEl={anchorEl} open={open} onClose={handleClose}>
-        <MenuItem onClick={() => navigate(routes.account)}>
+        <MenuItem onClick={() => navigate(`${routes.settings}?section=account`)}>
           <ListItemIcon>
             <Person />
           </ListItemIcon>

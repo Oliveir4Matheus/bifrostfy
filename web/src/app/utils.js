@@ -7,7 +7,8 @@ import pop from "../sounds/pop.mp3";
 import popSwoosh from "../sounds/pop-swoosh.mp3";
 import config from "./config";
 import emojisMapped from "./emojisMapped";
-import { THEME, DATE_FORMAT, TIME_FORMAT } from "./Prefs";
+import { DATE_FORMAT, TIME_FORMAT } from "./Prefs";
+import { resolveThemeId, skinMode } from "../components/themeTokens";
 
 export const tiersUrl = (baseUrl) => `${baseUrl}/v1/account/billing/tiers`;
 export const shortUrl = (url) => url.replaceAll(/https?:\/\//g, "");
@@ -379,19 +380,7 @@ export const urlB64ToUint8Array = (base64String) => {
   return outputArray;
 };
 
-export const darkModeEnabled = (prefersDarkMode, themePreference) => {
-  switch (themePreference) {
-    case THEME.DARK:
-      return true;
-
-    case THEME.LIGHT:
-      return false;
-
-    case THEME.SYSTEM:
-    default:
-      return prefersDarkMode;
-  }
-};
+export const darkModeEnabled = (prefersDarkMode, themePreference) => skinMode(resolveThemeId(themePreference, prefersDarkMode)) === "dark";
 
 // Canvas-based favicon with a red notification dot when there are unread messages
 let faviconCanvas;
@@ -410,7 +399,7 @@ const loadFaviconIcon = () =>
     };
     img.onerror = () => resolve(null);
     // Use PNG instead of ICO — .ico files can't be reliably drawn to canvas in all browsers
-    img.src = "/static/images/ntfy.png";
+    img.src = "/static/images/bifrost-icon.png";
   });
 
 export const updateFavicon = async (count) => {
@@ -447,7 +436,7 @@ export const updateFavicon = async (count) => {
     // Red dot
     ctx.beginPath();
     ctx.arc(dotX, dotY, dotRadius, 0, 2 * Math.PI);
-    ctx.fillStyle = "#dc3545";
+    ctx.fillStyle = "#c02b3a";
     ctx.fill();
   }
 

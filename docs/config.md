@@ -4,16 +4,16 @@ see [server.yml](https://github.com/binwiederhier/ntfy/blob/main/server/server.y
 or using environment variables.
 
 ## Quick start
-By default, simply running `ntfy serve` will start the server at port 80. No configuration needed. Batteries included 😀. 
+By default, simply running `bifrostfy serve` will start the server at port 80. No configuration needed. Batteries included 😀. 
 If everything works as it should, you'll see something like this:
 ```
-$ ntfy serve
+$ bifrostfy serve
 2021/11/30 19:59:08 Listening on :80
 ```
 
 You can immediately start [publishing messages](publish.md), or subscribe via the [Android app](subscribe/phone.md),
 [the web UI](subscribe/web.md), or simply via [curl or your favorite HTTP client](subscribe/api.md). To configure 
-the server further, check out the [config options table](#config-options) or simply type `ntfy serve --help` to
+the server further, check out the [config options table](#config-options) or simply type `bifrostfy serve --help` to
 get a list of [command line options](#command-line-options).
 
 ## Example config
@@ -656,46 +656,46 @@ To set up auth, **configure the following options**:
 
 Once configured, you can use 
 
-- the `ntfy user` command and the `auth-users` config option to [add or modify users](#users-and-roles)
-- the `ntfy access` command and the `auth-access` option to [modify the access control list](#access-control-list-acl)
+- the `bifrostfy user` command and the `auth-users` config option to [add or modify users](#users-and-roles)
+- the `bifrostfy access` command and the `auth-access` option to [modify the access control list](#access-control-list-acl)
 and topic patterns, and
-- the `ntfy token` command and the `auth-tokens` config option to [manage access tokens](#access-tokens) for users.
+- the `bifrostfy token` command and the `auth-tokens` config option to [manage access tokens](#access-tokens) for users.
 
 These commands **directly edit the auth database** (as defined in `auth-file`), so they only work on the server, 
 and only if the user accessing them has the right permissions.
 
 ### Users and roles
-Users can be added to the ntfy user database in two different ways
+Users can be added to the bifrostfy user database in two different ways
 
-* [Using the CLI](#users-via-the-cli): Using the `ntfy user` command, you can manually add/update/remove users.
+* [Using the CLI](#users-via-the-cli): Using the `bifrostfy user` command, you can manually add/update/remove users.
 * [In the config](#users-via-the-config): You can provision users in the `server.yml` file via `auth-users` key.
 
 #### Users via the CLI
-The `ntfy user` command allows you to add/remove/change users in the ntfy user database, as well as change
+The `bifrostfy user` command allows you to add/remove/change users in the bifrostfy user database, as well as change
 passwords or roles (`user` or `admin`). In practice, you'll often just create one admin 
-user with `ntfy user add --role=admin ...` and be done with all this (see [example below](#example-private-instance)).
+user with `bifrostfy user add --role=admin ...` and be done with all this (see [example below](#example-private-instance)).
 
 **Roles:**
 
-* Role `user` (default): Users with this role have no special permissions. Manage access using `ntfy access`
+* Role `user` (default): Users with this role have no special permissions. Manage access using `bifrostfy access`
   (see [below](#access-control-list-acl)).
 * Role `admin`: Users with this role can read/write to all topics. Granular access control is not necessary.
 
-**Example commands** (type `ntfy user --help` or `ntfy user COMMAND --help` for more details):
+**Example commands** (type `bifrostfy user --help` or `bifrostfy user COMMAND --help` for more details):
 
 ```
-ntfy user list                     # Shows list of users (alias: 'ntfy access')
-ntfy user add phil                 # Add regular user phil  
-ntfy user add --role=admin phil    # Add admin user phil
-ntfy user del phil                 # Delete user phil
-ntfy user change-pass phil         # Change password for user phil
-ntfy user change-role phil admin   # Make user phil an admin
-ntfy user change-tier phil pro     # Change phil's tier to "pro"
-ntfy user hash                     # Generate password hash, use with auth-users config option
+bifrostfy user list                     # Shows list of users (alias: 'bifrostfy access')
+bifrostfy user add phil                 # Add regular user phil  
+bifrostfy user add --role=admin phil    # Add admin user phil
+bifrostfy user del phil                 # Delete user phil
+bifrostfy user change-pass phil         # Change password for user phil
+bifrostfy user change-role phil admin   # Make user phil an admin
+bifrostfy user change-tier phil pro     # Change phil's tier to "pro"
+bifrostfy user hash                     # Generate password hash, use with auth-users config option
 ```
 
 #### Users via the config
-As an alternative to manually creating users via the `ntfy user` CLI command, you can provision users declaratively in
+As an alternative to manually creating users via the `bifrostfy user` CLI command, you can provision users declaratively in
 the `server.yml` file by adding them to the `auth-users` array. This is useful for general admins, or if you'd like to
 deploy your ntfy server via Docker/Ansible without manually editing the database.
 
@@ -719,7 +719,7 @@ Here's an example with two users: `phil` is an admin, `ben` is a regular user.
     NTFY_AUTH_USERS='phil:$2a$10$YLiO8U21sX1uhZamTLJXHuxgVC0Z/GKISibrKCLohPgtG7yIxSk4C:admin,ben:$2a$10$NKbrNb7HPMjtQXWJ0f1pouw03LDLT/WzlO9VAv44x84bRCkh19h6m:user'
     ```
 
-The password hash can be created using `ntfy user hash` or an [online bcrypt generator](https://bcrypt-generator.com/) (though
+The password hash can be created using `bifrostfy user hash` or an [online bcrypt generator](https://bcrypt-generator.com/) (though
 note that you're putting your password in an untrusted website).
 
 !!! important
@@ -735,19 +735,19 @@ The access control list (ACL) **manages access to topics for non-admin users, an
 Each entry represents the access permissions for a user to a specific topic or topic pattern. Entries can be created in
 two different ways:
 
-* [Using the CLI](#acl-entries-via-the-cli): Using the `ntfy access` command, you can manually edit the access control list.
+* [Using the CLI](#acl-entries-via-the-cli): Using the `bifrostfy access` command, you can manually edit the access control list.
 * [In the config](#acl-entries-via-the-config): You can provision ACL entries in the `server.yml` file via `auth-access` key.
 
 #### ACL entries via the CLI
-The ACL can be displayed or modified with the `ntfy access` command:
+The ACL can be displayed or modified with the `bifrostfy access` command:
 
 ```
-ntfy access                            # Shows access control list (alias: 'ntfy user list')
-ntfy access USERNAME                   # Shows access control entries for USERNAME
-ntfy access USERNAME TOPIC PERMISSION  # Allow/deny access for USERNAME to TOPIC
+bifrostfy access                            # Shows access control list (alias: 'bifrostfy user list')
+bifrostfy access USERNAME                   # Shows access control entries for USERNAME
+bifrostfy access USERNAME TOPIC PERMISSION  # Allow/deny access for USERNAME to TOPIC
 ```
 
-A `USERNAME` is an existing user, as created with `ntfy user add` (see [users and roles](#users-and-roles)), or the 
+A `USERNAME` is an existing user, as created with `bifrostfy user add` (see [users and roles](#users-and-roles)), or the 
 anonymous user `everyone` or `*`, which represents clients that access the API without username/password.
 
 A `TOPIC` is either a specific topic name (e.g. `mytopic`, or `phil_alerts`), or a wildcard pattern that matches any
@@ -762,21 +762,21 @@ A `PERMISSION` is any of the following supported permissions:
 * `write-only` (aliases: `write`, `wo`): Allows only publishing to the topic, but not subscribing to it
 * `deny` (alias: `none`): Allows neither publishing nor subscribing to a topic 
 
-**Example commands** (type `ntfy access --help` for more details):
+**Example commands** (type `bifrostfy access --help` for more details):
 ```
-ntfy access                        # Shows entire access control list
-ntfy access phil                   # Shows access for user phil
-ntfy access phil mytopic rw        # Allow read-write access to mytopic for user phil
-ntfy access everyone mytopic rw    # Allow anonymous read-write access to mytopic
-ntfy access everyone "up*" write   # Allow anonymous write-only access to topics "up..."
-ntfy access --reset                # Reset entire access control list
-ntfy access --reset phil           # Reset all access for user phil
-ntfy access --reset phil mytopic   # Reset access for user phil and topic mytopic
+bifrostfy access                        # Shows entire access control list
+bifrostfy access phil                   # Shows access for user phil
+bifrostfy access phil mytopic rw        # Allow read-write access to mytopic for user phil
+bifrostfy access everyone mytopic rw    # Allow anonymous read-write access to mytopic
+bifrostfy access everyone "up*" write   # Allow anonymous write-only access to topics "up..."
+bifrostfy access --reset                # Reset entire access control list
+bifrostfy access --reset phil           # Reset all access for user phil
+bifrostfy access --reset phil mytopic   # Reset access for user phil and topic mytopic
 ```
 
 **Example ACL:**
 ```
-$ ntfy access
+$ bifrostfy access
 user phil (admin)
 - read-write access to all topics (admin role)
 user ben (user)
@@ -795,7 +795,7 @@ to topic `garagedoor` and all topics starting with the word `alerts` (wildcards)
 (called `*`/`everyone`) only have read access to the `announcements` and `server-stats` topics.
 
 #### ACL entries via the config
-As an alternative to manually creating ACL entries via the `ntfy access` CLI command, you can provision access control
+As an alternative to manually creating ACL entries via the `bifrostfy access` CLI command, you can provision access control
 entries declaratively in the `server.yml` file by adding them to the `auth-access` array, similar to the `auth-users` 
 option (see [users via the config](#users-via-the-config).
 
@@ -851,27 +851,27 @@ want to use a dedicated token to publish from your backup host, and one from you
 
 You can create access tokens in two different ways:
 
-* [Using the CLI](#tokens-via-the-cli): Using the `ntfy token` command, you can manually add/update/remove tokens.
+* [Using the CLI](#tokens-via-the-cli): Using the `bifrostfy token` command, you can manually add/update/remove tokens.
 * [In the config](#tokens-via-the-config): You can provision access tokens in the `server.yml` file via `auth-tokens` key.
 
 #### Tokens via the CLI
-The `ntfy token` command can be used to manage access tokens for users. Tokens can have labels, and they can expire
+The `bifrostfy token` command can be used to manage access tokens for users. Tokens can have labels, and they can expire
 automatically (or never expire). Each user can have up to 60 tokens (hardcoded). 
 
-**Example commands** (type `ntfy token --help` or `ntfy token COMMAND --help` for more details):
+**Example commands** (type `bifrostfy token --help` or `bifrostfy token COMMAND --help` for more details):
 ```
-ntfy token list                      # Shows list of tokens for all users
-ntfy token list phil                 # Shows list of tokens for user phil
-ntfy token add phil                  # Create token for user phil which never expires
-ntfy token add --expires=2d phil     # Create token for user phil which expires in 2 days
-ntfy token remove phil tk_th2sxr...  # Delete token
-ntfy token generate                  # Generate random token, can be used in auth-tokens config option
+bifrostfy token list                      # Shows list of tokens for all users
+bifrostfy token list phil                 # Shows list of tokens for user phil
+bifrostfy token add phil                  # Create token for user phil which never expires
+bifrostfy token add --expires=2d phil     # Create token for user phil which expires in 2 days
+bifrostfy token remove phil tk_th2sxr...  # Delete token
+bifrostfy token generate                  # Generate random token, can be used in auth-tokens config option
 ```
 
 **Creating an access token:**
 ```
-$ ntfy token add --expires=30d --label="backups" phil
-$ ntfy token list
+$ bifrostfy token add --expires=30d --label="backups" phil
+$ bifrostfy token list
 user phil
 - tk_7eevizlsiwf9yi4uxsrs83r4352o0 (backups), expires 15 Mar 23 14:33 EDT, accessed from 0.0.0.0 at 13 Feb 23 13:33 EST
 ```
@@ -888,7 +888,7 @@ When entries are removed, they are deleted from the database. Each entry is defi
 
 The `<username>` must be an existing, provisioned user, as defined in the `auth-users` section (see [users via the config](#users-via-the-config)).
 The `<token>` is a valid access token, which must start with `tk_` and be 32 characters long (including the prefix). You can generate
-random tokens using the `ntfy token generate` command. The optional `<label>` is a human-readable label for the token, 
+random tokens using the `bifrostfy token generate` command. The optional `<label>` is a human-readable label for the token, 
 which can be used to identify it later.
 
 Once configured, these tokens can be used to authenticate API requests just like tokens created via the CLI.
@@ -921,8 +921,8 @@ has a token `tk_f099we8uzj7xi5qshzajwp6jffvkz` with the label "Backup script".
 
 ### Admin socket
 !!! warning
-    The admin socket is **experimental**. Options and behavior may still change between releases. The `ntfy user`,
-    `ntfy access`, `ntfy token` and `ntfy tier` commands do not use it yet; they still write to the database directly.
+    The admin socket is **experimental**. Options and behavior may still change between releases. The `bifrostfy user`,
+    `bifrostfy access`, `bifrostfy token` and `bifrostfy tier` commands do not use it yet; they still write to the database directly.
 
 ntfy can serve its admin API on a local unix socket, set with `experimental-listen-admin-unix` (e.g.
 `/run/ntfy/admin.sock`). It is off by default.
@@ -934,7 +934,7 @@ and `root` can use it. With the Debian/Ubuntu/Fedora packages, the shipped syste
 
 The socket is only opened if [access control](#access-control) is configured (`auth-file` or `database-url`). If the
 server cannot create the socket, it logs a warning at startup and runs without it. The admin socket is not available on
-Windows. Pick a directory that only the ntfy user can write to; otherwise the server logs a warning at startup, since
+Windows. Pick a directory that only the bifrostfy user can write to; otherwise the server logs a warning at startup, since
 other users may be able to use or replace the socket.
 
 ### Example: Private instance
@@ -986,7 +986,7 @@ Here's a simple example (using the credentials of the `phil` user):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         -u phil:mypass \
         ntfy.example.com/mysecrets \
         "Look ma, with auth"
@@ -1053,12 +1053,12 @@ allow anonymous write access for the entire prefix or explicitly per topic:
 
 === "Prefix"
     ```
-    $ ntfy access '*' 'up*' write-only
+    $ bifrostfy access '*' 'up*' write-only
     ```
 
 === "Explicitly"
     ```
-    $ ntfy access '*' upYzMtZGZiYTY5 write-only
+    $ bifrostfy access '*' upYzMtZGZiYTY5 write-only
     ```
 
 ## E-mail notifications
@@ -1719,7 +1719,7 @@ When enabled, the user can enable **background notifications** for their topics 
 user, ntfy will forward published messages to the push endpoint (browser-provided, e.g. fcm.googleapis.com), which will then
 forward it to the browser.
 
-To configure Web Push, you need to generate and configure a [VAPID](https://datatracker.ietf.org/doc/html/draft-thomson-webpush-vapid) keypair (via `ntfy webpush keys`),
+To configure Web Push, you need to generate and configure a [VAPID](https://datatracker.ietf.org/doc/html/draft-thomson-webpush-vapid) keypair (via `bifrostfy webpush keys`),
 a database to keep track of the browser's subscriptions, and an admin email address (you):
 
 - `web-push-public-key` is the generated VAPID public key, e.g. AA1234BBCCddvveekaabcdfqwertyuiopasdfghjklzxcvbnm1234567890
@@ -1744,7 +1744,7 @@ Limitations:
 To configure VAPID keys, first generate them:
 
 ```sh
-$ ntfy webpush keys
+$ bifrostfy webpush keys
 Web Push keys generated.
 ...
 ```
@@ -1773,24 +1773,24 @@ if you change them the clients will not be able to subscribe via web push until 
 ntfy supports associating users to pre-defined tiers. Tiers can be used to grant users higher limits, such as 
 daily message limits, attachment size, or make it possible for users to reserve topics. If [payments are enabled](#payments),
 tiers can be paid or unpaid, and users can upgrade/downgrade between them. If payments are disabled, then the only way
-to switch between tiers is with the `ntfy user change-tier` command (see [users and roles](#users-and-roles)).
+to switch between tiers is with the `bifrostfy user change-tier` command (see [users and roles](#users-and-roles)).
 
 By default, **newly created users have no tier**, and all usage limits are read from the `server.yml` config file.
 Once a user is associated with a tier, some limits are overridden based on the tier.
 
-The `ntfy tier` command can be used to manage all available tiers. By default, there are no pre-defined tiers.
+The `bifrostfy tier` command can be used to manage all available tiers. By default, there are no pre-defined tiers.
 
-**Example commands** (type `ntfy token --help` or `ntfy token COMMAND --help` for more details):
+**Example commands** (type `bifrostfy token --help` or `bifrostfy token COMMAND --help` for more details):
 ```
-ntfy tier add pro                     # Add tier with code "pro", using the defaults
-ntfy tier change --name="Pro" pro     # Update the name of an existing tier
-ntfy tier del starter                 # Delete an existing tier
-ntfy user change-tier phil pro        # Switch user "phil" to tier "pro"
+bifrostfy tier add pro                     # Add tier with code "pro", using the defaults
+bifrostfy tier change --name="Pro" pro     # Update the name of an existing tier
+bifrostfy tier del starter                 # Delete an existing tier
+bifrostfy user change-tier phil pro        # Switch user "phil" to tier "pro"
 ```
 
 **Creating a tier (full example):**
 ```
-ntfy tier add \
+bifrostfy tier add \
   --name="Pro" \
   --message-limit=10000 \
   --message-expiry-duration=24h \
@@ -1818,7 +1818,7 @@ of your terms. When it is set:
   [Public details](https://dashboard.stripe.com/settings/public)), not to `terms-url`. That URL must be set,
   or Stripe rejects the checkout.
 
-Accounts created by an admin (e.g. via `ntfy user add`) are not asked, and have no acceptance stored. Accounts that
+Accounts created by an admin (e.g. via `bifrostfy user add`) are not asked, and have no acceptance stored. Accounts that
 existed before `terms-url` was set are not asked either. When `terms-url` is unset (the default), signup works as before.
 
 ``` yaml
@@ -1885,7 +1885,7 @@ are the easiest), and then configure the following options:
 * `twilio-verify-service` is the Twilio Verify service SID, e.g. VA12345beefbeef67890beefbeef122586
 * `twilio-call-format` is the custom Twilio markup ([TwiML](https://www.twilio.com/docs/voice/twiml)) to use for phone calls (optional)
 
-After you have configured phone calls, create a [tier](#tiers) with a call limit (e.g. `ntfy tier create --call-limit=10 ...`),
+After you have configured phone calls, create a [tier](#tiers) with a call limit (e.g. `bifrostfy tier create --call-limit=10 ...`),
 and then assign it to a user. Users may then use the `X-Call` header to receive a phone call when publishing a message.
 
 To customize the message that is spoken out loud, set the `twilio-call-format` option with [TwiML](https://www.twilio.com/docs/voice/twiml). The format is
@@ -2440,12 +2440,12 @@ once.
 ### Cluster status
 `/v1/health` only covers a node's own database heartbeat. A link between two nodes that works in one direction only,
 e.g. because a firewall drops the cluster port one way, keeps both nodes healthy while messages published on one of them
-reach the other only late, through the database. To see each node's view of its peers, run `ntfy cluster status` on the
+reach the other only late, through the database. To see each node's view of its peers, run `bifrostfy cluster status` on the
 node. It reads `cluster-listen` and `cluster-secret` from the server config, and lists the
 node itself (its role, and whether it leads), then per peer the message batches sent there and received from there:
 
 ```
-$ ntfy cluster status
+$ bifrostfy cluster status
 NODE                    ROLE     LIVE  HEARTBEAT  SENT OK  FAILED  QUEUED  DROPPED  LAST SENT  RECEIVED  LAST RECEIVED
 nyc3-app-2 (this node)  passive  yes   -          -        -       -       -        -          -         -
 nyc3-app-1              active   yes   2s ago     0        219     0       0        never      5120      1s ago
@@ -2454,11 +2454,11 @@ Problems:
   nyc3-app-1: no batch accepted, 219 failed; last error 10s ago: Post "http://10.108.0.2:2587/v1/cluster/message": context deadline exceeded
 ```
 
-`ntfy cluster status --all` also fetches every live peer's view and lists each link between the nodes once, with what
+`bifrostfy cluster status --all` also fetches every live peer's view and lists each link between the nodes once, with what
 the sender sent next to what the receiver received, so a one-way link shows from either node:
 
 ```
-$ ntfy cluster status --all
+$ bifrostfy cluster status --all
 NODE        ROLE     LEADER  HEALTHY
 nyc3-app-1  active   yes     yes
 nyc3-app-2  passive  no      yes
@@ -2472,7 +2472,7 @@ Problems:
 ```
 
 A peer that left the registry is listed as not live with when it was last seen, and is forgotten after 24 hours.
-`ntfy cluster status --json` prints the same as JSON. It is served on the cluster listener at `/v1/cluster/status`,
+`bifrostfy cluster status --json` prints the same as JSON. It is served on the cluster listener at `/v1/cluster/status`,
 authenticated with the cluster secret in the `X-Cluster-Secret` header. With [metrics](#monitoring) enabled, the same
 counters are exported per peer: `ntfy_cluster_peer_batches_sent_total{peer,result}` (`result` is `ok` or `error`),
 `ntfy_cluster_peer_batches_received_total{peer}`, and `ntfy_cluster_peer_last_send_success_timestamp_seconds{peer}`. A
@@ -2608,7 +2608,7 @@ editing the `server.yml` file. You can do so by calling `systemctl reload ntfy` 
 or by calling `kill -HUP $(pidof ntfy)`. If successful, you'll see something like this:
 
 ```
-$ ntfy serve
+$ bifrostfy serve
 2022/06/02 10:29:28 INFO Listening on :2586[http] :1025[smtp], log level is INFO
 2022/06/02 10:29:34 INFO Partially hot reloading configuration ...
 2022/06/02 10:29:34 INFO Log level is TRACE
@@ -2710,8 +2710,8 @@ variable before running the `ntfy` command (e.g. `export NTFY_LISTEN_HTTP=:80`).
 | `terms-url`                                | `NTFY_TERMS_URL`                                | *URL*                                               | -                 | If set, users must accept the terms of service at this URL to sign up                                                                                                                                                                   |
 | `privacy-url`                              | `NTFY_PRIVACY_URL`                              | *URL*                                               | -                 | If set, the web app links to the privacy policy at this URL                                                                                                                                                                             |
 | `legal-notice-url`                         | `NTFY_LEGAL_NOTICE_URL`                         | *URL*                                               | -                 | If set, the web app links to the legal notice (imprint) at this URL                                                                                                                                                                     |
-| `web-push-public-key`                      | `NTFY_WEB_PUSH_PUBLIC_KEY`                      | *string*                                            | -                 | Web Push: Public Key. Run `ntfy webpush keys` to generate                                                                                                                                                                               |
-| `web-push-private-key`                     | `NTFY_WEB_PUSH_PRIVATE_KEY`                     | *string*                                            | -                 | Web Push: Private Key. Run `ntfy webpush keys` to generate                                                                                                                                                                              |
+| `web-push-public-key`                      | `NTFY_WEB_PUSH_PUBLIC_KEY`                      | *string*                                            | -                 | Web Push: Public Key. Run `bifrostfy webpush keys` to generate                                                                                                                                                                               |
+| `web-push-private-key`                     | `NTFY_WEB_PUSH_PRIVATE_KEY`                     | *string*                                            | -                 | Web Push: Private Key. Run `bifrostfy webpush keys` to generate                                                                                                                                                                              |
 | `web-push-file`                            | `NTFY_WEB_PUSH_FILE`                            | *string*                                            | -                 | Web Push: Database file that stores subscriptions                                                                                                                                                                                       |
 | `web-push-email-address`                   | `NTFY_WEB_PUSH_EMAIL_ADDRESS`                   | *string*                                            | -                 | Web Push: Sender email address                                                                                                                                                                                                          |
 | `web-push-startup-queries`                 | `NTFY_WEB_PUSH_STARTUP_QUERIES`                 | *string*                                            | -                 | Web Push: SQL queries to run against subscription database at startup                                                                                                                                                                   |
@@ -2727,10 +2727,10 @@ The format for a *size* is: `<number>(EPTGMK)`, e.g. 1G, 200M or 4000k. Units ar
 ## Command line options
 ```
 NAME:
-   ntfy serve - Run the ntfy server
+   bifrostfy serve - Run the ntfy server
 
 USAGE:
-   ntfy serve [OPTIONS..]
+   bifrostfy serve [OPTIONS..]
 
 CATEGORY:
    Server commands
@@ -2742,8 +2742,8 @@ DESCRIPTION:
    be overridden using the command line options.
 
    Examples:
-     ntfy serve                      # Starts server in the foreground (on port 80)
-     ntfy serve --listen-http :8080  # Starts server with alternate port
+     bifrostfy serve                      # Starts server in the foreground (on port 80)
+     bifrostfy serve --listen-http :8080  # Starts server with alternate port
 
 OPTIONS:
    --debug, -d                                                                                                            enable debug logging (default: false) [$NTFY_DEBUG]

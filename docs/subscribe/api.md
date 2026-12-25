@@ -32,7 +32,7 @@ recommended way to subscribe to a topic**. The notable exception is JavaScript, 
 
 === "ntfy CLI"
     ```
-    $ ntfy subcribe disk-alerts
+    $ bifrostfy subscribe disk-alerts
     {"id":"hwQ2YpKdmg","time":1635528741,"event":"message","topic":"mytopic","message":"Disk full"}
     ...
     ```

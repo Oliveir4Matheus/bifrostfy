@@ -49,37 +49,37 @@ var flagsPublish = append(
 var cmdPublish = &cli.Command{
 	Name:    "publish",
 	Aliases: []string{"pub", "send", "trigger"},
-	Usage:   "Send message via a ntfy server",
-	UsageText: `ntfy publish [OPTIONS..] TOPIC [MESSAGE...]
-ntfy publish [OPTIONS..] --wait-cmd COMMAND...
-NTFY_TOPIC=.. ntfy publish [OPTIONS..] [MESSAGE...]`,
+	Usage:   "Send message via a bifrostfy server",
+	UsageText: `bifrostfy publish [OPTIONS..] TOPIC [MESSAGE...]
+bifrostfy publish [OPTIONS..] --wait-cmd COMMAND...
+NTFY_TOPIC=.. bifrostfy publish [OPTIONS..] [MESSAGE...]`,
 	Action:   execPublish,
 	Category: categoryClient,
 	Flags:    flagsPublish,
 	Before:   initLogFunc,
-	Description: `Publish a message to a ntfy server.
+	Description: `Publish a message to a bifrostfy server.
 
 Examples:
-  ntfy publish mytopic This is my message                 # Send simple message
-  ntfy send myserver.com/mytopic "This is my message"     # Send message to different default host
-  ntfy pub -p high backups "Backups failed"               # Send high priority message
-  ntfy pub --tags=warning,skull backups "Backups failed"  # Add tags/emojis to message
-  ntfy pub --delay=10s delayed_topic Laterzz              # Delay message by 10s
-  ntfy pub --at=8:30am delayed_topic Laterzz              # Send message at 8:30am
-  ntfy pub -e phil@example.com alerts 'App is down!'      # Also send email to phil@example.com
-  ntfy pub --click="https://reddit.com" redd 'New msg'    # Opens Reddit when notification is clicked
-  ntfy pub --icon="http://some.tld/icon.png" 'Icon!'      # Send notification with custom icon
-  ntfy pub --attach="http://some.tld/file.zip" files      # Send ZIP archive from URL as attachment
-  ntfy pub --file=flower.jpg flowers 'Nice!'              # Send image.jpg as attachment
-  ntfy pub -S my-id mytopic 'Update me'                   # Send with sequence ID for updates
-  echo 'message' | ntfy publish mytopic                   # Send message from stdin
-  ntfy pub -u phil:mypass secret Psst                     # Publish with username/password
-  ntfy pub --wait-pid 1234 mytopic                        # Wait for process 1234 to exit before publishing
-  ntfy pub --wait-cmd mytopic rsync -av ./ /tmp/a         # Run command and publish after it completes
-  NTFY_USER=phil:mypass ntfy pub secret Psst              # Use env variables to set username/password
-  NTFY_TOPIC=mytopic ntfy pub "some message"              # Use NTFY_TOPIC variable as topic 
-  cat flower.jpg | ntfy pub --file=- flowers 'Nice!'      # Same as above, send image.jpg as attachment
-  ntfy trigger mywebhook                                  # Sending without message, useful for webhooks
+  bifrostfy publish mytopic This is my message                 # Send simple message
+  bifrostfy send myserver.com/mytopic "This is my message"     # Send message to different default host
+  bifrostfy pub -p high backups "Backups failed"               # Send high priority message
+  bifrostfy pub --tags=warning,skull backups "Backups failed"  # Add tags/emojis to message
+  bifrostfy pub --delay=10s delayed_topic Laterzz              # Delay message by 10s
+  bifrostfy pub --at=8:30am delayed_topic Laterzz              # Send message at 8:30am
+  bifrostfy pub -e phil@example.com alerts 'App is down!'      # Also send email to phil@example.com
+  bifrostfy pub --click="https://reddit.com" redd 'New msg'    # Opens Reddit when notification is clicked
+  bifrostfy pub --icon="http://some.tld/icon.png" 'Icon!'      # Send notification with custom icon
+  bifrostfy pub --attach="http://some.tld/file.zip" files      # Send ZIP archive from URL as attachment
+  bifrostfy pub --file=flower.jpg flowers 'Nice!'              # Send image.jpg as attachment
+  bifrostfy pub -S my-id mytopic 'Update me'                   # Send with sequence ID for updates
+  echo 'message' | bifrostfy publish mytopic                   # Send message from stdin
+  bifrostfy pub -u phil:mypass secret Psst                     # Publish with username/password
+  bifrostfy pub --wait-pid 1234 mytopic                        # Wait for process 1234 to exit before publishing
+  bifrostfy pub --wait-cmd mytopic rsync -av ./ /tmp/a         # Run command and publish after it completes
+  NTFY_USER=phil:mypass bifrostfy pub secret Psst              # Use env variables to set username/password
+  NTFY_TOPIC=mytopic bifrostfy pub "some message"              # Use NTFY_TOPIC variable as topic 
+  cat flower.jpg | bifrostfy pub --file=- flowers 'Nice!'      # Same as above, send image.jpg as attachment
+  bifrostfy trigger mywebhook                                  # Sending without message, useful for webhooks
  
 Please also check out the docs on publishing messages. Especially for the --tags and --delay options, 
 it has incredibly useful information: https://ntfy.sh/docs/publish/.
@@ -244,10 +244,10 @@ func execPublish(c *cli.Context) error {
 
 // There are a few cases to consider:
 //
-//	ntfy publish <topic> [<message>]
-//	ntfy publish --wait-cmd <topic> <command>
-//	NTFY_TOPIC=.. ntfy publish [<message>]
-//	NTFY_TOPIC=.. ntfy publish --wait-cmd <command>
+//	bifrostfy publish <topic> [<message>]
+//	bifrostfy publish --wait-cmd <topic> <command>
+//	NTFY_TOPIC=.. bifrostfy publish [<message>]
+//	NTFY_TOPIC=.. bifrostfy publish --wait-cmd <command>
 func parseTopicMessageCommand(c *cli.Context) (topic string, message string, command []string, err error) {
 	var args []string
 	topic, args, err = parseTopicAndArgs(c)
@@ -256,7 +256,7 @@ func parseTopicMessageCommand(c *cli.Context) (topic string, message string, com
 	}
 	if c.Bool("wait-cmd") {
 		if len(args) == 0 {
-			err = errors.New("must specify command when --wait-cmd is passed, type 'ntfy publish --help' for help")
+			err = errors.New("must specify command when --wait-cmd is passed, type 'bifrostfy publish --help' for help")
 			return
 		}
 		command = args
@@ -285,7 +285,7 @@ func parseTopicAndArgs(c *cli.Context) (topic string, args []string, err error) 
 		return topic, remainingArgs(c, 0), nil
 	}
 	if c.NArg() < 1 {
-		return "", nil, errors.New("must specify topic, type 'ntfy publish --help' for help")
+		return "", nil, errors.New("must specify topic, type 'bifrostfy publish --help' for help")
 	}
 	return c.Args().Get(0), remainingArgs(c, 1), nil
 }

@@ -140,25 +140,25 @@ var flagsServe = append(
 
 var cmdServe = &cli.Command{
 	Name:      "serve",
-	Usage:     "Run the ntfy server",
-	UsageText: "ntfy serve [OPTIONS..]",
+	Usage:     "Run the bifrostfy server",
+	UsageText: "bifrostfy serve [OPTIONS..]",
 	Action:    execServe,
 	Category:  categoryServer,
 	Flags:     flagsServe,
 	Before:    initConfigFileInputSourceFunc("config", flagsServe, initLogFunc),
-	Description: `Run the ntfy server and listen for incoming requests
+	Description: `Run the bifrostfy server and listen for incoming requests
 
 The command will load the configuration from /etc/ntfy/server.yml. Config options can 
 be overridden using the command line options.
 
 Examples:
-  ntfy serve                      # Starts server in the foreground (on port 80)
-  ntfy serve --listen-http :8080  # Starts server with alternate port`,
+  bifrostfy serve                      # Starts server in the foreground (on port 80)
+  bifrostfy serve --listen-http :8080  # Starts server with alternate port`,
 }
 
 func execServe(c *cli.Context) error {
 	if c.NArg() > 0 {
-		return errors.New("no arguments expected, see 'ntfy serve --help' for help")
+		return errors.New("no arguments expected, see 'bifrostfy serve --help' for help")
 	}
 
 	// Read all the options
@@ -373,7 +373,7 @@ func execServe(c *cli.Context) error {
 		} else if u.Scheme != "http" && u.Scheme != "https" {
 			return errors.New("if set, base-url must be a valid URL starting with http:// or https://, e.g. https://ntfy.mydomain.com")
 		} else if u.Path != "" {
-			return fmt.Errorf("if set, base-url must not have a path (%s), as hosting ntfy on a sub-path is not supported, e.g. https://ntfy.mydomain.com", u.Path)
+			return fmt.Errorf("if set, base-url must not have a path (%s), as hosting bifrostfy on a sub-path is not supported, e.g. https://ntfy.mydomain.com", u.Path)
 		}
 	}
 	if databaseURL != "" && !strings.HasPrefix(databaseURL, "postgres://") && !strings.HasPrefix(databaseURL, "postgresql://") {
@@ -399,7 +399,7 @@ func execServe(c *cli.Context) error {
 	} else if firebaseKeyFile != "" && !server.FirebaseAvailable {
 		return errors.New("cannot set firebase-key-file, support for Firebase is not available (nofirebase)")
 	} else if webPushPublicKey != "" && (webPushPrivateKey == "" || (webPushFile == "" && databaseURL == "") || webPushEmailAddress == "" || baseURL == "") {
-		return errors.New("if web push is enabled, web-push-private-key, web-push-public-key, web-push-file (or database-url), web-push-email-address, and base-url should be set. run 'ntfy webpush keys' to generate keys")
+		return errors.New("if web push is enabled, web-push-private-key, web-push-public-key, web-push-file (or database-url), web-push-email-address, and base-url should be set. run 'bifrostfy webpush keys' to generate keys")
 	} else if keepaliveInterval < 5*time.Second {
 		return errors.New("keepalive interval cannot be lower than five seconds")
 	} else if managerInterval < 5*time.Second {
@@ -427,7 +427,7 @@ func execServe(c *cli.Context) error {
 	} else if upstreamBaseURL != "" && baseURL == "" {
 		return errors.New("if upstream-base-url is set, base-url must also be set")
 	} else if upstreamBaseURL != "" && baseURL != "" && baseURL == upstreamBaseURL {
-		return errors.New("base-url and upstream-base-url cannot be identical, you'll likely want to set upstream-base-url to https://ntfy.sh, see https://ntfy.sh/docs/config/#ios-instant-notifications")
+		return errors.New("base-url and upstream-base-url cannot be identical")
 	} else if authFile == "" && databaseURL == "" && (enableSignup || enableLogin || requireLogin || enableReservations || stripeSecretKey != "") {
 		return errors.New("cannot set enable-signup, enable-login, require-login, enable-reserve-topics, or stripe-secret-key if auth-file or database-url is not set")
 	} else if termsURL != "" && !isHTTPURL(termsURL) {
@@ -807,7 +807,7 @@ func parseTokens(users []*user.User, tokensRaw []string) (map[string][]*user.Tok
 		}
 		token := strings.TrimSpace(parts[1])
 		if !user.ValidToken(token) {
-			return nil, fmt.Errorf("invalid auth-tokens: %s, token %s invalid, use 'ntfy token generate' to generate a random token", tokenLine, token)
+			return nil, fmt.Errorf("invalid auth-tokens: %s, token %s invalid, use 'bifrostfy token generate' to generate a random token", tokenLine, token)
 		}
 		var label string
 		if len(parts) > 2 {

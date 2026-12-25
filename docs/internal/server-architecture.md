@@ -907,7 +907,7 @@ sequenceDiagram
     W->>AC: reload sync from primary
     PE->>AC: RequestReload - coalesced
     loop every 67s
-        AC->>AC: reload - picks up ntfy access CLI writes
+        AC->>AC: reload - picks up bifrostfy access CLI writes
     end
     opt entries changed
         AC->>S: AccessCacheChangedFunc

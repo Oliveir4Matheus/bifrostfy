@@ -9,11 +9,13 @@ import {
   FormControl,
   Select,
   Stack,
+  Tab,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
+  Tabs,
   Tooltip,
   useMediaQuery,
   Typography,
@@ -32,16 +34,22 @@ import {
 import EditIcon from "@mui/icons-material/Edit";
 import CloseIcon from "@mui/icons-material/Close";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import LockIcon from "@mui/icons-material/Lock";
+import PeopleIcon from "@mui/icons-material/People";
+import PaletteIcon from "@mui/icons-material/Palette";
+import PersonIcon from "@mui/icons-material/Person";
 import { useLiveQuery } from "dexie-react-hooks";
 import { useTranslation } from "react-i18next";
 import Info from "@mui/icons-material/Info";
-import { useOutletContext } from "react-router-dom";
+import { useLocation, useOutletContext } from "react-router-dom";
 import userManager from "../app/UserManager";
 import { formatDate, formatTime, playSound, shortUrl, shuffle, sounds, validUrl } from "../app/utils";
 import session from "../app/Session";
 import routes from "./routes";
 import accountApi, { Permission, Role } from "../app/AccountApi";
 import { Pref, PrefGroup } from "./Pref";
+import { SKINS } from "./theme";
 import AccountContext from "./AccountContext";
 import { Paragraph } from "./styles";
 import prefs, { THEME, DATE_FORMAT, TIME_FORMAT } from "../app/Prefs";
@@ -52,6 +60,7 @@ import { subscribeTopic } from "./SubscribeDialog";
 import notifier from "../app/Notifier";
 import { useIsLaunchedPWA, useNotificationPermissionListener } from "./hooks";
 import { usePrefCache } from "./PrefCache";
+import { AccountContent } from "./Account";
 
 const maybeUpdateAccountSettings = async (payload) => {
   if (!session.exists()) {
@@ -67,16 +76,110 @@ const maybeUpdateAccountSettings = async (payload) => {
   }
 };
 
-const Preferences = () => (
-  <Container maxWidth="md" sx={{ marginTop: 3, marginBottom: 3 }}>
-    <Stack spacing={3}>
-      <Notifications />
-      <Reservations />
-      <Users />
-      <Appearance />
-    </Stack>
-  </Container>
-);
+const Preferences = () => {
+  const { t } = useTranslation();
+  const { account } = useContext(AccountContext);
+  const location = useLocation();
+  const [selectedSection, setSelectedSection] = useState("notifications");
+  const showReservations = config.enable_reservations && session.exists() && account;
+
+  const sections = [
+    {
+      id: "notifications",
+      label: t("prefs_notifications_title"),
+      icon: <NotificationsNoneIcon fontSize="small" />,
+    },
+    ...(showReservations
+      ? [
+          {
+            id: "reservations",
+            label: t("prefs_reservations_title"),
+            icon: <LockIcon fontSize="small" />,
+          },
+        ]
+      : []),
+    {
+      id: "users",
+      label: t("prefs_users_title"),
+      icon: <PeopleIcon fontSize="small" />,
+    },
+    {
+      id: "appearance",
+      label: t("prefs_appearance_title"),
+      icon: <PaletteIcon fontSize="small" />,
+    },
+    ...(session.exists()
+      ? [
+          {
+            id: "account",
+            label: t("nav_button_account"),
+            icon: <PersonIcon fontSize="small" />,
+          },
+        ]
+      : []),
+  ];
+  const activeSection = sections.some((section) => section.id === selectedSection) ? selectedSection : "notifications";
+
+  useEffect(() => {
+    const requestedSection = new URLSearchParams(location.search).get("section");
+    if (requestedSection === "account" && session.exists()) {
+      setSelectedSection("account");
+    } else if (requestedSection === null) {
+      setSelectedSection("notifications");
+    }
+  }, [location.search]);
+
+  return (
+    <Container maxWidth="md" sx={{ marginTop: 3, marginBottom: 3 }}>
+      <Stack spacing={3}>
+        <Card sx={{ p: 1, width: "100%" }}>
+          <Tabs
+            orientation="horizontal"
+            variant="scrollable"
+            allowScrollButtonsMobile
+            value={activeSection}
+            onChange={(_, value) => setSelectedSection(value)}
+            aria-label={t("action_bar_settings")}
+            sx={{
+              minHeight: 40,
+              "& .MuiTab-root": {
+                minHeight: 44,
+                px: 1.5,
+                textTransform: "none",
+                fontWeight: 500,
+                fontSize: "0.875rem",
+              },
+            }}
+          >
+            {sections.map((section) => (
+              <Tab
+                key={section.id}
+                value={section.id}
+                id={`prefs-tab-${section.id}`}
+                aria-controls={`prefs-panel-${section.id}`}
+                label={section.label}
+                icon={section.icon}
+                iconPosition="start"
+              />
+            ))}
+          </Tabs>
+        </Card>
+        <Box
+          role="tabpanel"
+          id={`prefs-panel-${activeSection}`}
+          aria-labelledby={`prefs-tab-${activeSection}`}
+          sx={{ width: "100%", minWidth: 0 }}
+        >
+          {activeSection === "notifications" && <Notifications />}
+          {activeSection === "reservations" && <Reservations />}
+          {activeSection === "users" && <Users />}
+          {activeSection === "appearance" && <Appearance />}
+          {activeSection === "account" && <AccountContent />}
+        </Box>
+      </Stack>
+    </Container>
+  );
+};
 
 const Notifications = () => {
   const { t } = useTranslation();
@@ -236,6 +339,31 @@ const FormatExample = ({ children }) => (
   </Box>
 );
 
+const ThemeSwatch = ({ skin }) => (
+  <Box
+    component="span"
+    aria-hidden="true"
+    sx={{
+      width: 24,
+      height: 24,
+      borderRadius: "6px",
+      overflow: "hidden",
+      border: "1px solid",
+      borderColor: "divider",
+      bgcolor: skin.preview.app,
+      display: "inline-grid",
+      gridTemplateColumns: "9px 1fr",
+      flexShrink: 0,
+      verticalAlign: "middle",
+    }}
+  >
+    <Box component="span" sx={{ bgcolor: skin.preview.panel }} />
+    <Box component="span" sx={{ display: "flex", alignItems: "center", justifyContent: "center", bgcolor: skin.preview.card }}>
+      <Box component="span" sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: skin.preview.accent }} />
+    </Box>
+  </Box>
+);
+
 const Theme = () => {
   const { t } = useTranslation();
   const labelId = "prefTheme";
@@ -245,16 +373,43 @@ const Theme = () => {
     await prefs.setTheme(ev.target.value);
   };
 
+  const renderThemeValue = (selected) => {
+    if (selected === THEME.SYSTEM) {
+      return (
+        <>
+          {t("prefs_system_default")}
+          <FormatExample>{prefersDarkMode ? "Midnight" : "Meadow"}</FormatExample>
+        </>
+      );
+    }
+    const skin = SKINS.find((candidate) => candidate.id === selected);
+    if (!skin) {
+      return selected;
+    }
+    return (
+      <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}>
+        <ThemeSwatch skin={skin} />
+        {skin.name}
+      </Box>
+    );
+  };
+
   return (
     <Pref labelId={labelId} title={t("prefs_appearance_theme_title")}>
       <FormControl fullWidth variant="standard" sx={{ m: 1 }}>
-        <Select value={theme} onChange={handleChange} aria-labelledby={labelId}>
+        <Select value={theme} onChange={handleChange} aria-labelledby={labelId} renderValue={renderThemeValue}>
           <MenuItem value={THEME.SYSTEM}>
             {t("prefs_system_default")}
-            <FormatExample>{prefersDarkMode ? t("prefs_appearance_theme_dark") : t("prefs_appearance_theme_light")}</FormatExample>
+            <FormatExample>{prefersDarkMode ? "Midnight" : "Meadow"}</FormatExample>
           </MenuItem>
-          <MenuItem value={THEME.DARK}>{t("prefs_appearance_theme_dark")}</MenuItem>
-          <MenuItem value={THEME.LIGHT}>{t("prefs_appearance_theme_light")}</MenuItem>
+          {SKINS.map((skin) => (
+            <MenuItem key={skin.id} value={skin.id}>
+              <Box component="span" sx={{ display: "inline-flex", alignItems: "center", gap: 1 }}>
+                <ThemeSwatch skin={skin} />
+                {skin.name}
+              </Box>
+            </MenuItem>
+          ))}
         </Select>
       </FormControl>
     </Pref>

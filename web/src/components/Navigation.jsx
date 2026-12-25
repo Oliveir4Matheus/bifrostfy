@@ -23,9 +23,11 @@ import {
 import * as React from "react";
 import { useContext, useState } from "react";
 import ChatBubbleOutlineIcon from "@mui/icons-material/ChatBubbleOutlineOutlined";
-import Person from "@mui/icons-material/Person";
 import SettingsIcon from "@mui/icons-material/Settings";
 import AddIcon from "@mui/icons-material/Add";
+import WarningAmberIcon from "@mui/icons-material/WarningAmber";
+import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { useLocation, useNavigate } from "react-router-dom";
 import ChatBubble from "@mui/icons-material/ChatBubble";
 import MoreVert from "@mui/icons-material/MoreVert";
@@ -42,8 +44,7 @@ import { ConnectionState } from "../app/Connection";
 import subscriptionManager from "../app/SubscriptionManager";
 import notifier from "../app/Notifier";
 import config from "../app/config";
-import session from "../app/Session";
-import accountApi, { Permission, Role } from "../app/AccountApi";
+import { Permission, Role } from "../app/AccountApi";
 import UpgradeDialog from "./UpgradeDialog";
 import AccountContext from "./AccountContext";
 import { PermissionDenyAll, PermissionRead, PermissionReadWrite, PermissionWrite } from "./ReserveIcons";
@@ -53,11 +54,45 @@ import { usePrefCache } from "./PrefCache";
 import prefs from "../app/Prefs";
 
 const navWidth = 280;
+const collapsedWidth = 72;
+const sidebarTransition = (theme) => theme.transitions.create("width", { duration: 220 });
+const collapsedItemSx = { mx: "auto", width: 44, minHeight: 44, px: 0, justifyContent: "center" };
+const collapsedIconSx = { minWidth: 0, justifyContent: "center", color: "inherit" };
+
+const NavButton = ({ label, icon, selected = false, onClick, collapsed }) => {
+  const button = (
+    <ListItemButton
+      onClick={onClick}
+      selected={selected}
+      aria-label={collapsed ? label : undefined}
+      sx={collapsed ? collapsedItemSx : undefined}
+    >
+      <ListItemIcon sx={collapsed ? collapsedIconSx : undefined}>{icon}</ListItemIcon>
+      {!collapsed && <ListItemText primary={label} />}
+    </ListItemButton>
+  );
+  if (!collapsed) {
+    return button;
+  }
+  return (
+    <Tooltip title={label} placement="right">
+      {button}
+    </Tooltip>
+  );
+};
 
 const Navigation = (props) => {
-  const navigationList = <NavList {...props} />;
+  const { t } = useTranslation();
+  const collapsed = Boolean(props.collapsed);
+  const currentWidth = collapsed ? Navigation.collapsedWidth : Navigation.width;
+  const toggleLabel = t(collapsed ? "nav_sidebar_expand" : "nav_sidebar_collapse");
+
   return (
-    <Box component="nav" role="navigation" sx={{ width: { sm: Navigation.width }, flexShrink: { sm: 0 } }}>
+    <Box
+      component="nav"
+      role="navigation"
+      sx={{ width: { sm: currentWidth }, flexShrink: { sm: 0 }, transition: (theme) => sidebarTransition(theme) }}
+    >
       {/* Mobile drawer; only shown if menu icon clicked (mobile open) and display is small */}
       <Drawer
         variant="temporary"
@@ -70,7 +105,7 @@ const Navigation = (props) => {
           "& .MuiDrawer-paper": { boxSizing: "border-box", width: navWidth, backgroundImage: "none" },
         }}
       >
-        {navigationList}
+        <NavList {...props} collapsed={false} />
       </Drawer>
       {/* Big screen drawer; persistent, shown if screen is big */}
       <Drawer
@@ -79,15 +114,64 @@ const Navigation = (props) => {
         role="menubar"
         sx={{
           display: { xs: "none", sm: "block" },
-          "& .MuiDrawer-paper": { boxSizing: "border-box", width: navWidth },
+          "& .MuiDrawer-paper": {
+            boxSizing: "border-box",
+            width: currentWidth,
+            overflowX: "hidden",
+            transition: (theme) => sidebarTransition(theme),
+          },
         }}
       >
-        {navigationList}
+        <NavList {...props} collapsed={collapsed} />
       </Drawer>
+      {/* Rail handle, styled after MimirBot's rail shell */}
+      <Box
+        component="button"
+        type="button"
+        onClick={props.onToggleCollapsed}
+        aria-label={toggleLabel}
+        title={toggleLabel}
+        aria-expanded={!collapsed}
+        sx={{
+          display: { xs: "none", sm: "flex" },
+          position: "fixed",
+          left: `calc(${currentWidth}px - 7px)`,
+          top: "50%",
+          transform: "translateY(-50%)",
+          zIndex: 1210,
+          width: 14,
+          height: 72,
+          alignItems: "center",
+          justifyContent: "center",
+          p: 0,
+          border: "1px solid",
+          borderLeft: 0,
+          borderColor: collapsed ? "primary.main" : "divider",
+          borderTopRightRadius: 10,
+          borderBottomRightRadius: 10,
+          bgcolor: collapsed ? "action.hover" : (theme) => theme.palette.bifrost.panel,
+          color: collapsed ? "text.secondary" : "text.disabled",
+          cursor: "pointer",
+          boxShadow: "2px 2px 10px rgba(0, 0, 0, 0.08)",
+          transition: (theme) => theme.transitions.create(["left", "background-color", "color"], { duration: 220 }),
+          "&:hover": {
+            bgcolor: "action.hover",
+            color: "text.primary",
+          },
+          "&:focus-visible": {
+            outline: "2px solid",
+            outlineColor: "primary.main",
+            outlineOffset: 1,
+          },
+        }}
+      >
+        {collapsed ? <ChevronRightIcon sx={{ fontSize: 16 }} /> : <ChevronLeftIcon sx={{ fontSize: 16 }} />}
+      </Box>
     </Box>
   );
 };
 Navigation.width = navWidth;
+Navigation.collapsedWidth = collapsedWidth;
 
 const NavList = (props) => {
   const theme = useTheme();
@@ -117,11 +201,6 @@ const NavList = (props) => {
     navigate(routes.forSubscription(subscription));
   };
 
-  const handleAccountClick = () => {
-    accountApi.sync(); // Dangle!
-    navigate(routes.account);
-  };
-
   const isAdmin = account?.role === Role.ADMIN;
   const isPaid = account?.billing?.subscription;
   const hasTier = !!account?.tier;
@@ -142,78 +221,87 @@ const NavList = (props) => {
     showNotificationIOSInstallRequired ||
     showNotificationBrowserNotSupportedBox ||
     showNotificationContextNotSupportedBox;
+  const collapsed = Boolean(props.collapsed);
+  const alertTitle = versionChanged
+    ? t("version_update_available_title")
+    : showNotificationPermissionRequired
+      ? t("alert_notification_permission_required_title")
+      : showNotificationPermissionDenied
+        ? t("alert_notification_permission_denied_title")
+        : showNotificationIOSInstallRequired
+          ? t("alert_notification_ios_install_required_title")
+          : t("alert_not_supported_title");
 
   return (
     <>
       <Toolbar sx={{ display: { xs: "none", sm: "block" } }} />
       {/* The list scrolls on its own, so the upgrade banner below it never covers the last items */}
-      <List component="nav" sx={{ paddingTop: { xs: 0, sm: alertVisible ? 0 : "" }, flexGrow: 1, overflowY: "auto" }}>
-        {versionChanged && <VersionUpdateBanner />}
-        {showNotificationPermissionRequired && <NotificationPermissionRequired />}
-        {showNotificationPermissionDenied && <NotificationPermissionDeniedAlert />}
-        {showNotificationBrowserNotSupportedBox && <NotificationBrowserNotSupportedAlert />}
-        {showNotificationContextNotSupportedBox && <NotificationContextNotSupportedAlert />}
-        {showNotificationIOSInstallRequired && <NotificationIOSInstallRequiredAlert />}
-        {alertVisible && <Divider />}
-        {!showSubscriptionsList && (
-          <ListItemButton onClick={() => navigate(routes.app)} selected={location.pathname === config.app_root}>
-            <ListItemIcon>
-              <ChatBubble />
-            </ListItemIcon>
-            <ListItemText primary={t("nav_button_all_notifications")} />
-          </ListItemButton>
+      <List
+        component="nav"
+        sx={{
+          paddingTop: { xs: 0, sm: alertVisible ? 0 : "" },
+          flexGrow: 1,
+          overflowY: "auto",
+          px: collapsed ? 0 : undefined,
+          "& .MuiListItemButton-root": collapsed ? collapsedItemSx : { mx: 1, width: "calc(100% - 16px)" },
+          "& .MuiListItemIcon-root": collapsed ? collapsedIconSx : undefined,
+          "& .MuiListSubheader-root": collapsed ? { display: "none" } : { pl: 2.5 },
+        }}
+      >
+        {alertVisible && collapsed && (
+          <NavButton
+            label={alertTitle}
+            icon={<WarningAmberIcon color="warning" />}
+            onClick={props.onToggleCollapsed}
+            collapsed={collapsed}
+          />
         )}
+        {!collapsed && versionChanged && <VersionUpdateBanner />}
+        {!collapsed && showNotificationPermissionRequired && <NotificationPermissionRequired />}
+        {!collapsed && showNotificationPermissionDenied && <NotificationPermissionDeniedAlert />}
+        {!collapsed && showNotificationBrowserNotSupportedBox && <NotificationBrowserNotSupportedAlert />}
+        {!collapsed && showNotificationContextNotSupportedBox && <NotificationContextNotSupportedAlert />}
+        {!collapsed && showNotificationIOSInstallRequired && <NotificationIOSInstallRequiredAlert />}
+        {!collapsed && alertVisible && <Divider />}
+        <NavButton
+          label={t("nav_button_all_notifications")}
+          icon={<ChatBubble />}
+          selected={location.pathname === config.app_root}
+          onClick={() => navigate(routes.app)}
+          collapsed={collapsed}
+        />
+        <NavButton
+          label={t("nav_button_publish_message")}
+          icon={<Send />}
+          onClick={() => props.onPublishMessageClick()}
+          collapsed={collapsed}
+        />
+        <NavButton
+          label={t("nav_button_subscribe")}
+          icon={<AddIcon />}
+          onClick={() => setSubscribeDialogOpen(true)}
+          collapsed={collapsed}
+        />
         {showSubscriptionsList && (
           <>
-            <ListSubheader>{t("nav_topics_title")}</ListSubheader>
-            <ListItemButton onClick={() => navigate(routes.app)} selected={location.pathname === config.app_root}>
-              <ListItemIcon>
-                <ChatBubble />
-              </ListItemIcon>
-              <ListItemText primary={t("nav_button_all_notifications")} />
-            </ListItemButton>
-            <SubscriptionList subscriptions={props.subscriptions} selectedSubscription={props.selectedSubscription} />
-            <Divider sx={{ my: 1 }} />
+            {!collapsed && <ListSubheader>{t("nav_topics_title")}</ListSubheader>}
+            <SubscriptionList subscriptions={props.subscriptions} selectedSubscription={props.selectedSubscription} collapsed={collapsed} />
           </>
         )}
-        {session.exists() && (
-          <ListItemButton onClick={handleAccountClick} selected={location.pathname === routes.account}>
-            <ListItemIcon>
-              <Person />
-            </ListItemIcon>
-            <ListItemText primary={t("nav_button_account")} />
-          </ListItemButton>
-        )}
-        <ListItemButton onClick={() => navigate(routes.settings)} selected={location.pathname === routes.settings}>
-          <ListItemIcon>
-            <SettingsIcon />
-          </ListItemIcon>
-          <ListItemText primary={t("nav_button_settings")} />
-        </ListItemButton>
-        <ListItemButton onClick={() => openUrl("/docs")}>
-          <ListItemIcon>
-            <ArticleIcon />
-          </ListItemIcon>
-          <ListItemText primary={t("nav_button_documentation")} />
-        </ListItemButton>
-        <ListItemButton onClick={() => props.onPublishMessageClick()}>
-          <ListItemIcon>
-            <Send />
-          </ListItemIcon>
-          <ListItemText primary={t("nav_button_publish_message")} />
-        </ListItemButton>
-        <ListItemButton onClick={() => setSubscribeDialogOpen(true)}>
-          <ListItemIcon>
-            <AddIcon />
-          </ListItemIcon>
-          <ListItemText primary={t("nav_button_subscribe")} />
-        </ListItemButton>
+        {!collapsed && <Divider sx={{ my: 1 }} />}
+        <NavButton
+          label={t("nav_button_settings")}
+          icon={<SettingsIcon />}
+          selected={location.pathname === routes.settings || location.pathname === routes.account}
+          onClick={() => navigate(routes.settings)}
+          collapsed={collapsed}
+        />
+        <NavButton label={t("nav_button_documentation")} icon={<ArticleIcon />} onClick={() => openUrl("/docs")} collapsed={collapsed} />
       </List>
-      <LegalLinks sx={{ px: 2, py: 1.5 }} />
-      {showUpgradeBanner && (
-        // The text background gradient didn't seem to do well with switching between light/dark mode,
-        // So adding a `key` forces React to replace the entire component when the theme changes
-        <UpgradeBanner key={`upgrade-banner-${theme.palette.mode}`} mode={theme.palette.mode} />
+      {!collapsed && <LegalLinks sx={{ px: 2, py: 1.5 }} />}
+      {!collapsed && showUpgradeBanner && (
+        // The promo banner is keyed by mode so its palette switches with the theme.
+        <UpgradeBanner key={`upgrade-banner-${theme.palette.mode}`} />
       )}
       <SubscribeDialog
         key={`subscribeDialog${subscribeDialogKey}`} // Resets dialog when canceled/closed
@@ -226,7 +314,9 @@ const NavList = (props) => {
   );
 };
 
-const UpgradeBanner = ({ mode }) => {
+const UpgradeBanner = () => {
+  const theme = useTheme();
+  const tokens = theme.palette.bifrost;
   const { t } = useTranslation();
   const [dialogKey, setDialogKey] = useState(0);
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -237,19 +327,10 @@ const UpgradeBanner = ({ mode }) => {
   };
 
   return (
-    <Box
-      sx={{
-        flexShrink: 0,
-        background:
-          mode === "light"
-            ? "linear-gradient(150deg, rgba(196, 228, 221, 0.46) 0%, rgb(255, 255, 255) 100%)"
-            : "linear-gradient(150deg, #203631 0%, #2a6e60 100%)",
-      }}
-    >
-      <Divider />
+    <Box sx={{ flexShrink: 0, backgroundColor: tokens.inset, borderTop: `1px solid ${tokens.hairline}` }}>
       <ListItemButton onClick={handleClick} sx={{ pt: 2, pb: 2 }}>
         <ListItemIcon>
-          <CelebrationIcon sx={{ color: mode === "light" ? "#55b86e" : "#00ff95" }} fontSize="large" />
+          <CelebrationIcon sx={{ color: tokens.accent }} fontSize="large" />
         </ListItemIcon>
         <ListItemText
           sx={{ ml: 1 }}
@@ -257,19 +338,14 @@ const UpgradeBanner = ({ mode }) => {
           secondary={t("nav_upgrade_banner_description")}
           primaryTypographyProps={{
             style: {
-              fontWeight: 500,
-              fontSize: "1.1rem",
-              background:
-                mode === "light"
-                  ? "-webkit-linear-gradient(45deg, #09009f, #00ff95 80%)"
-                  : "-webkit-linear-gradient(45deg,rgb(255, 255, 255), #00ff95 80%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              fontWeight: 600,
+              fontSize: "1rem",
+              color: tokens.accentText,
             },
           }}
           secondaryTypographyProps={{
             style: {
-              fontSize: "1rem",
+              fontSize: "0.875rem",
             },
           }}
         />
@@ -290,6 +366,7 @@ const SubscriptionList = (props) => {
           key={subscription.id}
           subscription={subscription}
           selected={props.selectedSubscription && props.selectedSubscription.id === subscription.id}
+          collapsed={props.collapsed}
         />
       ))}
     </>
@@ -305,6 +382,8 @@ const SubscriptionItem = (props) => {
   const iconBadge = subscription.new <= 99 ? subscription.new : "99+";
   const displayName = topicDisplayName(subscription);
   const ariaLabel = subscription.state === ConnectionState.Connecting ? `${displayName} (${t("nav_button_connecting")})` : displayName;
+  const tooltipLabel = subscription.mutedUntil > 0 ? `${displayName} — ${t("nav_button_muted")}` : displayName;
+  const collapsed = Boolean(props.collapsed);
   const icon =
     subscription.state === ConnectionState.Connecting ? (
       <CircularProgress size="24px" />
@@ -319,60 +398,80 @@ const SubscriptionItem = (props) => {
     await subscriptionManager.markNotificationsRead(subscription.id);
   };
 
+  const item = (
+    <ListItemButton
+      onClick={handleClick}
+      selected={props.selected}
+      aria-label={ariaLabel}
+      aria-live="polite"
+      sx={collapsed ? collapsedItemSx : undefined}
+    >
+      <ListItemIcon sx={collapsed ? collapsedIconSx : undefined}>{icon}</ListItemIcon>
+      {!collapsed && (
+        <>
+          <ListItemText
+            primary={displayName}
+            primaryTypographyProps={{
+              style: { overflow: "hidden", textOverflow: "ellipsis" },
+            }}
+          />
+          {subscription.reservation?.everyone && (
+            <ListItemIcon edge="end" sx={{ minWidth: "26px" }}>
+              {subscription.reservation?.everyone === Permission.READ_WRITE && (
+                <Tooltip title={t("prefs_reservations_table_everyone_read_write")}>
+                  <PermissionReadWrite size="small" />
+                </Tooltip>
+              )}
+              {subscription.reservation?.everyone === Permission.READ_ONLY && (
+                <Tooltip title={t("prefs_reservations_table_everyone_read_only")}>
+                  <PermissionRead size="small" />
+                </Tooltip>
+              )}
+              {subscription.reservation?.everyone === Permission.WRITE_ONLY && (
+                <Tooltip title={t("prefs_reservations_table_everyone_write_only")}>
+                  <PermissionWrite size="small" />
+                </Tooltip>
+              )}
+              {subscription.reservation?.everyone === Permission.DENY_ALL && (
+                <Tooltip title={t("prefs_reservations_table_everyone_deny_all")}>
+                  <PermissionDenyAll size="small" />
+                </Tooltip>
+              )}
+            </ListItemIcon>
+          )}
+          {subscription.mutedUntil > 0 && (
+            <ListItemIcon edge="end" sx={{ minWidth: "26px" }} aria-label={t("nav_button_muted")}>
+              <Tooltip title={t("nav_button_muted")}>
+                <NotificationsOffOutlined />
+              </Tooltip>
+            </ListItemIcon>
+          )}
+          <ListItemIcon edge="end" sx={{ minWidth: "26px" }}>
+            <IconButton
+              size="small"
+              onMouseDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                setMenuAnchorEl(e.currentTarget);
+              }}
+            >
+              <MoreVert fontSize="small" />
+            </IconButton>
+          </ListItemIcon>
+        </>
+      )}
+    </ListItemButton>
+  );
+
   return (
     <>
-      <ListItemButton onClick={handleClick} selected={props.selected} aria-label={ariaLabel} aria-live="polite">
-        <ListItemIcon>{icon}</ListItemIcon>
-        <ListItemText
-          primary={displayName}
-          primaryTypographyProps={{
-            style: { overflow: "hidden", textOverflow: "ellipsis" },
-          }}
-        />
-        {subscription.reservation?.everyone && (
-          <ListItemIcon edge="end" sx={{ minWidth: "26px" }}>
-            {subscription.reservation?.everyone === Permission.READ_WRITE && (
-              <Tooltip title={t("prefs_reservations_table_everyone_read_write")}>
-                <PermissionReadWrite size="small" />
-              </Tooltip>
-            )}
-            {subscription.reservation?.everyone === Permission.READ_ONLY && (
-              <Tooltip title={t("prefs_reservations_table_everyone_read_only")}>
-                <PermissionRead size="small" />
-              </Tooltip>
-            )}
-            {subscription.reservation?.everyone === Permission.WRITE_ONLY && (
-              <Tooltip title={t("prefs_reservations_table_everyone_write_only")}>
-                <PermissionWrite size="small" />
-              </Tooltip>
-            )}
-            {subscription.reservation?.everyone === Permission.DENY_ALL && (
-              <Tooltip title={t("prefs_reservations_table_everyone_deny_all")}>
-                <PermissionDenyAll size="small" />
-              </Tooltip>
-            )}
-          </ListItemIcon>
-        )}
-        {subscription.mutedUntil > 0 && (
-          <ListItemIcon edge="end" sx={{ minWidth: "26px" }} aria-label={t("nav_button_muted")}>
-            <Tooltip title={t("nav_button_muted")}>
-              <NotificationsOffOutlined />
-            </Tooltip>
-          </ListItemIcon>
-        )}
-        <ListItemIcon edge="end" sx={{ minWidth: "26px" }}>
-          <IconButton
-            size="small"
-            onMouseDown={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              e.stopPropagation();
-              setMenuAnchorEl(e.currentTarget);
-            }}
-          >
-            <MoreVert fontSize="small" />
-          </IconButton>
-        </ListItemIcon>
-      </ListItemButton>
+      {collapsed ? (
+        <Tooltip title={tooltipLabel} placement="right">
+          {item}
+        </Tooltip>
+      ) : (
+        item
+      )}
       <Portal>
         <SubscriptionPopup subscription={subscription} anchor={menuAnchorEl} onClose={() => setMenuAnchorEl(null)} />
       </Portal>

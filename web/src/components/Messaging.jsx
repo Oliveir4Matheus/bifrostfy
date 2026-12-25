@@ -41,6 +41,7 @@ const Messaging = (props) => {
       {subscription && (
         <MessageBar
           subscription={subscription}
+          sidebarWidth={props.sidebarWidth ?? Navigation.width}
           message={message}
           onMessageChange={setMessage}
           onFilePasted={setAttachFile}
@@ -88,15 +89,17 @@ const MessageBar = (props) => {
 
   return (
     <Paper
-      elevation={3}
+      elevation={0}
       sx={{
         display: "flex",
         position: "fixed",
         bottom: 0,
         right: 0,
         padding: 2,
-        width: { xs: "100%", sm: `calc(100% - ${Navigation.width}px)` },
-        backgroundColor: (theme) => (theme.palette.mode === "light" ? theme.palette.grey[100] : theme.palette.grey[900]),
+        width: { xs: "100%", sm: `calc(100% - ${props.sidebarWidth}px)` },
+        transition: (theme) => theme.transitions.create("width", { duration: 220 }),
+        backgroundColor: (theme) => theme.palette.bifrost.composer,
+        borderTop: (theme) => `1px solid ${theme.palette.bifrost.composerRing}`,
       }}
     >
       <IconButton color="inherit" size="large" edge="start" onClick={props.onOpenDialogClick} aria-label={t("message_bar_show_dialog")}>

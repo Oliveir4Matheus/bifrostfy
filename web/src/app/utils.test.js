@@ -179,6 +179,9 @@ describe("misc pure helpers", () => {
     expect(darkModeEnabled(true, THEME.LIGHT)).toBe(false);
     expect(darkModeEnabled(true, THEME.SYSTEM)).toBe(true);
     expect(darkModeEnabled(false, THEME.SYSTEM)).toBe(false);
+    expect(darkModeEnabled(false, "foundry")).toBe(true);
+    expect(darkModeEnabled(true, "atelier")).toBe(false);
+    expect(darkModeEnabled(false, "meadow")).toBe(false);
   });
 
   it("urlB64ToUint8Array decodes web push keys", () => {

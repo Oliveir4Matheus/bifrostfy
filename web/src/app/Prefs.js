@@ -38,6 +38,14 @@ export const PREF_DEFAULTS = {
   notificationAlertDismissed: false,
 };
 
+// Early versions stored "light"/"dark"; map them onto their MobiusBot skins without touching the DB.
+const LEGACY_THEME_SKINS = {
+  [THEME.DARK]: "midnight",
+  [THEME.LIGHT]: "meadow",
+};
+
+export const normalizeThemePreference = (value) => LEGACY_THEME_SKINS[value] ?? value;
+
 // Guards against values the current build doesn't know about (e.g. a pref synced from a newer
 // client, or a renamed enum). An unknown value would leave the Settings <Select> with no matching
 // option, so we fall back to the default instead.
@@ -97,7 +105,7 @@ export class Prefs {
 
   async theme() {
     const theme = await this.db.prefs.get("theme");
-    return theme?.value ?? PREF_DEFAULTS.theme;
+    return normalizeThemePreference(theme?.value ?? PREF_DEFAULTS.theme);
   }
 
   async setTheme(mode) {

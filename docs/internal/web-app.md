@@ -305,7 +305,7 @@ server/server.go  //go:embed site  -> handleStatic (gzip), handleWebManifest
 ## Local development
 
 - `npm start` in `web/` runs Vite on port 3000 with no proxy; point `base_url` in `web/public/config.js` at a
-  separate `ntfy serve`.
+  separate `bifrostfy serve`.
 - The dev service worker is real (`devOptions.enabled`). If the UI doesn't match the source, unregister it and clear
   site storage; the per-user IndexedDB and `session-replica` survive a SW reset otherwise.
 

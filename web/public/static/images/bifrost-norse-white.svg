@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title">
+  <title id="title">Bifrost</title>
+  <g fill="#FFFFFF">
+    <path d="M128 15 235 104 235 153 217 134 211 112 128 44 45 112 39 134 21 153 21 104Z"/>
+    <path fill-rule="evenodd" d="M128 60 176 110 182 146 210 181 46 181 74 146 80 110ZM128 88 99 119 94 153 86 161 170 161 162 153 157 119Z"/>
+    <path d="m128 191 18 20-18 24-18-24Z"/>
+  </g>
+</svg>

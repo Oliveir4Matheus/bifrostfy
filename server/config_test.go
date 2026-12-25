@@ -13,6 +13,7 @@ func TestConfig_New(t *testing.T) {
 	assert.Equal(t, []string{server.DefaultListenHTTP}, c.ListenHTTP)
 	assert.Equal(t, server.DefaultKeepaliveInterval, c.KeepaliveInterval)
 	assert.Equal(t, "", c.ListenAdminUnix) // Experimental, off unless configured
+	assert.Equal(t, "", c.UpstreamBaseURL) // No official ntfy.sh upstream by default
 }
 
 func TestConfig_HashExcludesSecrets(t *testing.T) {

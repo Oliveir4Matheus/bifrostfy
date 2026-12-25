@@ -13,7 +13,7 @@ help:
 	@echo "Typical commands (more see below):"
 	@echo "  make build                      - Build web app, documentation and server/client (sloowwww)"
 	@echo "  make cli-linux-amd64            - Build server/client binary (amd64, no web app or docs)"
-	@echo "  make install-linux-amd64        - Install ntfy binary to /usr/bin/ntfy (amd64)"
+	@echo "  make install-linux-amd64        - Install bifrostfy binary to /usr/bin/bifrostfy (amd64)"
 	@echo "  make web                        - Build the web app"
 	@echo "  make docs                       - Build the documentation"
 	@echo "  make check                      - Run all tests, vetting/formatting checks and linters"
@@ -76,10 +76,10 @@ help:
 	@echo "  make release-snapshot           - Create a test release"
 	@echo
 	@echo "Install locally (requires sudo):"
-	@echo "  make install-linux-amd64        - Copy amd64 binary from dist/ to /usr/bin/ntfy"
-	@echo "  make install-linux-armv6        - Copy armv6 binary from dist/ to /usr/bin/ntfy"
-	@echo "  make install-linux-armv7        - Copy armv7 binary from dist/ to /usr/bin/ntfy"
-	@echo "  make install-linux-arm64        - Copy arm64 binary from dist/ to /usr/bin/ntfy"
+	@echo "  make install-linux-amd64        - Copy amd64 binary from dist/ to /usr/bin/bifrostfy"
+	@echo "  make install-linux-armv6        - Copy armv6 binary from dist/ to /usr/bin/bifrostfy"
+	@echo "  make install-linux-armv7        - Copy armv7 binary from dist/ to /usr/bin/bifrostfy"
+	@echo "  make install-linux-arm64        - Copy arm64 binary from dist/ to /usr/bin/bifrostfy"
 	@echo "  make install-linux-deb-amd64    - Install .deb from dist/ (amd64 only)"
 	@echo "  make install-linux-deb-armv6    - Install .deb from dist/ (armv6 only)"
 	@echo "  make install-linux-deb-armv7    - Install .deb from dist/ (armv7 only)"
@@ -184,9 +184,9 @@ web-test:
 	cd web && $(NPM) run test
 
 # The e2e server must embed the real web app, so this builds the web app and a server binary
-# (build/ntfy-e2e) first; see web/e2e/server.mjs for how it is started
+# (build/bifrostfy-e2e) first; see web/e2e/server.mjs for how it is started
 web-e2e: web cli-deps-static-sites
-	CGO_ENABLED=1 go build -tags sqlite_omit_load_extension,osusergo,netgo -o build/ntfy-e2e .
+	CGO_ENABLED=1 go build -tags sqlite_omit_load_extension,osusergo,netgo -o build/bifrostfy-e2e .
 	cd web && npx playwright install chromium && $(NPM) run test:e2e
 
 # Main server/client build
@@ -217,7 +217,7 @@ cli-linux-server: cli-deps-static-sites
 	# Use this for development, if you really don't want to install GoReleaser ...
 	mkdir -p dist/ntfy_linux_server server/docs
 	CGO_ENABLED=1 go build \
-		-o dist/ntfy_linux_server/ntfy \
+		-o dist/ntfy_linux_server/bifrostfy \
 		-tags sqlite_omit_load_extension,osusergo,netgo \
 		-ldflags \
 		"-linkmode=external -extldflags=-static -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(shell date +%s)"
@@ -227,7 +227,7 @@ cli-darwin-server: cli-deps-static-sites
 	# Use this for macOS/iOS development, so you have a local server to test with.
 	mkdir -p dist/ntfy_darwin_server server/docs
 	CGO_ENABLED=1 go build \
-		-o dist/ntfy_darwin_server/ntfy \
+		-o dist/ntfy_darwin_server/bifrostfy \
 		-tags sqlite_omit_load_extension,osusergo,netgo \
 		-ldflags \
 		"-linkmode=external -s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(shell date +%s)"
@@ -237,7 +237,7 @@ cli-windows-server: cli-deps-static-sites
 	# Use this for Windows development, if you really don't want to install GoReleaser ...
 	mkdir -p dist/ntfy_windows_server server/docs
 	CC=x86_64-w64-mingw32-gcc GOOS=windows GOARCH=amd64 CGO_ENABLED=1 go build \
-		-o dist/ntfy_windows_server/ntfy.exe \
+		-o dist/ntfy_windows_server/bifrostfy.exe \
 		-tags sqlite_omit_load_extension,osusergo,netgo \
 		-ldflags \
 		"-s -w -X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(shell date +%s)"
@@ -247,7 +247,7 @@ cli-client: cli-deps-static-sites
 	# Use this for development, if you really don't want to install GoReleaser ...
 	mkdir -p dist/ntfy_client server/docs
 	CGO_ENABLED=0 go build \
-		-o dist/ntfy_client/ntfy \
+		-o dist/ntfy_client/bifrostfy \
 		-tags noserver \
 		-ldflags \
 		"-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.date=$(shell date +%s)"
@@ -285,7 +285,7 @@ cli-build-results:
 	[ -f dist/metadata.json ] && cat dist/metadata.json | jq . || true
 	[ -f dist/checksums.txt ] && cat dist/checksums.txt || true
 	find dist -maxdepth 2 -type f \
-		\( -name '*.deb' -or -name '*.rpm' -or -name '*.zip' -or -name '*.tar.gz' -or -name 'ntfy' \) \
+		\( -name '*.deb' -or -name '*.rpm' -or -name '*.zip' -or -name '*.tar.gz' -or -name 'bifrostfy' \) \
 		-and -not -path 'dist/goreleaserdocker*' \
 		-exec sha256sum {} \;
 
@@ -433,19 +433,19 @@ release-checks:
 # Installing targets
 
 install-linux-amd64: remove-binary
-	sudo cp -a dist/ntfy_linux_amd64_linux_amd64_v1/ntfy /usr/bin/ntfy
+	sudo cp -a dist/ntfy_linux_amd64_linux_amd64_v1/bifrostfy /usr/bin/bifrostfy
 
 install-linux-armv6: remove-binary
-	sudo cp -a dist/ntfy_linux_armv6_linux_arm_6/ntfy /usr/bin/ntfy
+	sudo cp -a dist/ntfy_linux_armv6_linux_arm_6/bifrostfy /usr/bin/bifrostfy
 
 install-linux-armv7: remove-binary
-	sudo cp -a dist/ntfy_linux_armv7_linux_arm_7/ntfy /usr/bin/ntfy
+	sudo cp -a dist/ntfy_linux_armv7_linux_arm_7/bifrostfy /usr/bin/bifrostfy
 
 install-linux-arm64: remove-binary
-	sudo cp -a dist/ntfy_linux_arm64_linux_arm64/ntfy /usr/bin/ntfy
+	sudo cp -a dist/ntfy_linux_arm64_linux_arm64/bifrostfy /usr/bin/bifrostfy
 
 remove-binary:
-	sudo rm -f /usr/bin/ntfy
+	sudo rm -f /usr/bin/bifrostfy
 
 install-linux-amd64-deb: purge-package
 	sudo dpkg -i dist/ntfy_*_linux_amd64.deb

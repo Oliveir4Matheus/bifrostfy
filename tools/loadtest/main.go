@@ -1,4 +1,4 @@
-// Load test program for ntfy staging server.
+// Load test program for ntfy server.
 // Replicates production traffic patterns derived from access.log analysis.
 //
 // Traffic profile (from ~5M requests over 20 hours):
@@ -63,7 +63,7 @@ var (
 )
 
 func main() {
-	flag.StringVar(&baseURL, "url", "https://staging.ntfy.sh", "Base URL of ntfy server")
+	flag.StringVar(&baseURL, "url", "", "Base URL of ntfy server (required)")
 	flag.StringVar(&username, "user", "", "Username for authentication")
 	flag.StringVar(&password, "pass", "", "Password for authentication")
 	flag.Float64Var(&rps, "rps", 71, "Target requests per second (default: prod average)")
@@ -75,6 +75,12 @@ func main() {
 	flag.IntVar(&rawStreams, "raw-streams", 30, "Number of concurrent raw subscriptions")
 	flag.DurationVar(&duration, "duration", 10*time.Minute, "Test duration")
 	flag.Parse()
+
+	if baseURL == "" {
+		fmt.Fprintln(os.Stderr, "usage: loadtest -url BASE_URL [options]")
+		flag.Usage()
+		os.Exit(1)
+	}
 
 	rps *= scale
 	subStreams = int(float64(subStreams) * scale)

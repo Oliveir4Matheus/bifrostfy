@@ -7,8 +7,9 @@ import (
 )
 
 const (
-	// DefaultBaseURL is the base URL used to expand short topic names
-	DefaultBaseURL = "https://ntfy.sh"
+	// DefaultBaseURL is intentionally empty: this fork does not default to the official ntfy.sh service.
+	// Short topic names require an explicit default-host in the client config.
+	DefaultBaseURL = ""
 )
 
 // DefaultConfigFile is the default path to the client config file (set in config_*.go)

@@ -16,8 +16,8 @@ We support amd64, armv7 and arm64.
 2. Then (optionally) edit `/etc/ntfy/server.yml` for the server (Linux only, see [configuration](config.md) or [sample server.yml](https://github.com/binwiederhier/ntfy/blob/main/server/server.yml))
 3. Or (optionally) create/edit `~/.config/ntfy/client.yml` (for the non-root user), `~/Library/Application Support/ntfy/client.yml` (for the macOS non-root user), or `/etc/ntfy/client.yml` (for the root user), see [sample client.yml](https://github.com/binwiederhier/ntfy/blob/main/client/client.yml))
 
-To run the ntfy server, then just run `ntfy serve` (or `systemctl start ntfy` when using the deb/rpm).
-To send messages, use `ntfy publish`. To subscribe to topics, use `ntfy subscribe` (see [subscribing via CLI](subscribe/cli.md)
+To run the ntfy server, then just run `bifrostfy serve` (or `systemctl start ntfy` when using the deb/rpm).
+To send messages, use `bifrostfy publish`. To subscribe to topics, use `bifrostfy subscribe` (see [subscribing via CLI](subscribe/cli.md)
 for details). 
 
 If you like tutorials, check out :simple-youtube: [Kris Occhipinti's ntfy install guide](https://www.youtube.com/watch?v=bZzqrX05mNU) on YouTube, or
@@ -38,7 +38,7 @@ as a service starting at boot time.
     tar zxvf ntfy_2.39.0_linux_amd64.tar.gz
     sudo cp -a ntfy_2.39.0_linux_amd64/ntfy /usr/local/bin/ntfy
     sudo mkdir /etc/ntfy && sudo cp ntfy_2.39.0_linux_amd64/{client,server}/*.yml /etc/ntfy
-    sudo ntfy serve
+    sudo bifrostfy serve
     ```
 
 === "armv6"
@@ -47,7 +47,7 @@ as a service starting at boot time.
     tar zxvf ntfy_2.39.0_linux_armv6.tar.gz
     sudo cp -a ntfy_2.39.0_linux_armv6/ntfy /usr/bin/ntfy
     sudo mkdir /etc/ntfy && sudo cp ntfy_2.39.0_linux_armv6/{client,server}/*.yml /etc/ntfy
-    sudo ntfy serve
+    sudo bifrostfy serve
     ```
 
 === "armv7/armhf"
@@ -56,7 +56,7 @@ as a service starting at boot time.
     tar zxvf ntfy_2.39.0_linux_armv7.tar.gz
     sudo cp -a ntfy_2.39.0_linux_armv7/ntfy /usr/bin/ntfy
     sudo mkdir /etc/ntfy && sudo cp ntfy_2.39.0_linux_armv7/{client,server}/*.yml /etc/ntfy
-    sudo ntfy serve
+    sudo bifrostfy serve
     ```
 
 === "arm64"
@@ -65,14 +65,14 @@ as a service starting at boot time.
     tar zxvf ntfy_2.39.0_linux_arm64.tar.gz
     sudo cp -a ntfy_2.39.0_linux_arm64/ntfy /usr/bin/ntfy
     sudo mkdir /etc/ntfy && sudo cp ntfy_2.39.0_linux_arm64/{client,server}/*.yml /etc/ntfy
-    sudo ntfy serve
+    sudo bifrostfy serve
     ```
 
 ### Install as a service
 If you want to install ntfy server permanently as a service, and your OS/distribution of choice doesn't offer a package,
 there are a few more steps to follow.
 
-Create the ntfy user and group:
+Create the bifrostfy user and group:
 ```bash
 useradd --system --home-dir /var/lib/ntfy --shell /bin/false --comment "User for the simple HTTP-based pub-sub notification service" ntfy
 ```
@@ -300,7 +300,7 @@ pkg install go-ntfy
 ```
 
 ## macOS
-The [ntfy CLI](subscribe/cli.md) (`ntfy publish` and `ntfy subscribe` only) is supported on macOS as well. 
+The [ntfy CLI](subscribe/cli.md) (`bifrostfy publish` and `bifrostfy subscribe` only) is supported on macOS as well. 
 To install, please [download the tarball](https://github.com/binwiederhier/ntfy/releases/download/v2.39.0/ntfy_2.39.0_darwin_all.tar.gz), 
 extract it and place it somewhere in your `PATH` (e.g. `/usr/local/bin/ntfy`). 
 
@@ -313,7 +313,7 @@ tar zxvf ntfy_2.39.0_darwin_all.tar.gz
 sudo cp -a ntfy_2.39.0_darwin_all/ntfy /usr/local/bin/ntfy
 mkdir ~/Library/Application\ Support/ntfy 
 cp ntfy_2.39.0_darwin_all/client/client.yml ~/Library/Application\ Support/ntfy/client.yml
-ntfy --help
+bifrostfy --help
 ```
 
 !!! info
@@ -323,7 +323,7 @@ ntfy --help
 ## Homebrew
 <span class="community-badge" title="This package is maintained by the community, not the ntfy developers"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg> Community maintained</span>
 
-To install the [ntfy CLI](subscribe/cli.md) (`ntfy publish` and `ntfy subscribe` only) via Homebrew (Linux and macOS),
+To install the [ntfy CLI](subscribe/cli.md) (`bifrostfy publish` and `bifrostfy subscribe` only) via Homebrew (Linux and macOS),
 simply run:
 ```
 brew install ntfy
@@ -369,7 +369,7 @@ you should map `/etc/ntfy`, so you can edit `/etc/ntfy/server.yml`.
 
 Basic usage (no cache or additional config):
 ```
-docker run -p 80:80 -it binwiederhier/ntfy serve
+docker run -p 80:80 -it binwiederhier/bifrostfy serve
 ```
 
 With persistent cache (configured as command line arguments):

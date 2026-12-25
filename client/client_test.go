@@ -134,6 +134,16 @@ func TestClient_Publish_HeaderWithNewlines(t *testing.T) {
 	require.Equal(t, "über.txt", msg.Attachment.Name)
 }
 
+func TestClient_ShortTopicRequiresConfiguredHost(t *testing.T) {
+	c := client.New(client.NewConfig())
+	_, err := c.Publish("mytopic", "hello")
+	require.ErrorContains(t, err, "no default host configured")
+	_, err = c.Subscribe("mytopic")
+	require.ErrorContains(t, err, "no default host configured")
+	_, err = c.Poll("mytopic")
+	require.ErrorContains(t, err, "no default host configured")
+}
+
 func newTestConfig(port int) *client.Config {
 	c := client.NewConfig()
 	c.DefaultHost = fmt.Sprintf("http://127.0.0.1:%d", port)

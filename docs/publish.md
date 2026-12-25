@@ -12,7 +12,7 @@ Here's an example showing how to publish a simple message using a POST request:
 
 === "ntfy CLI"
     ```
-    ntfy publish mytopic "Backup successful 😀"
+    bifrostfy publish mytopic "Backup successful 😀"
     ```
 
 === "HTTP"
@@ -90,7 +90,7 @@ a [title](#message-title), and [tag messages](#tags-emojis) 🥳 🎉. Here's an
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --title "Unauthorized access detected" \
         --tags warning,skull \
         --priority urgent \
@@ -197,7 +197,7 @@ an [external image attachment](#attach-file-from-a-url) and [email publishing](#
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
 	    --click="https://home.nest.com/" \
         --attach="https://nest.com/view/yAxkasd.jpg" \
         --actions="http, Open door, https://api.nest.com/open/yAxkasd, clear=true" \
@@ -366,7 +366,7 @@ you can set the `X-Title` header (or any of its aliases: `Title`, `ti`, or `t`).
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         -t "Dogs are better than cats" \
         controversial "Oh my ..."
     ```
@@ -467,7 +467,7 @@ You can set the priority with the header `X-Priority` (or any of its aliases: `P
 
 === "ntfy CLI"
     ```
-    ntfy publish \ 
+    bifrostfy publish \ 
         -p 5 \
         phil_alerts An urgent message
     ```
@@ -593,7 +593,7 @@ them with a comma, e.g. `tag1,tag2,tag3`.
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --tags=warning,mailsrv13,daily-backup \
         backups "Backup of mailsrv13 failed"
     ```
@@ -696,7 +696,7 @@ Here's an example of how to enable Markdown formatting:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --markdown \
         mytopic \
         "Look ma, **bold text**, *italics*, ..."
@@ -802,7 +802,7 @@ Here's an example that will open Reddit when the notification is clicked:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --click="https://www.reddit.com/message/messages" \
         reddit_alerts "New messages on Reddit"
     ```
@@ -885,7 +885,7 @@ Here's an example showing how to include an icon:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --icon="https://styles.redditmedia.com/t5_32uhe/styles/communityIcon_xnt6chtnr2j21.png" \
         --title="Kodi: Resuming Playback" \
         --tags="arrow_forward" \
@@ -1008,7 +1008,7 @@ Here's an example showing how to upload an image:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --file=flower.jpg \
         flowers
     ```
@@ -1102,7 +1102,7 @@ Here's an example showing how to attach an APK file:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --attach="https://f-droid.org/F-Droid.apk" \
         mydownloads
     ```
@@ -1231,7 +1231,7 @@ As an example, here's how you can create the above notification using this forma
 === "ntfy CLI"
     ```
     body='{"temperature": 65}'
-    ntfy publish \
+    bifrostfy publish \
         --actions="view, Open portal, https://home.nest.com/, clear=true; \
                    http, Turn down, https://api.nest.com/, body='$body'" \
         myhome \
@@ -1333,7 +1333,7 @@ Alternatively, the same actions can be defined as **JSON array**, if the notific
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions '[
             {
                 "action": "view",
@@ -1544,7 +1544,7 @@ Here's an example using the [`X-Actions` header](#using-a-header):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions="view, Open Twitter, https://twitter.com/binwiederhier/status/1467633927951163392" \
         myhome \
         "Somebody retweeted your tweet."
@@ -1630,7 +1630,7 @@ And the same example using [JSON publishing](#publish-as-json):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions '[
             {
                 "action": "view",
@@ -1798,7 +1798,7 @@ Here's an example using the [`X-Actions` header](#using-a-header):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions="broadcast, Take picture, extras.cmd=pic, extras.camera=front" \
         wifey \
         "Your wife requested you send a picture of yourself."
@@ -1887,7 +1887,7 @@ And the same example using [JSON publishing](#publish-as-json):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions '[
             {
                 "action": "broadcast",
@@ -2070,7 +2070,7 @@ Here's an example using the [`X-Actions` header](#using-a-header):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions="http, Close door, https://api.mygarage.lan/, method=PUT, headers.Authorization=Bearer zAzsx1sk.., body={\"action\": \"close\"}" \
         myhome \
         "Garage door has been open for 15 minutes. Close it?"
@@ -2161,7 +2161,7 @@ And the same example using [JSON publishing](#publish-as-json):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions '[
             {
               "action": "http",
@@ -2364,7 +2364,7 @@ Here's an example using the [`X-Actions` header](#using-a-header):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions="copy, Copy code, 123456" \
         myhome \
         "Your one-time passcode is 123456"
@@ -2450,7 +2450,7 @@ And the same example using [JSON publishing](#publish-as-json):
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --actions '[
             {
                 "action": "copy",
@@ -2592,7 +2592,7 @@ The `copy` action supports the following fields:
 ## Scheduled delivery
 _Supported on:_ :material-android: :material-apple: :material-firefox:
 
-You can delay the delivery of messages and let ntfy send them at a later date. This can be used to send yourself 
+You can delay the delivery of messages and let bifrostfy send them at a later date. This can be used to send yourself 
 reminders or even to execute commands at a later date (if your subscriber acts on messages).
 
 Usage is pretty straight forward. You can set the delivery time using the `X-Delay` header (or any of its aliases: `Delay`, 
@@ -2631,7 +2631,7 @@ to be delivered in 3 days, it'll remain in the cache for 3 days and 12 hours. Al
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --at="tomorrow, 10am" \
         hello "Good morning"
     ```
@@ -2741,7 +2741,7 @@ Here's an example of a dead man's switch that sends an alert if the script stops
     # Dead man's switch: keeps pushing a scheduled message into the future
     # If this script stops, the alert will be delivered after 5 minutes
     while true; do
-        ntfy publish \
+        bifrostfy publish \
             --in="5m" \
             --sequence-id="heartbeat-check" \
             mytopic "Warning: Server heartbeat stopped!"
@@ -2854,7 +2854,7 @@ and emit a `message_delete` event to any subscribers.
 === "ntfy CLI"
     ```bash
     # Schedule a reminder for 2 hours from now
-    ntfy publish --in="2h" mytopic/break-reminder "Take a break!"
+    bifrostfy publish --in="2h" mytopic/break-reminder "Take a break!"
 
     # Changed your mind? Cancel the scheduled message
     # (ntfy CLI does not support DELETE, use curl instead)
@@ -3046,7 +3046,7 @@ header or query parameter:
 === "ntfy CLI"
     ```
     echo '{"status":"firing","type":"cpu","server":"ntfy.sh","percent":99}' | \
-      ntfy publish --template=myapp https://ntfy.example.com/mytopic 
+      bifrostfy publish --template=myapp https://ntfy.example.com/mytopic 
     ```
 
 === "HTTP"
@@ -3315,7 +3315,7 @@ that, your IP address appears in the e-mail body. This is to prevent abuse.
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --email=phil@example.com \
         --tags=warning,skull,backup-host,ssh-login \
         --priority=high \
@@ -3479,7 +3479,7 @@ Here's how you use it:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --token=tk_AgQdq7mVBoFD37zQVN29RhuMzNIz2 \
         --call=+12223334444 \
         alerts "Your garage seems to be on fire. You should probably check that out."
@@ -3766,7 +3766,7 @@ For instance, assuming your topic is `mywebhook`, you can simply call `/mywebhoo
 
 === "ntfy CLI"
     ```
-    ntfy trigger mywebhook
+    bifrostfy trigger mywebhook
     ```
 
 === "HTTP"
@@ -3813,7 +3813,7 @@ Here's an example with a custom message, tags and a priority:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         -p 5 --tags=warning,skull \
         mywebhook "Webhook triggered"
     ```
@@ -3900,14 +3900,14 @@ message `id` to update it. Here's an example:
 === "ntfy CLI"
     ```bash
     # First, publish a message and capture the message ID
-    ntfy pub mytopic "Downloading file..."
+    bifrostfy pub mytopic "Downloading file..."
     # Returns: {"id":"xE73Iyuabi","time":1673542291,...}
 
     # Then use the message ID to update it
-    ntfy pub --sequence-id=xE73Iyuabi mytopic "Download 50% ..."
+    bifrostfy pub --sequence-id=xE73Iyuabi mytopic "Download 50% ..."
 
     # Update again with the same sequence ID
-    ntfy pub -S xE73Iyuabi mytopic "Download complete"
+    bifrostfy pub -S xE73Iyuabi mytopic "Download complete"
     ```
 
 === "HTTP"
@@ -4048,13 +4048,13 @@ You can also use a **custom sequence ID** (e.g., a download ID, job ID, etc.) wh
 === "ntfy CLI"
     ```bash
     # Publish with a sequence ID
-    ntfy pub --sequence-id=my-download-123 mytopic "Downloading file..."
+    bifrostfy pub --sequence-id=my-download-123 mytopic "Downloading file..."
 
     # Update using the same sequence ID
-    ntfy pub --sequence-id=my-download-123 mytopic "Download 50% ..."
+    bifrostfy pub --sequence-id=my-download-123 mytopic "Download 50% ..."
 
     # Update again
-    ntfy pub -S my-download-123 mytopic "Download complete"
+    bifrostfy pub -S my-download-123 mytopic "Download complete"
     ```
 
 === "HTTP"
@@ -4342,7 +4342,7 @@ Here's an example with a user `testuser` and password `fakepassword`:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
       -u testuser:fakepassword \
       ntfy.example.com/mysecrets \
       "Look ma, with auth"
@@ -4452,7 +4452,7 @@ In addition to username/password auth, ntfy also provides authentication via acc
 to avoid having to configure your password across multiple publishing/subscribing applications. For instance, you may
 want to use a dedicated token to publish from your backup host, and one from your home automation system.
 
-You can create access tokens using the `ntfy token` command, or in the web app in the "Account" section (when logged in).
+You can create access tokens using the `bifrostfy token` command, or in the web app in the "Account" section (when logged in).
 See [access tokens](config.md#access-tokens) for details.
 
 Once an access token is created, you can use it to authenticate against the ntfy server, e.g. when you publish or 
@@ -4469,7 +4469,7 @@ with the token `tk_AgQdq7mVBoFD37zQVN29RhuMzNIz2`:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
       --token tk_AgQdq7mVBoFD37zQVN29RhuMzNIz2 \
       ntfy.example.com/mysecrets \
       "Look ma, with auth"
@@ -4566,7 +4566,7 @@ access token. This is primarily useful to make `curl` calls easier, e.g. `curl -
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
       --token tk_AgQdq7mVBoFD37zQVN29RhuMzNIz2 \
       ntfy.example.com/mysecrets \
       "Look ma, with auth"
@@ -4649,7 +4649,7 @@ Here's an example using the `auth` query parameter:
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
       -u testuser:fakepassword \
       ntfy.example.com/mysecrets \
       "Look ma, with auth"
@@ -4718,7 +4718,7 @@ authParam  = base64_raw(authHeader) // -> QmFzaWMgZEdWemRIVnpaWEk2Wm1GclpYQmhjM0
 // If your language does not have a function to encode raw base64, simply use normal base64
 // and REMOVE TRAILING "=" characters. 
 ```
-You can use following one liner to create `auth` parameter from ntfy token using powershell:
+You can use following one liner to create `auth` parameter from bifrostfy token using powershell:
 ``` powershell
 (Read-Host -Prompt 'Enter Ntfy token' | ForEach-Object { ([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('Basic ' + [Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(":$_"))))) }).TrimEnd('=')
 
@@ -4763,7 +4763,7 @@ are still delivered to connected subscribers, but [`since=`](subscribe/api.md#fe
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --no-cache \
         mytopic "This message won't be stored server-side"
     ```
@@ -4846,7 +4846,7 @@ to `no`. This will instruct the server not to forward messages to Firebase.
 
 === "ntfy CLI"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --no-firebase \
         mytopic "This message won't be forwarded to FCM"
     ```

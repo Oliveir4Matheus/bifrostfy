@@ -48,8 +48,8 @@ export const isImage = (attachment) => {
   return attachment.name?.match(imageRegex) || attachment.url?.match(imageRegex);
 };
 
-export const icon = "/static/images/ntfy.png";
-export const badge = "/static/images/ntfy-mask.svg";
+export const icon = "/static/images/bifrost-icon.png";
+export const badge = "/static/images/bifrost-norse-white.svg";
 
 // Only http(s) icon URLs are honored, mirroring the server-side X-Icon validation;
 // anything else (data:, javascript:, relative, malformed) falls back to the default icon.

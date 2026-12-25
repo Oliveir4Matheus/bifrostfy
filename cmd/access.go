@@ -26,27 +26,27 @@ var flagsAccess = append(
 var cmdAccess = &cli.Command{
 	Name:      "access",
 	Usage:     "Grant/revoke access to a topic, or show access",
-	UsageText: "ntfy access [USERNAME [TOPIC [PERMISSION]]]",
+	UsageText: "bifrostfy access [USERNAME [TOPIC [PERMISSION]]]",
 	Flags:     flagsAccess,
 	Before:    initConfigFileInputSourceFunc("config", flagsAccess, initLogFunc),
 	Action:    execUserAccess,
 	Category:  categoryServer,
-	Description: `Manage the access control list for the ntfy server.
+	Description: `Manage the access control list for the bifrostfy server.
 
 This is a server-only command. It directly manages the user.db as defined in the server config
 file server.yml. The command only works if 'auth-file' is properly defined. Please also refer
-to the related command 'ntfy user'.
+to the related command 'bifrostfy user'.
 
 The command allows you to show the access control list, as well as change it, depending on how
 it is called.
 
 Usage:
-  ntfy access                            # Shows access control list (alias: 'ntfy user list')
-  ntfy access USERNAME                   # Shows access control entries for USERNAME
-  ntfy access USERNAME TOPIC PERMISSION  # Allow/deny access for USERNAME to TOPIC
+  bifrostfy access                            # Shows access control list (alias: 'bifrostfy user list')
+  bifrostfy access USERNAME                   # Shows access control entries for USERNAME
+  bifrostfy access USERNAME TOPIC PERMISSION  # Allow/deny access for USERNAME to TOPIC
 
 Arguments:
-  USERNAME     an existing user, as created with 'ntfy user add', or "everyone"/"*"
+  USERNAME     an existing user, as created with 'bifrostfy user add', or "everyone"/"*"
                to define access rules for anonymous/unauthenticated clients
   TOPIC        name of a topic with optional wildcards, e.g. "mytopic*"
   PERMISSION   one of the following:
@@ -56,20 +56,20 @@ Arguments:
                - deny (alias: none)
 
 Examples:
-  ntfy access                        # Shows access control list (alias: 'ntfy user list')
-  ntfy access phil                   # Shows access for user phil
-  ntfy access phil mytopic rw        # Allow read-write access to mytopic for user phil
-  ntfy access everyone mytopic rw    # Allow anonymous read-write access to mytopic
-  ntfy access everyone "up*" write   # Allow anonymous write-only access to topics "up..." 
-  ntfy access --reset                # Reset entire access control list
-  ntfy access --reset phil           # Reset all access for user phil
-  ntfy access --reset phil mytopic   # Reset access for user phil and topic mytopic
+  bifrostfy access                        # Shows access control list (alias: 'bifrostfy user list')
+  bifrostfy access phil                   # Shows access for user phil
+  bifrostfy access phil mytopic rw        # Allow read-write access to mytopic for user phil
+  bifrostfy access everyone mytopic rw    # Allow anonymous read-write access to mytopic
+  bifrostfy access everyone "up*" write   # Allow anonymous write-only access to topics "up..." 
+  bifrostfy access --reset                # Reset entire access control list
+  bifrostfy access --reset phil           # Reset all access for user phil
+  bifrostfy access --reset phil mytopic   # Reset access for user phil and topic mytopic
 `,
 }
 
 func execUserAccess(c *cli.Context) error {
 	if c.NArg() > 3 {
-		return errors.New("too many arguments, please check 'ntfy access --help' for usage details")
+		return errors.New("too many arguments, please check 'bifrostfy access --help' for usage details")
 	}
 	manager, err := createUserManager(c)
 	if err != nil {
@@ -84,12 +84,12 @@ func execUserAccess(c *cli.Context) error {
 	reset := c.Bool("reset")
 	if reset {
 		if perms != "" {
-			return errors.New("too many arguments, please check 'ntfy access --help' for usage details")
+			return errors.New("too many arguments, please check 'bifrostfy access --help' for usage details")
 		}
 		return resetAccess(c, manager, username, topic)
 	} else if perms == "" {
 		if topic != "" {
-			return errors.New("invalid syntax, please check 'ntfy access --help' for usage details")
+			return errors.New("invalid syntax, please check 'bifrostfy access --help' for usage details")
 		}
 		return showAccess(c, manager, username)
 	}

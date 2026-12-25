@@ -38,8 +38,9 @@ const MarkdownContainer = styled("div")`
 
   blockquote,
   pre {
-    border-radius: 3px;
-    background: ${(props) => (props.theme.palette.mode === "light" ? "#f5f5f5" : "#333")};
+    border-radius: 10px;
+    border: 1px solid ${(props) => props.theme.palette.divider};
+    background: ${(props) => props.theme.palette.bifrost.inset};
   }
 
   pre {

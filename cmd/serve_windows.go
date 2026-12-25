@@ -11,7 +11,7 @@ import (
 	"heckel.io/ntfy/v2/server"
 )
 
-const serviceName = "ntfy"
+const serviceName = "bifrostfy"
 
 // sigHandlerConfigReload is a no-op on Windows since SIGHUP is not available.
 // Windows users can restart the service to reload configuration.
@@ -24,7 +24,7 @@ func sigHandlerConfigReload(config string) {
 func sigHandlerShutdown(s *server.Server, stopping chan<- struct{}) {
 }
 
-// runAsWindowsService runs the ntfy server as a Windows service
+// runAsWindowsService runs the bifrostfy server as a Windows service
 func runAsWindowsService(conf *server.Config) error {
 	return svc.Run(serviceName, &windowsService{conf: conf})
 }

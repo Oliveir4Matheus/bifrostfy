@@ -195,7 +195,7 @@ right away:
 
 ``` shell
 $ make cli-linux-amd64 install-linux-amd64
-$ ntfy serve
+$ bifrostfy serve
 ```
 
 **During development of the main app, you can also just use `go run main.go`**, as long as you run 
@@ -345,8 +345,8 @@ $ npx playwright show-report
 The tests can also run against an existing server (e.g. staging) instead of a local one. They create (and delete) their own
 users and topics on that server, so **don't run them against production**. You'll need:
 
-- an admin access token (e.g. `ntfy token add <admin-user>`), which is used to create and delete test users
-- an existing tier that allows reservations (e.g. `ntfy tier add --reservation-limit 10 e2e`), which is assigned to the
+- an admin access token (e.g. `bifrostfy token add <admin-user>`), which is used to create and delete test users
+- an existing tier that allows reservations (e.g. `bifrostfy tier add --reservation-limit 10 e2e`), which is assigned to the
   test users that need a paid account
 
 ``` shell

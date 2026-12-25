@@ -120,7 +120,7 @@ func TestParseUsers_Errors(t *testing.T) {
 		{
 			name:  "invalid password hash - wrong prefix",
 			input: []string{"alice:plaintext:user"},
-			error: "invalid auth-users: alice:plaintext:user, password hash invalid, password hash must be a bcrypt hash, use 'ntfy user hash' to generate",
+			error: "invalid auth-users: alice:plaintext:user, password hash invalid, password hash must be a bcrypt hash, use 'bifrostfy user hash' to generate",
 		},
 		{
 			name:  "invalid role",
@@ -447,19 +447,19 @@ func TestParseTokens_Errors(t *testing.T) {
 			name:  "invalid token format",
 			users: users,
 			input: []string{"alice:invalid-token"},
-			error: "invalid auth-tokens: alice:invalid-token, token invalid-token invalid, use 'ntfy token generate' to generate a random token",
+			error: "invalid auth-tokens: alice:invalid-token, token invalid-token invalid, use 'bifrostfy token generate' to generate a random token",
 		},
 		{
 			name:  "token too short",
 			users: users,
 			input: []string{"alice:tk_short"},
-			error: "invalid auth-tokens: alice:tk_short, token tk_short invalid, use 'ntfy token generate' to generate a random token",
+			error: "invalid auth-tokens: alice:tk_short, token tk_short invalid, use 'bifrostfy token generate' to generate a random token",
 		},
 		{
 			name:  "token without prefix",
 			users: users,
 			input: []string{"alice:abcdefghijklmnopqrstuvwxyz12345"},
-			error: "invalid auth-tokens: alice:abcdefghijklmnopqrstuvwxyz12345, token abcdefghijklmnopqrstuvwxyz12345 invalid, use 'ntfy token generate' to generate a random token",
+			error: "invalid auth-tokens: alice:abcdefghijklmnopqrstuvwxyz12345, token abcdefghijklmnopqrstuvwxyz12345 invalid, use 'bifrostfy token generate' to generate a random token",
 		},
 	}
 

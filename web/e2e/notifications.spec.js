@@ -150,25 +150,25 @@ test("unread messages are counted until the topic is opened", async ({ page, req
   await request.post(`/${topic}`, { data: "unread two" });
   const row = page.getByRole("button", { name: topic, exact: true });
   await expect(row).toContainText("2");
-  await expect(page).toHaveTitle("(2) ntfy");
+  await expect(page).toHaveTitle("(2) bifrostfy");
 
   await row.click();
   await expect(page.getByRole("listitem", { name: "Notification" })).toHaveCount(2);
-  await expect(page).toHaveTitle("ntfy");
+  await expect(page).toHaveTitle("bifrostfy");
 });
 
 test("mark a notification as read", async ({ page, request }) => {
   const other = unique("other");
   await subscribe(page, other);
   await request.post(`/${topic}`, { data: "mark me" });
-  await expect(page).toHaveTitle("(1) ntfy");
+  await expect(page).toHaveTitle("(1) bifrostfy");
 
   // The all-notifications view shows it without marking it read
   await page.getByRole("button", { name: "All notifications" }).click();
   const item = page.getByRole("listitem", { name: "Notification" }).filter({ hasText: "mark me" });
   await item.getByRole("button", { name: "Mark as read" }).click();
   await expect(item.getByRole("button", { name: "Mark as read" })).toHaveCount(0);
-  await expect(page).toHaveTitle("ntfy");
+  await expect(page).toHaveTitle("bifrostfy");
 });
 
 test("a poll racing the WebSocket keeps the message unread", async ({ page, request }) => {
@@ -187,12 +187,12 @@ test("a poll racing the WebSocket keeps the message unread", async ({ page, requ
   await page.clock.fastForward("05:00");
 
   await request.post(`/${topic}`, { data: "delivered twice" });
-  await expect(page).toHaveTitle("(1) ntfy");
+  await expect(page).toHaveTitle("(1) bifrostfy");
   const polled = page.waitForResponse((r) => new URL(r.url()).pathname.endsWith(`/${topic}/json`));
   release();
   expect(await (await polled).text()).toContain("delivered twice");
   await page.waitForTimeout(1000); // Let the poller store what it fetched
-  await expect(page).toHaveTitle("(1) ntfy");
+  await expect(page).toHaveTitle("(1) bifrostfy");
 });
 
 test("a message the poll stores before the WebSocket is still unread", async ({ page, request }) => {
@@ -218,7 +218,7 @@ test("a message the poll stores before the WebSocket is still unread", async ({ 
   release = true;
   held.forEach((send) => send());
 
-  await expect(page).toHaveTitle("(1) ntfy");
+  await expect(page).toHaveTitle("(1) bifrostfy");
   await expect.poll(() => shown(page)).toEqual(["poll first"]);
 });
 
@@ -287,9 +287,9 @@ test.describe("sequences", () => {
     const other = unique("other");
     await subscribe(page, other);
     await request.post(`/${topic}/download`, { data: "Downloading" });
-    await expect(page).toHaveTitle("(1) ntfy");
+    await expect(page).toHaveTitle("(1) bifrostfy");
     await request.put(`/${topic}/download/clear`);
-    await expect(page).toHaveTitle("ntfy");
+    await expect(page).toHaveTitle("bifrostfy");
   });
 });
 
@@ -322,16 +322,16 @@ test.describe("replays", () => {
     // Read them by opening the topic, then reconnect from another one, so one that comes back unread is counted
     const other = unique("other");
     await subscribe(page, other);
-    await expect(page).toHaveTitle("(2) ntfy");
+    await expect(page).toHaveTitle("(2) bifrostfy");
     await page.getByRole("button", { name: topic, exact: true }).click();
-    await expect(page).toHaveTitle("ntfy");
+    await expect(page).toHaveTitle("bifrostfy");
     await page.getByRole("button", { name: other, exact: true }).click();
     const live = liveMessages(page, topic);
     await page.reload();
     await page.clock.runFor(2000);
     await expect.poll(() => live).toContain("first");
     await page.waitForTimeout(1000); // Let the app store what it got
-    await expect(page).toHaveTitle("ntfy");
+    await expect(page).toHaveTitle("bifrostfy");
     expect(await shown(page)).toEqual([]);
   });
 });

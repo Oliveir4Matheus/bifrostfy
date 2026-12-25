@@ -17,27 +17,27 @@ If you just want to use [ntfy.sh](https://ntfy.sh), you don't have to change any
 you may want to edit the `default-host` option:
 
 ``` yaml
-# Base URL used to expand short topic names in the "ntfy publish" and "ntfy subscribe" commands.
+# Base URL used to expand short topic names in the "bifrostfy publish" and "bifrostfy subscribe" commands.
 # If you self-host a ntfy server, you'll likely want to change this.
 #
 default-host: https://ntfy.myhost.com
 ```
 
 ## Publish messages
-You can send messages with the ntfy CLI using the `ntfy publish` command (or any of its aliases `pub`, `send` or 
+You can send messages with the ntfy CLI using the `bifrostfy publish` command (or any of its aliases `pub`, `send` or 
 `trigger`). There are a lot of examples on the page about [publishing messages](../publish.md), but here are a few
 quick ones:
 
 === "Simple send"
     ```
-    ntfy publish mytopic This is a message
-    ntfy publish mytopic "This is a message"
-    ntfy pub mytopic "This is a message" 
+    bifrostfy publish mytopic This is a message
+    bifrostfy publish mytopic "This is a message"
+    bifrostfy pub mytopic "This is a message" 
     ```
 
 === "Send with title, priority, and tags"
     ```
-    ntfy publish \
+    bifrostfy publish \
         --title="Thing sold on eBay" \
         --priority=high \
         --tags=partying_face \
@@ -47,20 +47,20 @@ quick ones:
 
 === "Send at 8:30am"
     ```
-    ntfy pub --at=8:30am delayed_topic Laterzz
+    bifrostfy pub --at=8:30am delayed_topic Laterzz
     ```
 
 === "Triggering a webhook"
     ```
-    ntfy trigger mywebhook
-    ntfy pub mywebhook
+    bifrostfy trigger mywebhook
+    bifrostfy pub mywebhook
     ```
 
 ### Attaching a local file
 You can easily upload and attach a local file to a notification:
 
 ```
-$ ntfy pub --file README.md mytopic | jq .
+$ bifrostfy pub --file README.md mytopic | jq .
 {
   "id": "meIlClVLABJQ",
   "time": 1655825460,
@@ -79,13 +79,13 @@ $ ntfy pub --file README.md mytopic | jq .
 
 ### Wait for PID/command
 If you have a long-running command and want to **publish a notification when the command completes**, 
-you may wrap it with `ntfy publish --wait-cmd` (aliases: `--cmd`, `--done`). Or, if you forgot to wrap it, and the
-command is already running, you can wait for the process to complete with `ntfy publish --wait-pid` (alias: `--pid`).
+you may wrap it with `bifrostfy publish --wait-cmd` (aliases: `--cmd`, `--done`). Or, if you forgot to wrap it, and the
+command is already running, you can wait for the process to complete with `bifrostfy publish --wait-pid` (alias: `--pid`).
 
 Run a command and wait for it to complete (here: `rsync ...`):
 
 ```
-$ ntfy pub --wait-cmd mytopic rsync -av ./ root@example.com:/backups/ | jq .
+$ bifrostfy pub --wait-cmd mytopic rsync -av ./ root@example.com:/backups/ | jq .
 {
   "id": "Re0rWXZQM8WB",
   "time": 1655825624,
@@ -99,7 +99,7 @@ Or, if you already started the long-running process and want to wait for it usin
 
 === "Using a PID directly"
     ```
-    $ ntfy pub --wait-pid 8458 mytopic | jq .
+    $ bifrostfy pub --wait-pid 8458 mytopic | jq .
     {
       "id": "orM6hJKNYkWb",
       "time": 1655825827,
@@ -111,7 +111,7 @@ Or, if you already started the long-running process and want to wait for it usin
 
 === "Using a `pidof`"
     ```
-    $ ntfy pub --wait-pid $(pidof -s rsync) mytopic | jq .
+    $ bifrostfy pub --wait-pid $(pidof -s rsync) mytopic | jq .
     {
       "id": "orM6hJKNYkWb",
       "time": 1655825827,
@@ -122,20 +122,20 @@ Or, if you already started the long-running process and want to wait for it usin
     ```
 
 ## Subscribe to topics
-You can subscribe to topics using `ntfy subscribe`. Depending on how it is called, this command
+You can subscribe to topics using `bifrostfy subscribe`. Depending on how it is called, this command
 will either print or execute a command for every arriving message. There are a few different ways 
 in which the command can be run:
 
 ### Stream messages as JSON
 ```
-ntfy subscribe TOPIC
+bifrostfy subscribe TOPIC
 ```
 If you run the command like this, it prints the JSON representation of every incoming message. This is useful 
 when you have a command that wants to stream-read incoming JSON messages. Unless `--poll` is passed, this command 
 stays open forever.
 
 ```
-$ ntfy sub mytopic
+$ bifrostfy sub mytopic
 {"id":"nZ8PjH5oox","time":1639971913,"event":"message","topic":"mytopic","message":"hi there"}
 {"id":"sekSLWTujn","time":1639972063,"event":"message","topic":"mytopic",priority:5,"message":"Oh no!"}
 ...
@@ -148,15 +148,15 @@ $ ntfy sub mytopic
 
 ### Run command for every message
 ```
-ntfy subscribe TOPIC COMMAND
+bifrostfy subscribe TOPIC COMMAND
 ```
 If you run it like this, a COMMAND is executed for every incoming messages. Scroll down to see a list of available
 environment variables. Here are a few examples:
  
 ```
-ntfy sub mytopic 'notify-send "$m"'
-ntfy sub topic1 /my/script.sh
-ntfy sub topic1 'echo "Message $m was received. Its title was $t and it had priority $p"'
+bifrostfy sub mytopic 'notify-send "$m"'
+bifrostfy sub topic1 /my/script.sh
+bifrostfy sub topic1 'echo "Message $m was received. Its title was $t and it had priority $p"'
 ```
 
 <figure>
@@ -181,9 +181,9 @@ in double-quotes, you should be fine:
    
 ### Subscribe to multiple topics
 ```
-ntfy subscribe --from-config
+bifrostfy subscribe --from-config
 ```
-To subscribe to multiple topics at once, and run different commands for each one, you can use `ntfy subscribe --from-config`,
+To subscribe to multiple topics at once, and run different commands for each one, you can use `bifrostfy subscribe --from-config`,
 which will read the `subscribe` config from the config file. Please also check out the [ntfy-client systemd service](#using-the-systemd-service).
 
 Here's an example config file that subscribes to three different topics, executing a different command for each of them:
@@ -250,7 +250,7 @@ Here's an example config file that subscribes to three different topics, executi
       command: calc
     ```
 
-In this example, when `ntfy subscribe --from-config` is executed:
+In this example, when `bifrostfy subscribe --from-config` is executed:
 
 * Messages to `echo-this` simply echos to standard out
 * Messages to `alerts` display as desktop notification for high priority messages using [notify-send](https://manpages.ubuntu.com/manpages/focal/man1/notify-send.1.html) (Linux), 
@@ -316,9 +316,9 @@ You can either add your username and password to the configuration file:
 	   password: mypass
 	```
 
-Or with the `ntfy subscribe` command:
+Or with the `bifrostfy subscribe` command:
 ```
-ntfy subscribe \
+bifrostfy subscribe \
   -u phil:mypass \
   ntfy.example.com/mysecrets
 ```

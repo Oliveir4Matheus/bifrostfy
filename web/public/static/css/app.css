@@ -2,10 +2,22 @@
 
 a,
 a:visited {
-  color: #338574;
+  color: var(--bf-accent-text, #0062cc);
 }
 
 a:hover {
   text-decoration: none;
-  color: #317f6f;
+  color: var(--bf-accent, #0071e3);
+}
+
+/* Pop's paper ground gets the subtle dot grid from MobiusBot. */
+html[data-skin="pop"] #main {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--bf-raised-hover, #e4d4bc) 75%, transparent) 1.2px, transparent 1.4px);
+  background-size: 18px 18px;
+}
+
+/* Halloween gets a quiet orange glow from the bottom of the message pane. */
+html[data-skin="halloween"] #main {
+  background-image: radial-gradient(60% 55% at 50% 100%, color-mix(in srgb, var(--bf-accent, #ff7f1f) 10%, transparent), transparent 70%);
+  background-repeat: no-repeat;
 }

@@ -8,6 +8,11 @@ import (
 	"testing"
 )
 
+func TestConfig_DefaultHostIsNotOfficial(t *testing.T) {
+	conf := client.NewConfig()
+	require.Equal(t, "", conf.DefaultHost)
+}
+
 func TestConfig_Load(t *testing.T) {
 	filename := filepath.Join(t.TempDir(), "client.yml")
 	require.Nil(t, os.WriteFile(filename, []byte(`

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { Prefs, DATE_FORMAT, TIME_FORMAT, PREF_DEFAULTS } from "./Prefs";
+import { Prefs, DATE_FORMAT, TIME_FORMAT, THEME, PREF_DEFAULTS } from "./Prefs";
 
 // The module instantiates `new Prefs(db())` at import; stub db() so that doesn't touch IndexedDB.
 vi.mock("./db", () => ({ default: () => ({}) }));
@@ -10,6 +10,15 @@ const fakeDb = (stored) => ({
     get: async (key) => (key in stored ? { key, value: stored[key] } : undefined),
     put: async () => {},
   },
+});
+
+describe("Prefs theme normalization", () => {
+  it("maps legacy light/dark preferences to MobiusBot skins without rewriting storage", async () => {
+    expect(await new Prefs(fakeDb({ theme: "dark" })).theme()).toBe("midnight");
+    expect(await new Prefs(fakeDb({ theme: "light" })).theme()).toBe("meadow");
+    expect(await new Prefs(fakeDb({ theme: "pop" })).theme()).toBe("pop");
+    expect(await new Prefs(fakeDb({})).theme()).toBe(THEME.SYSTEM);
+  });
 });
 
 describe("Prefs date/time format validation", () => {

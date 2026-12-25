@@ -2,7 +2,7 @@ import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-// Starts a throwaway ntfy server for the e2e run; Playwright's webServer launches this
+// Starts a throwaway bifrostfy server for the e2e run; Playwright's webServer launches this
 // script (with the paths from env.js) and kills it when the run is over. State is wiped
 // on every start.
 const [binary, configFile, port, tier] = process.argv.slice(2);
@@ -32,7 +32,7 @@ const config = {
   "privacy-url": `${baseURL}/docs/privacy/`,
   "legal-notice-url": `${baseURL}/docs/legal-notice/`,
   "behind-proxy": true,
-  "log-file": path.join(runDir, "ntfy.log"),
+  "log-file": path.join(runDir, "bifrostfy.log"),
 };
 fs.writeFileSync(
   configFile,
@@ -54,10 +54,11 @@ while (!(await fetch(`${baseURL}/v1/health`).catch(() => null))?.ok) {
 
 // Provision what a remote server is expected to already have: an admin token (specs create
 // their users through the admin API) and a tier with reservations
-const ntfy = (args, env = {}) => execFileSync(binary, args, { env: { ...process.env, ...env, NTFY_CONFIG_FILE: configFile } }).toString();
-ntfy(["user", "add", "--role=admin", "e2eadmin"], { NTFY_PASSWORD: "e2eadmin-password" });
-const token = ntfy(["token", "add", "e2eadmin"]).match(/token (tk_\w+) created/)[1];
-ntfy(["tier", "add", "--name", "E2E", "--reservation-limit", "10", "--message-limit", "10000", tier]);
+const bifrostfy = (args, env = {}) =>
+  execFileSync(binary, args, { env: { ...process.env, ...env, NTFY_CONFIG_FILE: configFile } }).toString();
+bifrostfy(["user", "add", "--role=admin", "e2eadmin"], { NTFY_PASSWORD: "e2eadmin-password" });
+const token = bifrostfy(["token", "add", "e2eadmin"]).match(/token (tk_\w+) created/)[1];
+bifrostfy(["tier", "add", "--name", "E2E", "--reservation-limit", "10", "--message-limit", "10000", tier]);
 
 // Playwright waits for this line and exports the token as NTFY_E2E_ADMIN_TOKEN (see config)
-console.log(`ntfy e2e server ready, admin token ${token}`);
+console.log(`bifrostfy e2e server ready, admin token ${token}`);

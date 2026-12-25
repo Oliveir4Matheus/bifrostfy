@@ -2,9 +2,9 @@
 
 ## How several ntfy nodes act as one server
 
-Several `ntfy serve` processes share one PostgreSQL database, sit behind any load balancer, and deliver every
+Several `bifrostfy serve` processes share one PostgreSQL database, sit behind any load balancer, and deliver every
 message to every subscriber no matter which node it connected to. This is the design view; the operator reference
-(options, example config, `ntfy cluster status`) is "Clustering" in `docs/config.md`.
+(options, example config, `bifrostfy cluster status`) is "Clustering" in `docs/config.md`.
 
 | Area | Code |
 |---|---|
@@ -13,7 +13,7 @@ message to every subscriber no matter which node it connected to. This is the de
 | Server glue | `server/server.go` (`dispatch`, `/v1/health`, `/v1/ready`, delayed sender), `server/server_cluster.go`, `server/server_tail.go`, `server/server_drain.go`, `server/server_admin.go` |
 | Shared limits, UnifiedPush topic state | `limit/`, `topic/` |
 | Tail, delayed-message claims | `message/tail.go`, `message/cache.go` |
-| Flags, `ntfy cluster status` | `cmd/serve.go`, `cmd/cluster.go` |
+| Flags, `bifrostfy cluster status` | `cmd/serve.go`, `cmd/cluster.go` |
 
 ## The shape of it
 
@@ -384,7 +384,7 @@ All node-to-node traffic is HTTP under `/v1/cluster/` (paths in `cluster/cluster
 | `/v1/cluster/buckets` | POST | secret + origin | Rate bucket deltas since the sender's last round |
 | `/v1/cluster/buckets` | GET | secret | This node's non-full buckets, for a starting peer |
 | `/v1/cluster/health` | GET | secret | `{"healthy": bool}`, 503 when unhealthy; probed by an isolated peer |
-| `/v1/cluster/status` | GET | secret | This node's view (`cluster.Status`); backs `ntfy cluster status` |
+| `/v1/cluster/status` | GET | secret | This node's view (`cluster.Status`); backs `bifrostfy cluster status` |
 | `/v1/cluster/members` | GET | secret | Live members with role and health |
 
 Auth runs before the body is read: constant-time compare of `X-Cluster-Secret`, then for peer-to-peer paths a
@@ -796,7 +796,7 @@ fan-out decisions.
 | `ntfy_tail_messages_lag_seconds` | gauge | Age of the newest message in the last tail read |
 
 Per-peer series start at zero when a peer is first seen and are removed 24 h after it left (`peerStatsRetention`).
-A one-way broken link shows as `result="error"` on one side; `ntfy cluster status --all` lists both directions.
+A one-way broken link shows as `result="error"` on one side; `bifrostfy cluster status --all` lists both directions.
 
 ## Known limits
 

@@ -108,6 +108,7 @@ test("protected topic asks for a login", async ({ page, request, users, serverCo
   await request.post(`/${topic}`, { headers: auth, data: "for the owner only" });
   await expect(page.getByText("for the owner only")).toBeVisible();
   await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("tab", { name: "Manage users", exact: true }).click();
   await expect(page.getByRole("table", { name: "Users table" }).getByText(owner)).toBeVisible();
 });
 

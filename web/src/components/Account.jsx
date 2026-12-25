@@ -65,22 +65,26 @@ import { EmailPrimaryElsewhereError, IncorrectPasswordError, UnauthorizedError }
 import { ProChip } from "./SubscriptionPopup";
 import session from "../app/Session";
 
-const Account = () => {
+export const AccountContent = () => {
   if (!session.exists()) {
     window.location.href = routes.app;
     return <></>;
   }
   return (
-    <Container maxWidth="md" sx={{ marginTop: 3, marginBottom: 3 }}>
-      <Stack spacing={3}>
-        <Basics />
-        <Stats />
-        <Tokens />
-        <Delete />
-      </Stack>
-    </Container>
+    <Stack spacing={3}>
+      <Basics />
+      <Stats />
+      <Tokens />
+      <Delete />
+    </Stack>
   );
 };
+
+const Account = () => (
+  <Container maxWidth="md" sx={{ marginTop: 3, marginBottom: 3 }}>
+    <AccountContent />
+  </Container>
+);
 
 const Basics = () => {
   const { t } = useTranslation();
@@ -318,7 +322,7 @@ const AccountType = () => {
           <Button
             variant="outlined"
             size="small"
-            startIcon={<CelebrationIcon sx={{ color: "#55b86e" }} />}
+            startIcon={<CelebrationIcon sx={{ color: "success.main" }} />}
             onClick={handleUpgradeClick}
             sx={{ ml: 1 }}
           >
@@ -491,7 +495,7 @@ const Emails = () => {
               variant="outlined"
               onClick={(ev) => openMenu(ev, email)}
               onDelete={() => handleDelete(email.address)}
-              sx={email.primary ? { "& .MuiChip-icon": { color: "#fbc02d" } } : undefined}
+              sx={email.primary ? { "& .MuiChip-icon": { color: "warning.main" } } : undefined}
             />
           ))}
           {pendingEmails.map((email) => (

@@ -31,8 +31,6 @@ import { TopicReservedError, UnauthorizedError } from "../app/errors";
 import { ReserveLimitChip } from "./SubscriptionPopup";
 import prefs from "../app/Prefs";
 
-const publicBaseUrl = "https://ntfy.sh";
-
 export const subscribeTopic = async (baseUrl, topic, opts) => {
   const subscription = await subscriptionManager.upsert(baseUrl, topic, opts);
   if (session.exists()) {
@@ -84,6 +82,7 @@ const SubscribeDialog = (props) => {
 
 const SubscribePage = (props) => {
   const { t } = useTranslation();
+  const theme = useTheme();
   const { account } = useContext(AccountContext);
   const [error, setError] = useState("");
   const [reserveTopicVisible, setReserveTopicVisible] = useState(false);
@@ -93,9 +92,7 @@ const SubscribePage = (props) => {
   const { topic } = props;
   const subscriptions = props.subscriptions ?? []; // Undefined until loaded from IndexedDB, which can be slow or blocked
   const existingTopicUrls = subscriptions.map((s) => topicUrl(s.baseUrl, s.topic));
-  const existingBaseUrls = Array.from(new Set([publicBaseUrl, ...subscriptions.map((s) => s.baseUrl)])).filter(
-    (s) => s !== config.base_url,
-  );
+  const existingBaseUrls = Array.from(new Set(subscriptions.map((s) => s.baseUrl))).filter((s) => s !== config.base_url);
   const showReserveTopicCheckbox = config.enable_reservations && !anotherServerVisible && (config.enable_payments || account);
   const reserveTopicEnabled =
     session.exists() && (account?.role === Role.ADMIN || (account?.role === Role.USER && (account?.stats.reservations_remaining || 0) > 0));
@@ -253,7 +250,14 @@ const SubscribePage = (props) => {
                       aria-label={t("subscribe_dialog_subscribe_base_url_label")}
                     />
                     {webPushEnabled && (
-                      <div style={{ width: "100%", color: "#aaa", fontSize: "0.75rem", marginTop: "0.5rem" }}>
+                      <div
+                        style={{
+                          width: "100%",
+                          color: theme.palette.text.secondary,
+                          fontSize: "0.75rem",
+                          marginTop: "0.5rem",
+                        }}
+                      >
                         {t("subscribe_dialog_subscribe_use_another_background_info")}
                       </div>
                     )}

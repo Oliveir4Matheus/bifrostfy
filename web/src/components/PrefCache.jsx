@@ -1,7 +1,7 @@
 import * as React from "react";
 import { createContext, useContext, useEffect } from "react";
 import { useLiveQuery } from "dexie-react-hooks";
-import prefs, { PREF_DEFAULTS } from "../app/Prefs";
+import prefs, { PREF_DEFAULTS, normalizeThemePreference } from "../app/Prefs";
 
 // A CACHE of the user's prefs -- not the source of truth (that's the `prefs` IndexedDB table, via
 // Prefs.js). Preloaded once in Layout so Settings renders instantly, and written through to
@@ -18,7 +18,8 @@ const readPersistedCache = () => {
   try {
     const raw = localStorage.getItem(PREFCACHE_LOCALSTORAGE_KEY);
     if (raw) {
-      return { ...PREF_DEFAULTS, ...JSON.parse(raw) };
+      const cached = { ...PREF_DEFAULTS, ...JSON.parse(raw) };
+      return { ...cached, theme: normalizeThemePreference(cached.theme) };
     }
   } catch (e) {
     // malformed or unavailable storage -- fall back to defaults

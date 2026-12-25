@@ -15,6 +15,7 @@ import {
   IconButton,
   Box,
   Button,
+  useTheme,
 } from "@mui/material";
 import * as React from "react";
 import { Suspense, lazy, useEffect, useMemo, useState } from "react";
@@ -33,7 +34,8 @@ import priority1 from "../img/priority-1.svg";
 import priority2 from "../img/priority-2.svg";
 import priority4 from "../img/priority-4.svg";
 import priority5 from "../img/priority-5.svg";
-import logoOutline from "../img/ntfy-outline.svg";
+import logoBlack from "../img/bifrost-norse-black.svg";
+import logoWhite from "../img/bifrost-norse-white.svg";
 import AttachmentIcon from "./AttachmentIcon";
 import { useAutoSubscribe } from "./hooks";
 import { usePrefCache } from "./PrefCache";
@@ -178,6 +180,7 @@ const NotificationBody = ({ notification }) => {
 };
 
 const NotificationItem = (props) => {
+  const theme = useTheme();
   const { t } = useTranslation();
   const { dateFormat, timeFormat } = usePrefCache();
   const { notification } = props;
@@ -235,12 +238,12 @@ const NotificationItem = (props) => {
           )}
           {notification.new === 1 && (
             <svg
-              style={{ width: "8px", height: "8px", marginLeft: "4px" }}
+              style={{ width: "8px", height: "8px", marginLeft: "4px", color: theme.palette.primary.main }}
               viewBox="0 0 100 100"
               xmlns="http://www.w3.org/2000/svg"
               aria-label={t("notifications_new_indicator")}
             >
-              <circle cx="50" cy="50" r="50" fill="#338574" />
+              <circle cx="50" cy="50" r="50" fill="currentColor" />
             </svg>
           )}
         </Typography>
@@ -342,7 +345,7 @@ const Attachment = (props) => {
           alignItems: "center",
           marginTop: 2,
           padding: 1,
-          borderRadius: "4px",
+          borderRadius: "8px",
         }}
       >
         <AttachmentIcon type={attachment.type} />
@@ -370,9 +373,9 @@ const Attachment = (props) => {
           display: "flex",
           alignItems: "center",
           padding: 1,
-          borderRadius: "4px",
+          borderRadius: "8px",
           "&:hover": {
-            backgroundColor: "rgba(0, 0, 0, 0.05)",
+            backgroundColor: (theme) => theme.palette.action.hover,
           },
         }}
       >
@@ -567,13 +570,27 @@ const UserAction = (props) => {
   return null; // Others
 };
 
+const BrandLogo = () => {
+  const theme = useTheme();
+  const { t } = useTranslation();
+  return (
+    <img
+      src={theme.palette.mode === "dark" ? logoWhite : logoBlack}
+      height="64"
+      width="64"
+      alt={t("action_bar_logo_alt")}
+      style={{ objectFit: "contain" }}
+    />
+  );
+};
+
 const NoNotifications = (props) => {
   const { t } = useTranslation();
   const topicUrlResolved = topicUrl(props.subscription.baseUrl, props.subscription.topic);
   return (
     <VerticallyCenteredContainer maxWidth="xs">
       <Typography variant="h5" align="center" sx={{ paddingBottom: 1 }}>
-        <img src={logoOutline} height="64" width="64" alt={t("action_bar_logo_alt")} />
+        <BrandLogo />
         <br />
         {t("notifications_none_for_topic_title")}
       </Typography>
@@ -599,7 +616,7 @@ const NoNotificationsWithoutSubscription = (props) => {
   return (
     <VerticallyCenteredContainer maxWidth="xs">
       <Typography variant="h5" align="center" sx={{ paddingBottom: 1 }}>
-        <img src={logoOutline} height="64" width="64" alt={t("action_bar_logo_alt")} />
+        <BrandLogo />
         <br />
         {t("notifications_none_for_any_title")}
       </Typography>
@@ -623,7 +640,7 @@ const NoSubscriptions = () => {
   return (
     <VerticallyCenteredContainer maxWidth="xs">
       <Typography variant="h5" align="center" sx={{ paddingBottom: 1 }}>
-        <img src={logoOutline} height="64" width="64" alt={t("action_bar_logo_alt")} />
+        <BrandLogo />
         <br />
         {t("notifications_no_subscriptions_title")}
       </Typography>

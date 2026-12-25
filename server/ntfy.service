@@ -1,5 +1,5 @@
 [Unit]
-Description=ntfy server
+Description=bifrostfy server
 After=network.target
 
 [Service]
@@ -7,7 +7,7 @@ User=ntfy
 Group=ntfy
 RuntimeDirectory=ntfy
 RuntimeDirectoryMode=0750
-ExecStart=/usr/bin/ntfy serve --no-log-dates
+ExecStart=/usr/bin/bifrostfy serve --no-log-dates
 ExecReload=/bin/kill --signal HUP $MAINPID
 Restart=on-failure
 AmbientCapabilities=CAP_NET_BIND_SERVICE

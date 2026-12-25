@@ -3,7 +3,9 @@ import { baseURL, unique } from "./env.js";
 
 test("settings page renders", async ({ page }) => {
   await page.goto("/settings");
-  for (const heading of ["Notifications", "Manage users", "Appearance"]) {
+  await expect(page.getByRole("heading", { name: "Notifications" })).toBeVisible();
+  for (const heading of ["Manage users", "Appearance"]) {
+    await page.getByRole("tab", { name: heading, exact: true }).click();
     await expect(page.getByRole("heading", { name: heading })).toBeVisible();
   }
 });
@@ -32,12 +34,20 @@ test("notification prefs sync to the account", async ({ page, request, users }) 
 
 test("theme", async ({ page }) => {
   await page.goto("/settings");
-  await selectPref(page, "Theme", "Dark mode");
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await selectPref(page, "Theme", "Midnight");
   await expect(page.locator("html")).toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "midnight");
   await page.reload();
   await expect(page.locator("html")).toHaveClass(/dark/);
-  await selectPref(page, "Theme", "Light mode");
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "midnight");
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
+  await selectPref(page, "Theme", "Meadow");
   await expect(page.locator("html")).not.toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "meadow");
+  await selectPref(page, "Theme", "Pop");
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
+  await expect(page.locator("html")).toHaveAttribute("data-skin", "pop");
 });
 
 test("date format applies to notifications", async ({ page, request }) => {
@@ -46,6 +56,7 @@ test("date format applies to notifications", async ({ page, request }) => {
   await subscribe(page, topic);
   await request.post(`/${topic}`, { data: "dated message" });
   await page.getByRole("button", { name: "Settings" }).click();
+  await page.getByRole("tab", { name: "Appearance", exact: true }).click();
   await selectPref(page, "Date format", /^ISO 8601/);
   await page.getByRole("button", { name: topic, exact: true }).click();
   await expect(page.getByRole("listitem", { name: "Notification" })).toContainText(/\d{4}-\d{2}-\d{2} \d{2}:\d{2}/);
@@ -54,6 +65,7 @@ test("date format applies to notifications", async ({ page, request }) => {
 test.describe("language", () => {
   test("switch to German and back", async ({ page }) => {
     await page.goto("/settings");
+    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
     const langFile = page.waitForResponse((r) => r.url().endsWith("/static/langs/de.json"));
     await selectPref(page, /^Language/, "Deutsch");
     expect((await langFile).ok()).toBeTruthy();
@@ -62,6 +74,7 @@ test.describe("language", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "de");
 
     await page.reload();
+    await page.getByRole("tab", { name: "Darstellung", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Darstellung" })).toBeVisible();
 
     await selectPref(page, /^Sprache/, "English");
@@ -70,6 +83,7 @@ test.describe("language", () => {
 
   test("right-to-left language", async ({ page }) => {
     await page.goto("/settings");
+    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
     await selectPref(page, /^Language/, "العربية");
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
@@ -78,6 +92,7 @@ test.describe("language", () => {
     const username = await users.create();
     await login(page, username);
     await page.goto("/settings");
+    await page.getByRole("tab", { name: "Appearance", exact: true }).click();
     await selectPref(page, /^Language/, "Français");
     await expect(page.getByRole("heading", { name: "Apparence" })).toBeVisible();
     const token = await apiToken(request, username);
@@ -88,6 +103,7 @@ test.describe("language", () => {
     const other = await context.newPage();
     await login(other, username);
     await other.goto("/settings");
+    await other.getByRole("tab", { name: "Apparence", exact: true }).click();
     await expect(other.getByRole("heading", { name: "Apparence" })).toBeVisible();
     await context.close();
   });
@@ -96,19 +112,23 @@ test.describe("language", () => {
 test.describe("manage users", () => {
   test("add, edit and delete a user", async ({ page }) => {
     await page.goto("/settings");
+    await page.getByRole("tab", { name: "Manage users", exact: true }).click();
     await page.getByRole("button", { name: "Add user" }).click();
     let dialog = page.getByRole("dialog", { name: "Add user" });
-    await dialog.getByRole("textbox", { name: "Service URL, e.g. https://ntfy.sh", exact: true }).fill("not a url");
+    await dialog.getByRole("textbox", { name: "Service URL, e.g. https://bifrostfy.example.com", exact: true }).fill("not a url");
     await expect(dialog.getByText("Invalid URL format. Must start with http:// or https://")).toBeVisible();
-    await dialog.getByRole("textbox", { name: "Service URL, e.g. https://ntfy.sh", exact: true }).fill("https://ntfy.example.com");
+    await dialog
+      .getByRole("textbox", { name: "Service URL, e.g. https://bifrostfy.example.com", exact: true })
+      .fill("https://bifrostfy.example.com");
     await dialog.getByRole("textbox", { name: "Username, e.g. phil", exact: true }).fill("alice");
     await dialog.getByRole("textbox", { name: "Password", exact: true }).fill("alice-password");
     await dialog.getByRole("button", { name: "Add" }).click();
     const table = page.getByRole("table", { name: "Users table" });
-    const row = table.getByRole("row").filter({ hasText: "https://ntfy.example.com" });
+    const row = table.getByRole("row").filter({ hasText: "https://bifrostfy.example.com" });
     await expect(row).toContainText("alice");
 
     await page.reload();
+    await page.getByRole("tab", { name: "Manage users", exact: true }).click();
     await row.getByRole("button", { name: "Edit user" }).click();
     dialog = page.getByRole("dialog", { name: "Edit user" });
     await dialog.getByRole("textbox", { name: "Username, e.g. phil", exact: true }).fill("bob");
@@ -123,9 +143,12 @@ test.describe("manage users", () => {
   test("trailing slash is stripped from the service URL", async ({ page }) => {
     // Users are matched to subscriptions by exact URL, and those never end in a slash
     await page.goto("/settings");
+    await page.getByRole("tab", { name: "Manage users", exact: true }).click();
     await page.getByRole("button", { name: "Add user" }).click();
     const dialog = page.getByRole("dialog", { name: "Add user" });
-    await dialog.getByRole("textbox", { name: "Service URL, e.g. https://ntfy.sh", exact: true }).fill("https://slash.example.com/");
+    await dialog
+      .getByRole("textbox", { name: "Service URL, e.g. https://bifrostfy.example.com", exact: true })
+      .fill("https://slash.example.com/");
     await dialog.getByRole("textbox", { name: "Username, e.g. phil", exact: true }).fill("alice");
     await dialog.getByRole("textbox", { name: "Password", exact: true }).fill("alice-password");
     await dialog.getByRole("button", { name: "Add" }).click();
@@ -135,10 +158,13 @@ test.describe("manage users", () => {
 
   test("duplicate service URL is rejected", async ({ page }) => {
     await page.goto("/settings");
+    await page.getByRole("tab", { name: "Manage users", exact: true }).click();
     for (const attempt of [1, 2]) {
       await page.getByRole("button", { name: "Add user" }).click();
       const dialog = page.getByRole("dialog", { name: "Add user" });
-      await dialog.getByRole("textbox", { name: "Service URL, e.g. https://ntfy.sh", exact: true }).fill("https://dup.example.com");
+      await dialog
+        .getByRole("textbox", { name: "Service URL, e.g. https://bifrostfy.example.com", exact: true })
+        .fill("https://dup.example.com");
       if (attempt === 2) {
         await expect(dialog.getByText("A user for this service URL already exists")).toBeVisible();
         break;

@@ -1,6 +1,6 @@
-![ntfy](web/public/static/images/ntfy.png)
+![Bifrost](web/public/static/images/bifrost-192x192.png)
 
-# ntfy.sh | Send push notifications to your phone or desktop via PUT/POST
+# bifrostfy | Send push notifications to your phone or desktop via PUT/POST
 [![Release](https://img.shields.io/github/release/binwiederhier/ntfy.svg?color=success&style=flat-square)](https://github.com/binwiederhier/ntfy/releases/latest)
 [![Go Reference](https://pkg.go.dev/badge/heckel.io/ntfy.svg)](https://pkg.go.dev/heckel.io/ntfy/v2)
 [![Tests](https://github.com/binwiederhier/ntfy/workflows/test/badge.svg)](https://github.com/binwiederhier/ntfy/actions)

@@ -33,7 +33,7 @@ var (
 var cmdTier = &cli.Command{
 	Name:      "tier",
 	Usage:     "Manage/show tiers",
-	UsageText: "ntfy tier [list|add|change|remove] ...",
+	UsageText: "bifrostfy tier [list|add|change|remove] ...",
 	Flags:     flagsTier,
 	Before:    initConfigFileInputSourceFunc("config", flagsUser, initLogFunc),
 	Category:  categoryServer,
@@ -42,7 +42,7 @@ var cmdTier = &cli.Command{
 			Name:      "add",
 			Aliases:   []string{"a"},
 			Usage:     "Adds a new tier",
-			UsageText: "ntfy tier add [OPTIONS] CODE",
+			UsageText: "bifrostfy tier add [OPTIONS] CODE",
 			Action:    execTierAdd,
 			Flags: []cli.Flag{
 				&cli.StringFlag{Name: "name", Usage: "tier name"},
@@ -59,7 +59,7 @@ var cmdTier = &cli.Command{
 				&cli.StringFlag{Name: "stripe-yearly-price-id", Usage: "Yearly Stripe price ID for paid tiers (e.g. price_12345)"},
 				&cli.BoolFlag{Name: "ignore-exists", Usage: "if the tier already exists, perform no action and exit"},
 			},
-			Description: `Add a new tier to the ntfy user database.
+			Description: `Add a new tier to the bifrostfy user database.
 
 Tiers can be used to grant users higher limits, such as daily message limits, attachment size, or
 make it possible for users to reserve topics.
@@ -68,8 +68,8 @@ This is a server-only command. It directly reads from user.db as defined in the 
 file server.yml. The command only works if 'auth-file' is properly defined.
 
 Examples:
-  ntfy tier add pro                     # Add tier with code "pro", using the defaults
-  ntfy tier add \                       # Add a tier with custom limits
+  bifrostfy tier add pro                     # Add tier with code "pro", using the defaults
+  bifrostfy tier add \                       # Add a tier with custom limits
     --name="Pro" \
     --message-limit=10000 \
     --message-expiry-duration=24h \
@@ -86,7 +86,7 @@ Examples:
 			Name:      "change",
 			Aliases:   []string{"ch"},
 			Usage:     "Change a tier",
-			UsageText: "ntfy tier change [OPTIONS] CODE",
+			UsageText: "bifrostfy tier change [OPTIONS] CODE",
 			Action:    execTierChange,
 			Flags: []cli.Flag{
 				&cli.StringFlag{Name: "name", Usage: "tier name"},
@@ -104,15 +104,15 @@ Examples:
 			},
 			Description: `Updates a tier to change the limits.
 
-After updating a tier, you may have to restart the ntfy server to apply them 
+After updating a tier, you may have to restart the bifrostfy server to apply them 
 to all visitors. 
 
 This is a server-only command. It directly reads from user.db as defined in the server config
 file server.yml. The command only works if 'auth-file' is properly defined.
 
 Examples:
-  ntfy tier change --name="Pro" pro        # Update the name of an existing tier
-  ntfy tier change \                       # Update multiple limits and fields
+  bifrostfy tier change --name="Pro" pro        # Update the name of an existing tier
+  bifrostfy tier change \                       # Update multiple limits and fields
     --message-expiry-duration=24h \
     --stripe-monthly-price-id=price_1234 \
     --stripe-monthly-price-id=price_5678 \
@@ -123,18 +123,18 @@ Examples:
 			Name:      "remove",
 			Aliases:   []string{"del", "rm"},
 			Usage:     "Removes a tier",
-			UsageText: "ntfy tier remove CODE",
+			UsageText: "bifrostfy tier remove CODE",
 			Action:    execTierDel,
-			Description: `Remove a tier from the ntfy user database.
+			Description: `Remove a tier from the bifrostfy user database.
 
-You cannot remove a tier if there are users associated with a tier. Use "ntfy user change-tier"
+You cannot remove a tier if there are users associated with a tier. Use "bifrostfy user change-tier"
 to remove or switch their tier first.
 
 This is a server-only command. It directly reads from user.db as defined in the server config
 file server.yml. The command only works if 'auth-file' is properly defined.
 
 Example:
-  ntfy tier del pro
+  bifrostfy tier del pro
 `,
 		},
 		{
@@ -149,9 +149,9 @@ file server.yml. The command only works if 'auth-file' is properly defined.
 `,
 		},
 	},
-	Description: `Manage tiers of the ntfy server.
+	Description: `Manage tiers of the bifrostfy server.
 
-The command allows you to add/remove/change tiers in the ntfy user database. Tiers are used
+The command allows you to add/remove/change tiers in the bifrostfy user database. Tiers are used
 to grant users higher limits, such as daily message limits, attachment size, or make it 
 possible for users to reserve topics.
 
@@ -159,16 +159,16 @@ This is a server-only command. It directly manages the user.db as defined in the
 file server.yml. The command only works if 'auth-file' is properly defined.
 
 Examples:
-  ntfy tier add pro                     # Add tier with code "pro", using the defaults
-  ntfy tier change --name="Pro" pro     # Update the name of an existing tier
-  ntfy tier del pro                     # Delete an existing tier
+  bifrostfy tier add pro                     # Add tier with code "pro", using the defaults
+  bifrostfy tier change --name="Pro" pro     # Update the name of an existing tier
+  bifrostfy tier del pro                     # Delete an existing tier
 `,
 }
 
 func execTierAdd(c *cli.Context) error {
 	code := c.Args().Get(0)
 	if code == "" {
-		return errors.New("tier code expected, type 'ntfy tier add --help' for help")
+		return errors.New("tier code expected, type 'bifrostfy tier add --help' for help")
 	} else if !user.AllowedTier(code) {
 		return errors.New("tier code must consist only of numbers and letters")
 	} else if c.String("stripe-monthly-price-id") != "" && c.String("stripe-yearly-price-id") == "" {
@@ -242,7 +242,7 @@ func execTierAdd(c *cli.Context) error {
 func execTierChange(c *cli.Context) error {
 	code := c.Args().Get(0)
 	if code == "" {
-		return errors.New("tier code expected, type 'ntfy tier change --help' for help")
+		return errors.New("tier code expected, type 'bifrostfy tier change --help' for help")
 	} else if !user.AllowedTier(code) {
 		return errors.New("tier code must consist only of numbers and letters")
 	}
@@ -323,7 +323,7 @@ func execTierChange(c *cli.Context) error {
 func execTierDel(c *cli.Context) error {
 	code := c.Args().Get(0)
 	if code == "" {
-		return errors.New("tier code expected, type 'ntfy tier del --help' for help")
+		return errors.New("tier code expected, type 'bifrostfy tier del --help' for help")
 	}
 	manager, err := createUserManager(c)
 	if err != nil {

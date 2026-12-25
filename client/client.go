@@ -93,7 +93,7 @@ func (c *Client) Publish(topic, message string, options ...PublishOption) (*Mess
 //
 // A topic can be either a full URL (e.g. https://myhost.lan/mytopic), a short URL which is then prepended https://
 // (e.g. myhost.lan -> https://myhost.lan), or a short name which is expanded using the default host in the
-// config (e.g. mytopic -> https://ntfy.sh/mytopic).
+// config (e.g. mytopic -> https://ntfy.example.com/mytopic).
 //
 // To pass title, priority and tags, check out WithTitle, WithPriority, WithTagsList, WithDelay, WithNoCache,
 // WithNoFirebase, and the generic WithHeader.
@@ -136,7 +136,7 @@ func (c *Client) PublishReader(topic string, body io.Reader, options ...PublishO
 //
 // A topic can be either a full URL (e.g. https://myhost.lan/mytopic), a short URL which is then prepended https://
 // (e.g. myhost.lan -> https://myhost.lan), or a short name which is expanded using the default host in the
-// config (e.g. mytopic -> https://ntfy.sh/mytopic).
+// config (e.g. mytopic -> https://ntfy.example.com/mytopic).
 //
 // By default, all messages will be returned, but you can change this behavior using a SubscribeOption.
 // See WithSince, WithSinceAll, WithSinceUnixTime, WithScheduled, and the generic WithQueryParam.
@@ -167,7 +167,7 @@ func (c *Client) Poll(topic string, options ...SubscribeOption) ([]*Message, err
 //
 // A topic can be either a full URL (e.g. https://myhost.lan/mytopic), a short URL which is then prepended https://
 // (e.g. myhost.lan -> https://myhost.lan), or a short name which is expanded using the default host in the
-// config (e.g. mytopic -> https://ntfy.sh/mytopic).
+// config (e.g. mytopic -> https://ntfy.example.com/mytopic).
 //
 // By default, only new messages will be returned, but you can change this behavior using a SubscribeOption.
 // See WithSince, WithSinceAll, WithSinceUnixTime, WithScheduled, and the generic WithQueryParam.
@@ -176,7 +176,9 @@ func (c *Client) Poll(topic string, options ...SubscribeOption) ([]*Message, err
 //
 // Example:
 //
-//	c := client.New(client.NewConfig())
+//	conf := client.NewConfig()
+//	conf.DefaultHost = "https://ntfy.example.com"
+//	c := client.New(conf)
 //	subscriptionID, _ := c.Subscribe("mytopic")
 //	for m := range c.Messages {
 //	  fmt.Printf("New message: %s", m.Message)
@@ -221,6 +223,9 @@ func (c *Client) expandTopicURL(topic string) (string, error) {
 	}
 	if !topicRegex.MatchString(topic) {
 		return "", fmt.Errorf("invalid topic name: %s", topic)
+	}
+	if c.config.DefaultHost == "" {
+		return "", errors.New("no default host configured: set default-host in the client config or use a full topic URL")
 	}
 	return fmt.Sprintf("%s/%s", c.config.DefaultHost, topic), nil
 }

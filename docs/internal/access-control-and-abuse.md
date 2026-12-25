@@ -213,7 +213,7 @@ settings-sync topic (#733).
 The fallback when **no** ACL row matches (`user.Config.DefaultAccess`). Flag `--auth-default-access`
 / `-p`, env `NTFY_AUTH_DEFAULT_ACCESS`, default `read-write`; other values fail at startup. On an
 open server, a deny grant for `*` shuts down an abused topic or prefix:
-`ntfy access '*' 'abused*' deny`.
+`bifrostfy access '*' 'abused*' deny`.
 
 ### Tokens and login
 
@@ -301,7 +301,7 @@ sequenceDiagram
 |---|---|
 | Write through this server's user manager | reload before the write returns, peers told to reload |
 | Peer's access change | coalesced reload (`RequestReload`) |
-| `ntfy access` from the CLI (separate process) | periodic reload, every 67s (compile-time, no config key) |
+| `bifrostfy access` from the CLI (separate process) | periodic reload, every 67s (compile-time, no config key) |
 
 `authorizeSubscribed` re-checks a new stream right after it subscribed, closing the race with a
 concurrent reload. Without the cache, a changed ACL applies to the next request, but open streams

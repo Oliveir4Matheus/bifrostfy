@@ -43,6 +43,12 @@
                 app:title="@string/settings_general_overlay_badge_title"
                 app:summary="@string/settings_general_overlay_badge_summary_enabled"
                 app:defaultValue="true"/>
+        <ListPreference
+                app:key="@string/settings_general_overlay_badge_size_key"
+                app:title="@string/settings_general_overlay_badge_size_title"
+                app:entries="@array/settings_general_overlay_badge_size_entries"
+                app:entryValues="@array/settings_general_overlay_badge_size_values"
+                app:defaultValue="30"/>
         <Preference
                 app:key="@string/settings_general_users_key"
                 app:title="@string/settings_general_users_title"

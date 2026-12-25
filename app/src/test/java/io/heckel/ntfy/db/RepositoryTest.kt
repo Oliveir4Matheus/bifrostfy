@@ -84,6 +84,17 @@ class RepositoryTest {
         assertTrue(repository.getOverlayBadgeEnabled())
     }
 
+    @Test
+    fun overlayBadgeSizeDefaultsAndPersists() {
+        assertEquals(30, repository.getOverlayBadgeSizeDp())
+        repository.setOverlayBadgeSizeDp(46)
+        assertEquals(46, repository.getOverlayBadgeSizeDp())
+        repository.setOverlayBadgeSizeDp(100)
+        assertEquals(46, repository.getOverlayBadgeSizeDp())
+        repository.setOverlayBadgeSizeDp(10)
+        assertEquals(24, repository.getOverlayBadgeSizeDp())
+    }
+
     companion object {
         fun newSubscription(id: Long, lastNotificationId: String?, baseUrl: String = "https://ntfy.sh", topic: String = "topic$id"): Subscription {
             return Subscription(

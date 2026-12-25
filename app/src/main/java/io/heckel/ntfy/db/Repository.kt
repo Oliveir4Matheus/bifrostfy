@@ -443,6 +443,16 @@ class Repository(private val sharedPrefs: SharedPreferences, database: Database)
         }
     }
 
+    fun getOverlayBadgeSizeDp(): Int {
+        return sharedPrefs.getInt(SHARED_PREFS_OVERLAY_BADGE_SIZE_DP, OVERLAY_BADGE_SIZE_DEFAULT_DP).coerceIn(OVERLAY_BADGE_SIZE_MIN_DP, OVERLAY_BADGE_SIZE_MAX_DP)
+    }
+
+    fun setOverlayBadgeSizeDp(sizeDp: Int) {
+        sharedPrefs.edit {
+            putInt(SHARED_PREFS_OVERLAY_BADGE_SIZE_DP, sizeDp.coerceIn(OVERLAY_BADGE_SIZE_MIN_DP, OVERLAY_BADGE_SIZE_MAX_DP))
+        }
+    }
+
     fun getBatteryOptimizationsRemindTime(): Long {
         return sharedPrefs.getLong(SHARED_PREFS_BATTERY_OPTIMIZATIONS_REMIND_TIME, BATTERY_OPTIMIZATIONS_REMIND_TIME_ALWAYS)
     }
@@ -689,6 +699,10 @@ class Repository(private val sharedPrefs: SharedPreferences, database: Database)
         const val SHARED_PREFS_RECORD_LOGS_ENABLED = "RecordLogs"
         const val SHARED_PREFS_MESSAGE_BAR_ENABLED = "MessageBarEnabled"
         const val SHARED_PREFS_OVERLAY_BADGE_ENABLED = "OverlayBadgeEnabled"
+        const val SHARED_PREFS_OVERLAY_BADGE_SIZE_DP = "OverlayBadgeSizeDp"
+        const val OVERLAY_BADGE_SIZE_DEFAULT_DP = 30
+        const val OVERLAY_BADGE_SIZE_MIN_DP = 24
+        const val OVERLAY_BADGE_SIZE_MAX_DP = 46
         const val SHARED_PREFS_BATTERY_OPTIMIZATIONS_REMIND_TIME = "BatteryOptimizationsRemindTime" // Timestamp as millis
         const val SHARED_PREFS_WEBSOCKET_REMIND_TIME = "JsonStreamRemindTime" // "Use WebSocket" banner (used to be JSON stream deprecation banner), timestamp as millis
         const val SHARED_PREFS_WEBSOCKET_RECONNECT_REMIND_TIME = "WebSocketReconnectRemindTime" // Timestamp as millis

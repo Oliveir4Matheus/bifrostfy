@@ -1,0 +1,4 @@
+Bifrostfy floating badge settings:
+* Rename the Settings → General switch to "Floating icon" to show or hide the floating overlay icon.
+* Add "Floating icon size" selection: 24 dp (very small), 30 dp (small/default), 38 dp (medium), 46 dp (large).
+* Apply size changes immediately to the floating badge and its unread count chip.

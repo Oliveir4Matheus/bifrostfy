@@ -558,6 +558,30 @@ class SettingsActivity : AppCompatActivity(), PreferenceFragmentCompat.OnPrefere
                 }
             }
 
+            // Floating overlay badge size
+            val overlayBadgeSizePrefId = context?.getString(R.string.settings_general_overlay_badge_size_key)
+            val overlayBadgeSize: ListPreference? = overlayBadgeSizePrefId?.let { findPreference(it) }
+            overlayBadgeSize?.value = repository.getOverlayBadgeSizeDp().toString()
+            overlayBadgeSize?.isEnabled = repository.getOverlayBadgeEnabled()
+            overlayBadgeSize?.preferenceDataStore = object : PreferenceDataStore() {
+                override fun putString(key: String?, value: String?) {
+                    val sizeDp = value?.toIntOrNull() ?: return
+                    repository.setOverlayBadgeSizeDp(sizeDp)
+                    OverlayBadgeController.refresh(requireContext())
+                }
+                override fun getString(key: String?, defValue: String?): String {
+                    return repository.getOverlayBadgeSizeDp().toString()
+                }
+            }
+            overlayBadgeSize?.summaryProvider = Preference.SummaryProvider<ListPreference> { pref ->
+                val sizeDp = pref.value?.toIntOrNull() ?: repository.getOverlayBadgeSizeDp()
+                getString(R.string.settings_general_overlay_badge_size_summary, sizeDp)
+            }
+            overlayBadge?.setOnPreferenceChangeListener { _, newValue ->
+                overlayBadgeSize?.isEnabled = newValue as Boolean
+                true
+            }
+
             // Default Base URL
             val appBaseUrl = getString(R.string.app_base_url)
             val defaultBaseUrlPrefId = context?.getString(R.string.settings_general_default_base_url_key)

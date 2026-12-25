@@ -7,12 +7,15 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.core.app.TaskStackBuilder
 import io.heckel.ntfy.R
@@ -25,6 +28,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private const val OVERLAY_TAG = "BifrostOverlayBadge"
 
@@ -89,6 +93,7 @@ object OverlayBadgeController {
             return
         }
         val view = overlayView ?: createOverlay(context) ?: return
+        applySize(context, view)
         countView?.text = formatCount(count)
         countView?.visibility = if (count > 0) View.VISIBLE else View.GONE
         view.contentDescription = if (count > 0) {
@@ -220,6 +225,27 @@ object OverlayBadgeController {
                     .startActivities()
             }
         }
+    }
+
+    private fun applySize(context: Context, view: View) {
+        val sizeDp = Repository.getInstance(context).getOverlayBadgeSizeDp()
+        val iconView = view.findViewById<ImageView>(R.id.overlay_badge_icon)
+        val countTextView = view.findViewById<TextView>(R.id.overlay_badge_count)
+        val iconSize = dp(context, sizeDp)
+        val iconPadding = dp(context, maxOf(4, (sizeDp * 0.17f).roundToInt()))
+        val countSize = dp(context, maxOf(18, (sizeDp * 0.6f).roundToInt()))
+        iconView.layoutParams = iconView.layoutParams.apply {
+            width = iconSize
+            height = iconSize
+        }
+        iconView.setPadding(iconPadding, iconPadding, iconPadding, iconPadding)
+        countTextView.layoutParams = countTextView.layoutParams.apply {
+            width = ViewGroup.LayoutParams.WRAP_CONTENT
+            height = countSize
+        }
+        countTextView.minWidth = countSize
+        countTextView.minHeight = countSize
+        countTextView.setTextSize(TypedValue.COMPLEX_UNIT_SP, (sizeDp * 0.34f).coerceIn(9f, 14f))
     }
 
     private fun dp(context: Context, value: Int): Int {
